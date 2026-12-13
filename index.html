@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Red Box">
 <meta name="theme-color" content="#8B1E24">
-<title>RED BOX v6.1</title>
+<title>RED BOX v6.2</title>
 <style>
 :root{
   --crimson:#8B1E24; --crimson-dk:#6B141A; --cream:#F6F0E4; --paper:#FFFDF7; --edge:#E4DAC4;
@@ -488,7 +488,7 @@ button,input,summary,label{-webkit-tap-highlight-color:transparent;touch-action:
 <div id="app">
   <div id="hud">
   <header id="topbar">
-    <h1>RED BOX v6.1</h1>
+    <h1>RED BOX v6.2</h1>
     <div class="turnbox"><span id="turn-label"></span><span id="term-label"></span></div>
     <div class="hbtns">
       <button type="button" id="btn-help" data-action="help">How to play</button>
@@ -659,7 +659,7 @@ button,input,summary,label{-webkit-tap-highlight-color:transparent;touch-action:
 }
 </script>
 <script type="application/json" id="v4-data">{
- "version": "6.1",
+ "version": "6.2",
  "coef": {
   "markets": {
    "start": 59,
@@ -682,8 +682,8 @@ button,input,summary,label{-webkit-tap-highlight-color:transparent;touch-action:
   },
   "voters": {
    "base": 54.5,
-   "per_gap_pt": 0.15,
-   "free_gap": 44,
+   "per_gap_pt": 0.125,
+   "free_gap": 30,
    "per_cpi_pt": 2,
    "per_living_pt": 0.1,
    "bad_news_weight": 1.4,
@@ -807,9 +807,28 @@ button,input,summary,label{-webkit-tap-highlight-color:transparent;touch-action:
   "snap": {
    "min": 0.05,
    "max": 0.75,
-   "match_weight": 0.2,
+   "match_weight": 0.4,
    "voters_divisor": 60,
    "term_turns": 10
+  },
+  "inaction": {
+   "net_max": 10,
+   "rise": 1.0,
+   "per_pressure": 0.25,
+   "decay": 0.5,
+   "free": 11,
+   "per_pt": 4,
+   "cap": 22,
+   "gap_per_pt": 1.0,
+   "gap_cap": 20,
+   "thin_headroom": 10,
+   "high_cpi": 3.0,
+   "weak_growth": 1.0,
+   "gilt_over": 0.1,
+   "tighten_bn": 3,
+   "cpi_cut": 0.1,
+   "growth_lift": 0.15,
+   "max_cautious_share_for_a_star": 0.5
   },
   "cooldown": 3,
   "analyst": {
@@ -4168,17 +4187,19 @@ function drawCard(deck, all, prev, blocked, rng) {
 }
 
 /* Final grade: lower of the average-based grade and the weakest-pillar cap. */
-function gradeFor(p) {
+function gradeFor(p, opts) {
   var v = PIDS.map(function (id) { return Math.round(clamp(Number(p && p[id]) || 0, 0, 100)); });
   var average = round1((v[0] + v[1] + v[2]) / 3);
   var low = v.indexOf(Math.min(v[0], v[1], v[2]));
   var weakest = v[low];
-  var base = average >= 70 ? 'A+' : average >= 65 ? 'A' : average >= 55 ? 'B' : average >= 40 ? 'C' : average >= 25 ? 'D' : 'F';
+  var base = average >= 71 ? 'A+' : average >= 65 ? 'A' : average >= 55 ? 'B' : average >= 40 ? 'C' : average >= 25 ? 'D' : 'F';
   var cap = weakest < 40 ? 'D' : weakest < 55 ? 'C' : weakest < 58 ? 'B' : weakest < 62 ? 'A' : 'A+';
   var grade = GRADES[Math.max(GRADES.indexOf(base), GRADES.indexOf(cap))];
+  var held = !!(opts && opts.timid) && grade === 'A+';
+  if (held) { grade = 'A'; }
   var name = PNAMES[PIDS[low]];
   var text = 'Average (' + v.join(' + ') + ') / 3 = ' + average.toFixed(1) + ' -> ' + base +
-    '. Weakest: ' + name + ' ' + weakest + ' -> cap ' + cap + '. Grade ' + grade + '.';
+    '. Weakest: ' + name + ' ' + weakest + ' -> cap ' + cap + '. Grade ' + grade + '.' + (held ? ' Too many cautious Budgets for A*.' : '');
   return { average: average, base: base, weakest: weakest, cap: cap, grade: grade, text: text };
 }
 
@@ -4242,7 +4263,7 @@ function create(SPEC, D) {
     if (economy < E.floor_knee) { economy = E.floor_knee - (E.floor_knee - economy) * E.floor_slope; }
     var voters = V.base - V.per_gap_pt * Math.max(0, Math.abs(w.gov - w.mood) - V.free_gap) + V.per_goodwill_pt * (w.goodwill < 0 ? V.bad_news_weight : 1) * w.goodwill +
       V.per_feelgood_pt * Math.max(0, economy - V.feelgood_above) + (w.trust || 0) -
-      V.per_cpi_pt * (m.cpi - E.cpi_target) + V.per_living_pt * (m.livingStandards - 50) - w.wear;
+      V.per_cpi_pt * (m.cpi - E.cpi_target) + V.per_living_pt * (m.livingStandards - 50) - w.wear - (w.driftPen || 0);
     /* conf: markets confidence (stability, growth feedback, tailwinds). surprise: this Budget Day's noise. */
     var x = w.surprise;
     return {
@@ -4266,7 +4287,7 @@ function create(SPEC, D) {
 
   /* ---------- applying drivers ---------- */
   function cloneWorld(w) {
-    return { m: copy(w.m), mood: w.mood, gov: w.gov, goodwill: w.goodwill, conf: w.conf, wear: w.wear, trust: w.trust, mortgage: w.mortgage, surprise: copy(w.surprise) };
+    return { m: copy(w.m), mood: w.mood, gov: w.gov, goodwill: w.goodwill, conf: w.conf, wear: w.wear, trust: w.trust, mortgage: w.mortgage, driftPen: w.driftPen, surprise: copy(w.surprise) };
   }
   function addConfidence(w, v) { w.conf = clamp(round2(w.conf + v), C.confidence.min, C.confidence.max); }
   /* fixedM: the analysts' neutral market sensitivity. Left undefined, the real state-dependent one applies. */
@@ -4363,7 +4384,8 @@ function create(SPEC, D) {
     var m = copy(B0);
     S = {
       seed: s, rng: mulberry32(s >>> 0), turn: 1, phase: 'intro',
-      w: { m: m, mood: POL.public_mood, gov: POL.gov_stance, goodwill: POL.goodwill, conf: 0, wear: 0, trust: 0, mortgage: 0, surprise: noSurprise() },
+      inaction: { score: 0, cautious: 0, budgets: 0, line: '', peak: 0, peakCautious: 0 },
+      w: { m: m, mood: POL.public_mood, gov: POL.gov_stance, goodwill: POL.goodwill, conf: 0, wear: 0, trust: 0, mortgage: 0, driftPen: 0, surprise: noSurprise() },
       govShown: POL.gov_stance, lastRate: B0.bankRate, tele: newTele(), elections: CAL.election_turns.slice(), lastStance: null, themeLean: {}, constPlan: constitutionalPlan(s), preShock: null, lastNetLean: null, lastReveal: null, enactedLean: {}, stability: { kind: 'none', value: 0 },
       pension: MT.triple_lock.value, ae: MT.ae_min_contrib_pct.value, spa: MT.state_pension_age.value,
       picks: {}, bills: {}, decks: {}, enacted: {}, billHistory: [],
@@ -4631,8 +4653,63 @@ function create(SPEC, D) {
   }
   var NOISE_WHY = { markets: 'trading-day surprise', economy: 'forecast data surprise', voters: 'poll wobble' };
 
+  /* ---------- v6.2 drift (inaction) ---------- */
+  function livePressures(m) {
+    var K = C.inaction;
+    var list = [];
+    if (m.headroom < K.thin_headroom) { list.push('thin headroom'); }
+    if (m.cpi > K.high_cpi) { list.push('high inflation'); }
+    if (m.growth < K.weak_growth) { list.push('weak growth'); }
+    if (m.gilt10y > B0.gilt10y + K.gilt_over) { list.push('high gilt yields'); }
+    return list;
+  }
+  /* A clear (non-centre) pick tackles a pressure if it moves the pressed number the right way. */
+  function tackles(o, pressure) {
+    var K = C.inaction;
+    var d = o.drivers;
+    if (o.lean === 'centre') { return false; }
+    if (pressure === 'high inflation') { return (d.cpi_pp || 0) <= -K.cpi_cut; }
+    if (pressure === 'weak growth') { return (d.growth_pp || 0) >= K.growth_lift || !!o.tailwind; }
+    return stanceOf([o]) >= K.tighten_bn;
+  }
+  function isCautious(options, pressures) {
+    var centre = options.filter(function (o) { return o.lean === 'centre'; }).length;
+    if (centre === options.length) { return true; }
+    if (centre < options.length - 1 || Math.abs(netOf(options)) > C.inaction.net_max) { return false; }
+    return !pressures.some(function (p) { return options.some(function (o) { return tackles(o, p); }); });
+  }
+  function driftPenalty(score) {
+    var K = C.inaction;
+    return round1(Math.min(K.cap, K.per_pt * Math.max(0, score - K.free)));
+  }
+  function driftGap() { return round2(Math.min(C.inaction.gap_cap, C.inaction.gap_per_pt * S.inaction.score)); }
+  function alignmentGap() { return Math.abs(S.w.gov - S.w.mood) + driftGap(); }
+  function driftLost(w) {
+    var free = cloneWorld(w);
+    free.driftPen = 0;
+    return Math.max(0, pillarsOf(free).voters - pillarsOf(w).voters);
+  }
+  function judgeBudget(options, macro) {
+    var K = C.inaction;
+    var D2 = S.inaction;
+    var pressures = livePressures(macro);
+    D2.budgets += 1;
+    D2.line = '';
+    if (isCautious(options, pressures)) {
+      D2.cautious += 1;
+      D2.score = round2(D2.score + K.rise + K.per_pressure * pressures.length);
+      D2.line = pressures.length ? 'Press: Drift sets in as the Chancellor sidesteps ' + pressures.slice(0, 2).join(' and ') :
+        (D2.cautious % 2 ? 'Chancellor of drift: another Budget that ducks the big calls' : 'Adviser: voters notice when nothing gets decided');
+      chronicle(D2.line);
+    } else { D2.score = round2(Math.max(0, D2.score - K.decay)); }
+    S.w.driftPen = driftPenalty(D2.score);
+    var lost = driftLost(S.w);
+    if (lost > D2.peak) { D2.peak = lost; }
+  }
+
   function presentBudget() {
     if (!S || S.phase !== 'budget' || chosenCount() < CATS.length) { return false; }
+    var macroBefore = copy(S.w.m);
     var picked = CATS.map(function (cat) {
       var bill = BILL[S.bills[cat]];
       return { cat: cat, bill: bill, o: optionFor(bill.id, S.picks[cat]) };
@@ -4719,7 +4796,10 @@ function create(SPEC, D) {
     if (home.voters > 0) { T.reliefTurns += 1; T.reliefVoters += after.voters - noisy.voters; }
     if (home.voters < 0) { T.stressTurns += 1; T.stressVoters += after.voters - noisy.voters; }
     if (home.text) { chronicle(home.text); }
-    T.gapSum += Math.abs(S.w.gov - S.w.mood);
+    var undrifted = pillarsOf(S.w);
+    judgeBudget(picked.map(function (p) { return p.o; }), macroBefore);
+    var judged = pillarsOf(S.w);
+    T.gapSum += alignmentGap();
     T.gapTurns += 1;
 
     var rows = PIDS.map(function (id) {
@@ -4730,9 +4810,10 @@ function create(SPEC, D) {
         { v: steadied[id] - full[id], why: st.why === 'U-turn penalty' && id === 'voters' ? 'U-turn cost trust' : st.why },
         { v: landed[id] - steadied[id], why: S.fired.some(function (f) { return f.tailwind; }) ? 'tailwind landed' : 'delayed effects land' },
         { v: noisy[id] - landed[id], why: NOISE_WHY[id] },
-        { v: after[id] - noisy[id], why: 'mortgage channel' }
+        { v: after[id] - noisy[id], why: 'mortgage channel' },
+        { v: judged[id] - undrifted[id], why: judged[id] < undrifted[id] ? 'drift: big calls ducked' : 'decisive Budget eases drift' }
       ];
-      var actual = after[id] - before[id];
+      var actual = judged[id] - before[id];
       var gap = actual - published[id];
       var reasons = parts.filter(function (x) { return x.v !== 0 && x.why; }).sort(function (a, b) {
         var same = (b.v * gap > 0 ? 1 : 0) - (a.v * gap > 0 ? 1 : 0);
@@ -4746,7 +4827,7 @@ function create(SPEC, D) {
     S.govShown = S.w.gov;
     S.lastReveal = {
       turn: S.turn, netLean: net, netLeanLabel: netLabel(net), govBefore: round1(govBefore), govAfter: round1(S.w.gov),
-      publicMood: round1(S.w.mood), rows: rows, headline: headlines.join(' · '),
+      publicMood: round1(S.w.mood), drift: S.inaction.line, rows: rows, headline: headlines.join(' · '),
       tailwinds: S.fired.filter(function (f) { return f.tailwind; }).map(function (f) { return f.text; }),
       landed: S.fired.filter(function (f) { return !f.tailwind; }).map(function (f) { return f.text; }),
       stability: { kind: st.kind, value: st.value },
@@ -4828,6 +4909,10 @@ function create(SPEC, D) {
     if (won) {
       applyDrivers(S.w, man.drivers, false);
       S.w.gov = stance(man.lean_value * C.steps.manifesto);
+      /* [A] v6.2: a won snap election is a fresh mandate, so drift starts again. */
+      S.inaction.score = 0;
+      S.inaction.line = '';
+      S.w.driftPen = 0;
       S.govShown = S.w.gov;
       S.lastNetLean = null;
       S.lastStance = null;
@@ -4845,7 +4930,8 @@ function create(SPEC, D) {
 
   function closeRun(completed) {
     S.completed = completed;
-    S.result = gradeFor(pillarsOf(S.w));
+    var I = S.inaction;
+    S.result = gradeFor(pillarsOf(S.w), { timid: I.budgets > 0 && I.cautious / I.budgets > C.inaction.max_cautious_share_for_a_star });
   }
   function endRun(cause) {
     S.gameOver = true;
@@ -5016,8 +5102,8 @@ function create(SPEC, D) {
     add(T.crisisPts, plural(T.crises, 'gilt crisis', 'gilt crises') + ' cost ' + Math.abs(T.crisisPts) + ' Voters and Gilts points');
     if (T.gapTurns) {
       var avg = T.gapSum / T.gapTurns;
-      var end = Math.round(Math.abs(S.w.gov - S.w.mood));
-      if (avg <= 9) { add(Math.round(C.voters.per_gap_pt * (14 - avg)), 'Stayed near the public: average gap ' + Math.round(avg) + ' pts, final ' + end); }
+      var end = Math.round(alignmentGap());
+      if (avg <= 9) { add(Math.round(C.voters.per_gap_pt * (C.voters.free_gap - avg)), 'Stayed near the public: average gap ' + Math.round(avg) + ' pts, final ' + end); }
       else if (avg > C.voters.free_gap) { add(-Math.round(C.voters.per_gap_pt * (avg - C.voters.free_gap)), 'Far from the public: average gap ' + Math.round(avg) + ' pts, final ' + end); }
     }
     var low = PIDS.reduce(function (a, b) { return p[b] < p[a] ? b : a; });
@@ -5057,6 +5143,11 @@ function create(SPEC, D) {
       .sort(function (a, b) { return p[a] - p[b]; })
       .map(function (id) { return PNAMES[id] + ' finished on ' + p[id] + ' after ' + plural(S.turn, 'turn'); });
     while (out.length < 2) { out.push(spare.shift()); }
+    /* v6.2: coasting is always named when it cost Voters. */
+    if (S.inaction.peak >= 1) {
+      var coast = 'Coasting cost ' + plural(S.inaction.peak, 'Voter') + ': ' + plural(S.inaction.cautious, 'cautious Budget');
+      if (out.length >= 3) { out[2] = coast; } else { out.push(coast); }
+    }
     return out;
   }
   function summary() {
@@ -5073,6 +5164,7 @@ function create(SPEC, D) {
       gov: { label: netLabel(S.w.gov), value: round1(S.w.gov) },
       mood: { label: netLabel(S.w.mood), value: round1(S.w.mood) },
       gap: Math.round(Math.abs(S.w.gov - S.w.mood)),
+      driftGap: Math.round(driftGap()),
       outcome: win ? 'win' : 'loss',
       reasons: reasonsFor(win)
     };
@@ -5091,7 +5183,9 @@ function create(SPEC, D) {
         debt: round2(m.debt), deficit: round2(m.deficit), headroom: round2(m.headroom),
         gini: gini(m), livingStandards: round2(m.livingStandards)
       },
-      alignment: { publicMood: w.mood, govStance: w.gov, gap: round2(Math.abs(w.gov - w.mood)), lastDrift: copy(S.lastDrift) },
+      alignment: { publicMood: w.mood, govStance: w.gov, gap: round2(alignmentGap()), driftGap: driftGap(), lastDrift: copy(S.lastDrift) },
+      drift: { score: S.inaction.score, cautiousBudgets: S.inaction.cautious, budgets: S.inaction.budgets,
+        votersLost: driftLost(w), lastLine: S.inaction.line },
       marketSensitivity: sensitivity(m, false),
       bills: bills,
       billHistory: S.billHistory.map(function (row) { return row.slice(); }),
@@ -5379,8 +5473,10 @@ function renderAlignment() {
   setStyle('align-gap', 'left', pos(Math.min(w.mood, gov)));
   setStyle('align-gap', 'width', Math.min(100, Math.abs(gov - w.mood)) + '%');
   var d = s.lastDrift;
-  setText('drift-line', d.dir === 'steady' ? '● Public steady' :
-    (d.dir === 'left' ? '◀ Public drifted Left' : '▶ Public drifted Right') + ' (' + d.reason + ')');
+  var coasting = Math.round(Math.min(DATA.coef.inaction.gap_cap, DATA.coef.inaction.gap_per_pt * s.inaction.score));
+  setStyle('align-gap', 'width', Math.min(100, Math.abs(gov - w.mood) + coasting) + '%');
+  setText('drift-line', (coasting >= 1 ? 'Inaction gap +' + coasting + ' · ' : '') + (d.dir === 'steady' ? '● Public steady' :
+    (d.dir === 'left' ? '◀ Public drifted Left' : '▶ Public drifted Right') + ' (' + d.reason + ')'));
 }
 
 function renderMacro() {
@@ -5483,6 +5579,7 @@ function renderReveal() {
   if (r.mortgage.fade) { html += '<div class="reveal-line mortgage">' + esc(r.mortgage.fade) + '</div>'; }
   if (r.constitutional) { html += '<div class="reveal-line">' + BADGE + '<span>' + esc(r.constitutional.title) + ': ' + esc(r.constitutional.response) + '</span></div>'; }
   if (r.headline) { html += '<div class="reveal-line press"><span class="headline-risk">Front page</span>' + esc(r.headline) + '</div>'; }
+  if (r.drift) { html += '<div class="reveal-line press down-t">' + esc(r.drift) + '</div>'; }
   var lands = r.tailwinds.concat(r.landed);
   if (lands.length) { html += '<div class="reveal-line up-t">' + lands.map(esc).join(' · ') + '</div>'; }
   html += '<div class="reveal-line">' + r.chosen.map(function (c) {
@@ -5677,7 +5774,8 @@ function helpHtml() {
     '<details><summary><b>How it works</b></summary><ul class="mech">' +
     '<li>[A] Gilt Markets = ' + k.start + ' - ' + k.per_gilt_pt + ' per gilt point - ' + k.per_deficit_pt + ' per deficit point - ' + k.per_debt_pt + ' per debt point + ' + k.per_headroom_bn + ' per £bn headroom, all against the start.</li>' +
     '<li>[A] Economy = ' + e.base + ' + ' + e.per_growth_pt + ' x growth - ' + e.per_cpi_gap_pt + ' x CPI distance from ' + e.cpi_target + '% + ' + e.per_living_pt + ' x (living standards - 50) - ' + e.per_gilt_over_pt + ' per gilt point above the start.</li>' +
-    '<li>[A] Voters = ' + v.base + ' - ' + v.per_gap_pt + ' x (gap over ' + v.free_gap + ') - lost trust + ' + v.per_goodwill_pt + ' x goodwill (bad news weight ' + v.bad_news_weight + ') + ' + v.per_feelgood_pt + ' x (Economy over ' + v.feelgood_above + ') - ' + v.per_cpi_pt + ' x (CPI - 2) + ' + v.per_living_pt + ' x (living standards - 50).</li>' +
+    '<li>[A] Voters = ' + v.base + ' - ' + v.per_gap_pt + ' x (gap over ' + v.free_gap + ') - lost trust + ' + v.per_goodwill_pt + ' x goodwill (bad news weight ' + v.bad_news_weight + ') + ' + v.per_feelgood_pt + ' x (Economy over ' + v.feelgood_above + ') - ' + v.per_cpi_pt + ' x (CPI - 2) + ' + v.per_living_pt + ' x (living standards - 50) - office wear - drift penalty.</li>' +
+    '<li>[A] Drift: a Budget with three centre picks, or two with a small net lean and no live pressure tackled, adds ' + K.inaction.rise + ' plus ' + K.inaction.per_pressure + ' per live pressure; any other takes off ' + K.inaction.decay + '. Each point above ' + K.inaction.free + ' costs ' + K.inaction.per_pt + ' Voters (up to ' + K.inaction.cap + ') and widens your gap with the public. A snap election win clears it. Over half cautious Budgets rules out A*.</li>' +
     '<li>[A] Unfunded £1bn lifts gilts ' + K.gilt.base_bp_per_bn + 'bp x sensitivity (1 to ' + z.cap + '): high CPI, high yields, thin headroom, skipping the OBR.</li>' +
     '<li>[A] Bank Rate steps 0.25 or 0.5 towards ' + K.drift.rule_base + ' + ' + K.drift.rule_slope + ' x (CPI - 2) + ' + K.drift.rule_growth + ' x (growth - ' + K.drift.trend_growth + '). No cut during a gilt blow-out with CPI at or above 2%.</li>' +
     '<li>[A] Debt moves by (deficit - (growth + GDP deflator) x debt / 100) / 2 each turn.</li>' +
@@ -5708,7 +5806,7 @@ function resultHtml() {
   return '<div id="scorecard">' +
     '<div id="summary-card"' + (hallView ? ' hidden' : '') + '><h2>' + (s.completed ? 'Survived to ' + G.turnLabel(ST.total_turns) + ': your legacy' :'Game over: ' + esc(s.gameOverReason)) + '</h2>' +
     '<div class="sum-rows">' + summaryRows(sum) + '</div>' +
-    '<p class="sum-gov">Your government: <b>' + esc(sum.gov.label) + '</b> vs Public mood at the end: <b>' + esc(sum.mood.label) + '</b> · <span class="sum-gap">Gap ' + sum.gap + (sum.gap === 1 ? ' pt' : ' pts') + '</span></p>' +
+    '<p class="sum-gov">Your government: <b>' + esc(sum.gov.label) + '</b> vs Public mood at the end: <b>' + esc(sum.mood.label) + '</b> · <span class="sum-gap">Gap ' + sum.gap + (sum.gap === 1 ? ' pt' : ' pts') + '</span>' + (sum.driftGap ? ', plus ' + sum.driftGap + ' from inaction' : '') + '</p>' +
     '<h3>Why you ' + (win ? 'won' : 'lost') + '</h3><ul class="sum-why">' + sum.reasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
     '<div class="gradebox"><div class="grade">' + res.grade + '</div><div id="score-calc">' + esc(res.text) + '</div></div>' +
     '<p class="sum-foot">' + PIDS.map(function (id) { return NAMES[id] + ' <b>' + p[id] + '</b>'; }).join(' · ') + ' · ' + s.turn + ' of ' + ST.total_turns + ' turns</p></div>' +
