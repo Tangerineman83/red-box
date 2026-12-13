@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Red Box">
 <meta name="theme-color" content="#8B1E24">
-<title>RED BOX v6.2</title>
+<title>RED BOX v6.3</title>
 <style>
 :root{
   --crimson:#8B1E24; --crimson-dk:#6B141A; --cream:#F6F0E4; --paper:#FFFDF7; --edge:#E4DAC4;
@@ -482,13 +482,192 @@ button,input,summary,label{-webkit-tap-highlight-color:transparent;touch-action:
 
 @media (max-width: 1023px){#modal[data-kind="scorecard"] .sum-actions,#modal[data-kind="gameover"] .sum-actions{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));z-index:3;background:var(--paper);margin:8px 0 calc(-16px - env(safe-area-inset-bottom));padding:10px 0 calc(12px + env(safe-area-inset-bottom));box-shadow:0 -10px 12px -10px rgba(0,0,0,.25)}}
 .shock-bg{font-size:12px;margin-top:4px}
+
+/* ===== v6.3 visual layer: start ===== */
+@property --mood{syntax:'<number>';inherits:true;initial-value:0}
+:root{
+  --mood:0;
+  --party-left:#E4003B; --party-right:#0087DC; --party-centre:#5B6472;
+  --party-left-text:#B30C2F; --party-right-text:#005590; --party-centre-text:#465061;
+  --ink:#14213D; --box-red:#D0102F; --on-ink:#F7F5F0; --on-primary:#FFFFFF;
+  --page:#F2F0EC; --card:#FFFDF9; --card-soft:#F3F1EC; --line:#DEDAD2;
+  --text:#1F2633; --text-muted:#444B59;
+  --state-good:#17694A; --state-watch:#8F5200; --state-danger:#B3121B; --track:#E6E2DA;
+  --amber-bg:#FFF0CC; --amber-text:#6E4300; --red-bg:#FBE1E2; --red-text:#8E0F16;
+  --disabled-bg:#D9D6D0; --disabled-text:#3F4654; --ring:#005590; --ring-ink:#F2C75C;
+  --wash-edge:22; --wash-flat:10;
+  /* older token names now point at the new palette */
+  --crimson:var(--ink); --crimson-dk:var(--ink); --cream:var(--card-soft); --paper:var(--card); --edge:var(--line);
+  --slate:var(--text); --muted:var(--text-muted);
+  --left:var(--party-left-text); --centre:var(--party-centre-text); --right:var(--party-right-text);
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --display:var(--sans);
+  --fs-1:12px; --fs-4:20px; --fs-6:36px;
+  transition:--mood 1.2s ease;
+}
+
+/* mood wash: red from the left end, blue from the right end, plain warm grey at centre */
+html{background:var(--page)}
+body{background:transparent;color:var(--text)}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  --wl:clamp(0,calc(var(--mood) * -1.25),1); --wr:clamp(0,calc(var(--mood) * 1.25),1);
+  background-image:
+    linear-gradient(90deg,color-mix(in srgb,var(--party-left) calc(var(--wl) * var(--wash-edge) * 1%),transparent),color-mix(in srgb,var(--party-left) calc(var(--wl) * var(--wash-flat) * 1%),transparent)),
+    linear-gradient(90deg,color-mix(in srgb,var(--party-right) calc(var(--wr) * var(--wash-flat) * 1%),transparent),color-mix(in srgb,var(--party-right) calc(var(--wr) * var(--wash-edge) * 1%),transparent))}
+
+/* type */
+h1,h2,h3,h4,.g-label,#turn-label,#reveal-lean,.sum-label,.manifesto strong{font-family:var(--display);letter-spacing:-.01em}
+.kicker,.cat-name,.turn-tag,.faint,.analyst-view>em,.spectrum-pill b,.headline-risk,.impact,.later,.landed,.warn,.end,.marker span,.reveal-track i span,kbd,.g-metric,#market-sensitivity,.finals div,#hall table,#sheet ul.mech{font-size:var(--fs-1)}
+.analyst-view>em{font-family:var(--sans)}
+
+/* brand chrome: deep ink with a small despatch-box mark */
+#topbar{background:var(--ink);color:var(--on-ink);border-bottom:3px solid var(--box-red)}
+#topbar h1{letter-spacing:.14em;font-weight:800}
+#topbar h1::before{content:"";display:inline-block;width:14px;height:11px;margin-right:8px;border-radius:2px;background:var(--box-red)}
+.hbtns button{color:var(--on-ink);border-color:rgba(247,245,240,.45)}
+#btn-present,.primary{background:var(--ink);color:var(--on-primary);border:2px solid var(--ink);box-shadow:inset 0 -3px 0 var(--box-red),0 4px 12px rgba(20,33,61,.25);font-family:var(--display)}
+#presentbar{background:var(--ink);color:var(--on-ink)}
+#presentbar #btn-present{background:var(--on-primary);color:var(--ink);border-color:var(--on-primary)}
+#presentbar #btn-present:disabled,#btn-present:disabled{opacity:1;background:var(--disabled-bg);color:var(--disabled-text);border:2px dashed var(--disabled-text);box-shadow:none;cursor:not-allowed}
+
+/* focus */
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+#topbar button:focus-visible,#presentbar button:focus-visible{outline-color:var(--ring-ink)}
+
+/* surfaces */
+.tile,.panel,.category-card,#shock-card{border-color:var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(20,33,61,.06),0 6px 18px rgba(20,33,61,.06)}
+#shock-card{border-left:6px solid var(--ink)}
+#budget-reveal{border:2px solid var(--ink);border-radius:12px}
+
+/* HUD */
+.g-num{font-size:var(--fs-6);letter-spacing:-.02em}
+.bar{background:var(--track);height:10px;border-radius:5px}
+.bar .b-fill{background:var(--state-good);transition:width .5s ease,background-color .3s}
+.pillar[data-state="plain"] .b-fill{background:var(--text)}
+.pillar[data-state="watch"] .b-fill{background:var(--state-watch)}
+.pillar[data-state="danger"] .b-fill{background:var(--state-danger)}
+.pillar[data-state="watch"] .g-label::after{content:" \00b7  Watch";color:var(--state-watch)}
+.pillar[data-state="danger"] .g-label::after{content:" \00b7  Danger";color:var(--state-danger)}
+.bar u.tick{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--text);box-shadow:0 0 0 1px var(--card);text-decoration:none}
+
+/* lean meter and party colour */
+#align-track{background:linear-gradient(90deg,var(--party-left),#C9C6C0 50%,var(--party-right))}
+#align-gap{background:repeating-linear-gradient(45deg,rgba(20,33,61,.7) 0 3px,rgba(255,255,255,.55) 3px 6px)}
+#marker-public{background:var(--card);border-color:var(--party-centre)}
+#marker-gov{background:var(--party-centre);border:3px solid var(--card);box-shadow:0 0 0 2px var(--ink)}
+#marker-public[data-side="left"]{border-color:var(--party-left)}
+#marker-public[data-side="right"]{border-color:var(--party-right)}
+#marker-gov[data-side="left"]{background:var(--party-left)}
+#marker-gov[data-side="right"]{background:var(--party-right)}
+.reveal-track,.mini,.mini-track{background:linear-gradient(90deg,var(--party-left),#D6D3CD 50%,var(--party-right))}
+.rt-public{border-color:var(--party-centre)}
+.rt-before{border-color:var(--ink);background:var(--card)}
+.rt-after{background:var(--party-centre);border:3px solid var(--card);box-shadow:0 0 0 2px var(--ink)}
+.rt-public[data-side="left"]{border-color:var(--party-left)}
+.rt-public[data-side="right"]{border-color:var(--party-right)}
+.rt-after[data-side="left"]{background:var(--party-left)}
+.rt-after[data-side="right"]{background:var(--party-right)}
+.spectrum-pill b{background:var(--party-centre-text)}
+.spectrum-pill[data-lean="left"] b{background:var(--party-left-text)}
+.spectrum-pill[data-lean="right"] b{background:var(--party-right-text)}
+[data-side="left"]>.sum-label,b.lean-left,#reveal-lean[data-side="left"]{color:var(--party-left-text)}
+[data-side="right"]>.sum-label,b.lean-right,#reveal-lean[data-side="right"]{color:var(--party-right-text)}
+[data-side="centre"]>.sum-label,b.lean-centre{color:var(--party-centre-text)}
+.sum-row[data-side="left"] .mini-track em{background:var(--party-left)}
+.sum-row[data-side="right"] .mini-track em{background:var(--party-right)}
+
+/* drift warnings: amber, then red, always with an icon and the words */
+#drift-line[data-warn]{align-self:center;margin-top:4px;padding:2px 10px;border-radius:999px;font-weight:700;background:var(--amber-bg);color:var(--amber-text);border:1px solid currentColor}
+#drift-line[data-warn="high"]{background:var(--red-bg);color:var(--red-text)}
+#drift-line[data-warn]::before,.drift-warn::before{content:"\26a0\fe0e  "}
+.reveal-line.press.drift-warn,#chronicle li.drift-warn,#sheet ul.mech li.drift-warn{background:var(--amber-bg);color:var(--amber-text);border-left:4px solid var(--state-danger);border-radius:8px;padding:6px 10px}
+
+/* choice cards */
+.bill-option{background:var(--card-soft);border-color:var(--line);border-radius:10px;padding:12px 8px;gap:8px;transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
+.bill-option:hover{border-color:var(--ink);box-shadow:0 6px 16px rgba(20,33,61,.14)}
+.bill-option:active{transform:translateY(1px);box-shadow:none}
+.bill-option.selected{background:var(--card);border-color:var(--ink);box-shadow:0 0 0 3px var(--ink),0 8px 20px rgba(20,33,61,.18)}
+.shock-response{transition:transform .15s ease,box-shadow .15s ease}
+.shock-response:hover{border-color:var(--ink);box-shadow:0 6px 16px rgba(20,33,61,.14)}
+
+/* modals and big moments */
+#modal{background:rgba(20,33,61,.36);-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2)}
+#sheet{border-top-color:var(--ink);border-radius:16px;box-shadow:0 24px 70px rgba(20,33,61,.4);animation:rise .35s ease}
+.grade{background:var(--ink);color:var(--on-primary);border:3px solid var(--card);box-shadow:0 0 0 3px var(--box-red),0 10px 24px rgba(20,33,61,.3);font-family:var(--display);min-width:1.9em;text-align:center}
+.votebar{position:relative;height:16px;margin:12px 0 4px;border-radius:8px;background:var(--track);overflow:hidden}
+.votebar i{position:absolute;left:0;top:0;bottom:0;background:var(--state-good);transform-origin:left;animation:grow .8s ease}
+.votebar.fail i{background:var(--state-danger)}
+.votebar u{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--text);box-shadow:0 0 0 1px var(--card)}
+.votekey{display:flex;justify-content:space-between;font-size:var(--fs-1);color:var(--text-muted)}
+.govmeter{display:flex;align-items:center;gap:8px;margin:14px 0 4px;font-size:var(--fs-1);font-weight:700}
+.govmeter .l{color:var(--party-left-text)}
+.govmeter .r{color:var(--party-right-text)}
+.govmeter .mini-track{flex:1}
+.govmeter[data-side="left"] em{background:var(--party-left)}
+.govmeter[data-side="right"] em{background:var(--party-right)}
+.manifesto:hover{border-color:var(--ink);box-shadow:0 6px 16px rgba(20,33,61,.14)}
+.odds{color:var(--ink)}
+#hall tr.me{background:var(--amber-bg)}
+
+/* motion */
+#budget-reveal[data-open="true"]{animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+
+@media (min-width:1024px){
+  #cards{flex:0 0 auto}
+  .options{flex:0 0 auto;max-height:none}
+  .bill-option:hover,.bill-option.selected{transform:translateY(-2px)}
+  #macro{gap:8px;padding:8px 10px}
+  .macro{padding:4px 10px;background:var(--card);border:1px solid var(--line);border-radius:999px;font-size:var(--fs-1)}
+  .g-metric{line-height:1.35}
+  .g-row{min-height:40px}
+}
+
+@media (max-width: 1023px){
+  body{background:transparent}
+  #topbar{background:transparent;border:0}
+  #hud::before{background:var(--ink);border-bottom:2px solid var(--box-red)}
+  .g-num{font-size:var(--fs-4)}
+  .bar{height:8px}
+  .kicker,.cat-name,.turn-tag,.faint,.analyst-view>em,.spectrum-pill b,.headline-risk,.impact,.later,.landed,.warn,.end,.marker span,.reveal-track i span,.g-metric,#sheet ul.mech,.finals div,#hall table,#sheet #hall table,.g-label,#hud-line,#drift-line,#sens-chip,#menu-info,.macro small,#summary-card #score-calc,#sheet p.sum-foot,.sum-row small,.sum-title,.shock-history,.scope-line,.shock-bg,.votekey,.govmeter,.badge-constitutional,.why,.reveal-row small,.pillar .impact{font-size:13px}
+  .pillar[data-state="watch"] .g-label::after{content:" !"}
+  .pillar[data-state="danger"] .g-label::after{content:" !!"}
+  #presentbar{background:var(--card);color:var(--text)}
+  #presentbar #btn-present{background:var(--ink);color:var(--on-primary);border-color:var(--ink)}
+  #presentbar #btn-present:disabled{background:var(--disabled-bg);color:var(--disabled-text);border-color:var(--disabled-text)}
+  #btn-present:not(:disabled){box-shadow:inset 0 -3px 0 var(--box-red),0 4px 14px rgba(20,33,61,.3)}
+  #drift-line[data-warn]{justify-self:start;align-self:center;padding:2px 8px}
+  .bill-option{padding:12px}
+  .bill-option:hover{box-shadow:none;border-color:var(--line)}
+  .bill-option.selected,.bill-option.selected:hover{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink),0 6px 16px rgba(20,33,61,.16)}
+  .hud-btns button,.seg-btn,.sheet-done,summary,.shock-response,#sheet button{min-height:44px}
+  .hud-btns button,.sheet-done{min-width:44px}
+  #modal #sheet{border-radius:18px 18px 0 0;animation:sheet-up .28s ease}
+  #budget-reveal[data-open="true"]{animation:sheet-up .28s ease;border:0;border-top:3px solid var(--ink);border-radius:18px 18px 0 0}
+  .hbtns button{color:var(--text)}
+  #topbar .hbtns button:focus-visible,#presentbar button:focus-visible{outline-color:var(--ring)}
+  .shock-response:hover{border-color:var(--line);box-shadow:none}
+}
+@supports ((-webkit-backdrop-filter:blur(1px)) or (backdrop-filter:blur(1px))){
+  @media (max-width: 1023px){
+    #hud::before{background:rgba(20,33,61,.93)}
+  }
+}
+@media (prefers-reduced-motion: reduce){
+  :root,*,*::before,*::after{transition:none !important;animation:none !important}
+  .bill-option:hover,.bill-option.selected,.bill-option:active{transform:none}
+}
+/* owner fix: last serif buttons and phone press callout use the display stack */
+.sum-actions .secondary,.sum-actions .primary,.secondary,.reveal-line.press{font-family:var(--display)}
+/* ===== v6.3 visual layer: end ===== */
 </style>
 </head>
 <body>
 <div id="app">
   <div id="hud">
   <header id="topbar">
-    <h1>RED BOX v6.2</h1>
+    <h1>RED BOX v6.3</h1>
     <div class="turnbox"><span id="turn-label"></span><span id="term-label"></span></div>
     <div class="hbtns">
       <button type="button" id="btn-help" data-action="help">How to play</button>
@@ -520,7 +699,7 @@ button,input,summary,label{-webkit-tap-highlight-color:transparent;touch-action:
     <div class="tile pillar" id="pillar-voters" data-value="">
       <span class="g-label">Voters</span>
       <div class="g-row"><span class="g-num" id="pnum-voters"></span><span id="pdelta-voters"></span></div>
-      <div class="bar"><i class="b-fill" id="pfill-voters"></i><i class="b-ghost" id="pghost-voters"></i></div>
+      <div class="bar"><i class="b-fill" id="pfill-voters"></i><i class="b-ghost" id="pghost-voters"></i><u class="tick" id="ptick-voters" aria-hidden="true"></u></div>
       <span class="g-metric" id="pmetric-voters"></span>
     </div>
     <div class="tile" id="alignment">
@@ -659,7 +838,7 @@ button,input,summary,label{-webkit-tap-highlight-color:transparent;touch-action:
 }
 </script>
 <script type="application/json" id="v4-data">{
- "version": "6.2",
+ "version": "6.3",
  "coef": {
   "markets": {
    "start": 59,
@@ -5364,6 +5543,22 @@ function money(v) { return (v < 0 ? '-' : '') + '£' + Math.abs(v).toFixed(1) + 
 function signClass(v) { return v > 0 ? 'up' : (v < 0 ? 'down' : ''); }
 function signed(v) { return v > 0 ? '▲ +' + v : (v < 0 ? '▼ ' + v : '● 0'); }
 function pos(v) { return Math.min(100, Math.max(0, v + 50)) + '%'; }
+function side(v) { return v < -5 ? 'left' : (v > 5 ? 'right' : 'centre'); }
+function labelSide(label) { return /Left/.test(label) ? 'left' : (/Right/.test(label) ? 'right' : 'centre'); }
+/* Page wash follows public mood only, which the meter already shows. */
+function renderMood() {
+  var mood = G.getState().alignment.publicMood;
+  var root = document.documentElement;
+  if (!root || !root.style || !root.style.setProperty) { return; }
+  /* the engine clamps public mood to -50..50, so this spans -1..1 */
+  root.style.setProperty('--mood', String(Math.max(-1, Math.min(1, mood / 50))));
+  root.setAttribute('data-mood-side', side(mood));
+}
+function voteBar(voters, need) {
+  return '<div class="votebar ' + (voters >= need ? 'pass' : 'fail') + '" aria-hidden="true"><i style="width:' + Math.min(100, Math.max(0, voters)) + '%"></i><u style="left:' + need + '%"></u></div>' +
+    '<div class="votekey"><span>Voters ' + voters + '</span><span>Needed ' + need + '</span></div>';
+}
+
 /* ---------- display fragments ---------- */
 /* Only for the manifestos and for choices already presented. The tag and colour follow the lean value. */
 function pill(value) {
@@ -5439,7 +5634,11 @@ function renderPillars(p) {
     var el = byId('pillar-' + id);
     if (el) {
       el.setAttribute('data-value', String(v));
-      el.classList.toggle('danger', (id === 'markets' && v < GILT.threshold_below) || (id === 'voters' && v < SNAP.threshold_below));
+      var bad = (id === 'markets' && v < GILT.threshold_below) || (id === 'voters' && v < SNAP.threshold_below);
+      el.classList.toggle('danger', bad);
+      /* words only at real game thresholds: gilt crisis, snap election, election pass mark. Economy has none. */
+      var watch = id === 'voters' && v < ST.scheduled_election_pass_threshold;
+      el.setAttribute('data-state', bad ? 'danger' : (watch ? 'watch' : (id === 'economy' ? 'plain' : 'healthy')));
     }
     setText('pnum-' + id, String(v));
     setText('pmetric-' + id, metric[id]);
@@ -5452,6 +5651,7 @@ function renderPillars(p) {
       ghost.style.width = Math.abs(d) + '%';
     }
   });
+  setStyle('ptick-voters', 'left', ST.scheduled_election_pass_threshold + '%');
   var sens = G.sensitivity();
   var show = sens.multiplier >= DATA.coef.sensitivity.show_at;
   var short = sens.reasons.map(function (r) { return r.replace('high gilt yields', 'yields'); });
@@ -5472,9 +5672,17 @@ function renderAlignment() {
   setStyle('marker-gov', 'left', pos(gov));
   setStyle('align-gap', 'left', pos(Math.min(w.mood, gov)));
   setStyle('align-gap', 'width', Math.min(100, Math.abs(gov - w.mood)) + '%');
+  setAttr('marker-public', 'data-side', side(w.mood));
+  setAttr('marker-gov', 'data-side', side(gov));
+  renderMood();
   var d = s.lastDrift;
   var coasting = Math.round(Math.min(DATA.coef.inaction.gap_cap, DATA.coef.inaction.gap_per_pt * s.inaction.score));
   setStyle('align-gap', 'width', Math.min(100, Math.abs(gov - w.mood) + coasting) + '%');
+  var line = byId('drift-line');
+  if (line) {
+    if (coasting >= 1) { line.setAttribute('data-warn', coasting >= 4 ? 'high' : 'watch'); }
+    else if (line.removeAttribute) { line.removeAttribute('data-warn'); }
+  }
   setText('drift-line', (coasting >= 1 ? 'Inaction gap +' + coasting + ' · ' : '') + (d.dir === 'steady' ? '● Public steady' :
     (d.dir === 'left' ? '◀ Public drifted Left' : '▶ Public drifted Right') + ' (' + d.reason + ')'));
 }
@@ -5566,9 +5774,10 @@ function renderReveal() {
   if (bar && bar.style) { bar.style.display = open ? 'none' : ''; }
   if (!open) { setHTML('reveal-body', ''); setHTML('reveal-track', ''); setText('reveal-lean', ''); return; }
   setText('reveal-lean', 'Net Budget lean: ' + r.netLeanLabel + ' (' + plus(r.netLean) + ')');
-  setHTML('reveal-track', '<i class="rt-public" style="left:' + pos(r.publicMood) + '"><span>Public</span></i>' +
+  setAttr('reveal-lean', 'data-side', labelSide(r.netLeanLabel));
+  setHTML('reveal-track', '<i class="rt-public" data-side="' + side(r.publicMood) + '" style="left:' + pos(r.publicMood) + '"><span>Public</span></i>' +
     '<i class="rt-before" style="left:' + pos(r.govBefore) + '"><span>' + (Math.abs(r.govAfter - r.govBefore) < 8 ? '' : 'You before') + '</span></i>' +
-    '<i class="rt-after" style="left:' + pos(r.govAfter) + '"><span>You after</span></i>');
+    '<i class="rt-after" data-side="' + side(r.govAfter) + '" style="left:' + pos(r.govAfter) + '"><span>You after</span></i>');
   var html = r.rows.map(function (row) {
     var gap = row.actual - row.analyst;
     var why = row.reasons.slice(0, Math.abs(gap) >= 2 ? 2 : 1).join(', ');
@@ -5579,7 +5788,7 @@ function renderReveal() {
   if (r.mortgage.fade) { html += '<div class="reveal-line mortgage">' + esc(r.mortgage.fade) + '</div>'; }
   if (r.constitutional) { html += '<div class="reveal-line">' + BADGE + '<span>' + esc(r.constitutional.title) + ': ' + esc(r.constitutional.response) + '</span></div>'; }
   if (r.headline) { html += '<div class="reveal-line press"><span class="headline-risk">Front page</span>' + esc(r.headline) + '</div>'; }
-  if (r.drift) { html += '<div class="reveal-line press down-t">' + esc(r.drift) + '</div>'; }
+  if (r.drift) { html += '<div class="reveal-line press down-t drift-warn">' + esc(r.drift) + '</div>'; }
   var lands = r.tailwinds.concat(r.landed);
   if (lands.length) { html += '<div class="reveal-line up-t">' + lands.map(esc).join(' · ') + '</div>'; }
   html += '<div class="reveal-line">' + r.chosen.map(function (c) {
@@ -5637,7 +5846,8 @@ function renderSide() {
   setHTML('chronicle', s.chron.slice(0, 8).map(function (c) {
     var text = esc(c.text);
     if (c.constitutional) { text = /^Constitutional:/.test(text) ? BADGE + text.slice('Constitutional'.length) : BADGE + ' ' + text; }
-    return '<li><span class="turn-tag">T' + c.turn + '</span>' + text + '</li>';
+    var warn = /drift sets in|chancellor of drift|nothing gets decided/i.test(c.text) ? ' class="drift-warn"' : '';
+    return '<li' + warn + '><span class="turn-tag">T' + c.turn + '</span>' + text + '</li>';
   }).join(''));
 }
 
@@ -5775,7 +5985,7 @@ function helpHtml() {
     '<li>[A] Gilt Markets = ' + k.start + ' - ' + k.per_gilt_pt + ' per gilt point - ' + k.per_deficit_pt + ' per deficit point - ' + k.per_debt_pt + ' per debt point + ' + k.per_headroom_bn + ' per £bn headroom, all against the start.</li>' +
     '<li>[A] Economy = ' + e.base + ' + ' + e.per_growth_pt + ' x growth - ' + e.per_cpi_gap_pt + ' x CPI distance from ' + e.cpi_target + '% + ' + e.per_living_pt + ' x (living standards - 50) - ' + e.per_gilt_over_pt + ' per gilt point above the start.</li>' +
     '<li>[A] Voters = ' + v.base + ' - ' + v.per_gap_pt + ' x (gap over ' + v.free_gap + ') - lost trust + ' + v.per_goodwill_pt + ' x goodwill (bad news weight ' + v.bad_news_weight + ') + ' + v.per_feelgood_pt + ' x (Economy over ' + v.feelgood_above + ') - ' + v.per_cpi_pt + ' x (CPI - 2) + ' + v.per_living_pt + ' x (living standards - 50) - office wear - drift penalty.</li>' +
-    '<li>[A] Drift: a Budget with three centre picks, or two with a small net lean and no live pressure tackled, adds ' + K.inaction.rise + ' plus ' + K.inaction.per_pressure + ' per live pressure; any other takes off ' + K.inaction.decay + '. Each point above ' + K.inaction.free + ' costs ' + K.inaction.per_pt + ' Voters (up to ' + K.inaction.cap + ') and widens your gap with the public. A snap election win clears it. Over half cautious Budgets rules out A*.</li>' +
+    '<li class="drift-warn">[A] Drift: a Budget with three centre picks, or two with a small net lean and no live pressure tackled, adds ' + K.inaction.rise + ' plus ' + K.inaction.per_pressure + ' per live pressure; any other takes off ' + K.inaction.decay + '. Each point above ' + K.inaction.free + ' costs ' + K.inaction.per_pt + ' Voters (up to ' + K.inaction.cap + ') and widens your gap with the public. A snap election win clears it. Over half cautious Budgets rules out A*.</li>' +
     '<li>[A] Unfunded £1bn lifts gilts ' + K.gilt.base_bp_per_bn + 'bp x sensitivity (1 to ' + z.cap + '): high CPI, high yields, thin headroom, skipping the OBR.</li>' +
     '<li>[A] Bank Rate steps 0.25 or 0.5 towards ' + K.drift.rule_base + ' + ' + K.drift.rule_slope + ' x (CPI - 2) + ' + K.drift.rule_growth + ' x (growth - ' + K.drift.trend_growth + '). No cut during a gilt blow-out with CPI at or above 2%.</li>' +
     '<li>[A] Debt moves by (deficit - (growth + GDP deflator) x debt / 100) / 2 each turn.</li>' +
@@ -5789,7 +5999,7 @@ function helpHtml() {
 function summaryRows(sum) {
   return sum.categories.map(function (c) {
     var dot = c.picks ? '<em style="left:' + Math.min(96, Math.max(4, (c.avg + 1) * 50)) + '%"></em>' : '';
-    return '<div class="sum-row" data-cat="' + c.id + '"><span class="sum-title">' + esc(c.title) + '</span><b class="sum-label">' + esc(c.label) + '</b>' +
+    return '<div class="sum-row" data-cat="' + c.id + '" data-side="' + (c.picks ? labelSide(c.label) : 'centre') + '"><span class="sum-title">' + esc(c.title) + '</span><b class="sum-label">' + esc(c.label) + '</b>' +
       '<i class="mini-track" aria-hidden="true">' + dot + '</i><small>' + (c.picks ? c.picks + (c.picks === 1 ? ' pick' : ' picks') : 'No picks') + '</small></div>';
   }).join('');
 }
@@ -5806,8 +6016,9 @@ function resultHtml() {
   return '<div id="scorecard">' +
     '<div id="summary-card"' + (hallView ? ' hidden' : '') + '><h2>' + (s.completed ? 'Survived to ' + G.turnLabel(ST.total_turns) + ': your legacy' :'Game over: ' + esc(s.gameOverReason)) + '</h2>' +
     '<div class="sum-rows">' + summaryRows(sum) + '</div>' +
-    '<p class="sum-gov">Your government: <b>' + esc(sum.gov.label) + '</b> vs Public mood at the end: <b>' + esc(sum.mood.label) + '</b> · <span class="sum-gap">Gap ' + sum.gap + (sum.gap === 1 ? ' pt' : ' pts') + '</span>' + (sum.driftGap ? ', plus ' + sum.driftGap + ' from inaction' : '') + '</p>' +
+    '<p class="sum-gov">Your government: <b class="lean-' + labelSide(sum.gov.label) + '">' + esc(sum.gov.label) + '</b> vs Public mood at the end: <b class="lean-' + labelSide(sum.mood.label) + '">' + esc(sum.mood.label) + '</b> · <span class="sum-gap">Gap ' + sum.gap + (sum.gap === 1 ? ' pt' : ' pts') + '</span>' + (sum.driftGap ? ', plus ' + sum.driftGap + ' from inaction' : '') + '</p>' +
     '<h3>Why you ' + (win ? 'won' : 'lost') + '</h3><ul class="sum-why">' + sum.reasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
+    (/election/i.test(s.gameOverReason || '') && typeof s.electionVoters === 'number' ? voteBar(s.electionVoters, ST.scheduled_election_pass_threshold) : '') +
     '<div class="gradebox"><div class="grade">' + res.grade + '</div><div id="score-calc">' + esc(res.text) + '</div></div>' +
     '<p class="sum-foot">' + PIDS.map(function (id) { return NAMES[id] + ' <b>' + p[id] + '</b>'; }).join(' · ') + ' · ' + s.turn + ' of ' + ST.total_turns + ' turns</p></div>' +
     '<div id="hall"' + (hallView ? '' : ' hidden') + '><h2>Hall of Chancellors</h2>' +
@@ -5856,10 +6067,11 @@ function modalSpec() {
       }).join('') + '</div>');
   }
   if (ph === 'election') {
-    return modal('election', '<h2>Re-elected</h2><p>' + esc(G.turnLabel(s.turn)) + ' General Election: Voters ' + s.electionVoters + ', needed ' + ST.scheduled_election_pass_threshold + '.</p>', 'advance', 'Begin the new Parliament');
+    return modal('election', '<h2>Re-elected</h2><p>' + esc(G.turnLabel(s.turn)) + ' General Election: Voters ' + s.electionVoters + ', needed ' + ST.scheduled_election_pass_threshold + '.</p>' + voteBar(s.electionVoters, ST.scheduled_election_pass_threshold) +
+      '<div class="govmeter" data-side="' + side(s.govShown) + '"><span class="l">&#9664; Left</span><i class="mini-track" aria-hidden="true"><em style="left:' + pos(s.govShown) + '"></em></i><span class="r">Right &#9654;</span></div><p class="votekey">The dot is your government (You).</p>', 'advance', 'Begin the new Parliament');
   }
   if (ph === 'snap') {
-    return modal('snap', '<h2>Snap election</h2><p>Voters ' + p.voters + ' is below ' + SNAP.threshold_below + '.</p><p>You have one lifeline.</p>', 'advance', 'Choose a manifesto');
+    return modal('snap', '<h2>Snap election</h2><p>Voters ' + p.voters + ' is below ' + SNAP.threshold_below + '.</p><p>You have one lifeline.</p>' + voteBar(p.voters, SNAP.threshold_below), 'advance', 'Choose a manifesto');
   }
   if (ph === 'manifesto') { return modal('manifesto', manifestoHtml()); }
   if (ph === 'snap-result') {
