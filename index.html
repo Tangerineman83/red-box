@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Red Box">
 <meta name="theme-color" content="#8B1E24">
-<title>RED BOX v6.3</title>
+<title>RED BOX v6.4</title>
 <style>
 :root{
   --crimson:#8B1E24; --crimson-dk:#6B141A; --cream:#F6F0E4; --paper:#FFFDF7; --edge:#E4DAC4;
@@ -286,6 +286,7 @@ button,input,summary,label{-webkit-tap-highlight-color:transparent;touch-action:
   .hbtns button:hover{background:var(--cream)}
   .hbtns button+button{border-top:.5px solid var(--edge)}
   #menu-info{display:block;font-size:12px;color:var(--muted);padding:8px 14px 4px}
+  #menu-version{display:block;font-size:11px;color:var(--muted);padding:2px 14px 8px;opacity:.8}
 
   /* pillar meters */
   #cockpit{display:contents}
@@ -661,18 +662,23 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 /* owner fix: last serif buttons and phone press callout use the display stack */
 .sum-actions .secondary,.sum-actions .primary,.secondary,.reveal-line.press{font-family:var(--display)}
 /* ===== v6.3 visual layer: end ===== */
-</style>
+/* v6.4:begin */
+.policy-tag{display:inline-block;align-self:flex-start;margin-top:4px;padding:1px 6px;border:1px solid var(--edge);border-radius:6px;font-size:11px;font-weight:600}
+.policy-stem{grid-column:1/-1;font-size:12px;line-height:1.35;margin:2px 0}
+.options:has(.policy-stem){grid-template-rows:min-content}
+/* v6.4:end */</style>
 </head>
 <body>
 <div id="app">
   <div id="hud">
   <header id="topbar">
-    <h1>RED BOX v6.3</h1>
+    <h1>RED BOX v6.4</h1>
     <div class="turnbox"><span id="turn-label"></span><span id="term-label"></span></div>
     <div class="hbtns">
       <button type="button" id="btn-help" data-action="help">How to play</button>
       <button type="button" id="btn-restart" data-action="ask-restart">Restart</button>
       <span class="m-only" id="menu-info"></span>
+      <span class="m-only" id="menu-version">RED BOX v6.4</span>
     </div>
     <span class="m-only" id="hud-line"></span>
     <div class="hud-btns m-only">
@@ -838,7 +844,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 }
 </script>
 <script type="application/json" id="v4-data">{
- "version": "6.3",
+ "version": "6.4",
  "coef": {
   "markets": {
    "start": 59,
@@ -1159,7 +1165,10 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": "uk-2023-ni-cuts-mansion-house-labour-landslide#D1"
     }
    ],
-   "theme": "personal_tax"
+   "theme": "personal_tax",
+   "standing": {
+    "kind": "increment"
+   }
   },
   {
    "id": "employer_ni",
@@ -1206,7 +1215,10 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      }
     }
    ],
-   "theme": "business_tax"
+   "theme": "business_tax",
+   "standing": {
+    "kind": "increment"
+   }
   },
   {
    "id": "fuel_duty",
@@ -1252,7 +1264,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "consumer_tax"
+   "theme": "consumer_tax",
+   "standing": {
+    "kind": "position",
+    "key": "fuel_duty",
+    "values": [
+     "Raise fuel duty by 5p",
+     "Freeze fuel duty again",
+     "Cut fuel duty by 5p"
+    ],
+    "status_quo": null
+   }
   },
   {
    "id": "vat",
@@ -1304,7 +1326,10 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": "uk-2010-coalition-emergency-budget#D2"
     }
    ],
-   "theme": "consumer_tax"
+   "theme": "consumer_tax",
+   "standing": {
+    "kind": "increment"
+   }
   },
   {
    "id": "top_rate",
@@ -1348,7 +1373,20 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": "uk-2022-mini-budget-gilt-ldi-crisis#D1"
     }
    ],
-   "theme": "personal_tax"
+   "theme": "personal_tax",
+   "standing": {
+    "kind": "position",
+    "key": "top_rate",
+    "values": [
+     "Lift top rate to 50p",
+     "Keep the 45p top rate",
+     "Abolish the 45p top rate"
+    ],
+    "status_quo": "centre",
+    "restore": {
+     "centre": "Return to the 45p top rate"
+    }
+   }
   },
   {
    "id": "pension_relief",
@@ -1388,7 +1426,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "personal_tax"
+   "theme": "personal_tax",
+   "standing": {
+    "kind": "position",
+    "key": "pension_relief",
+    "values": [
+     "Flat 30% pension tax relief",
+     "Freeze the tax-free cash limit",
+     "Raise pension saving allowances"
+    ],
+    "status_quo": null
+   }
   },
   {
    "id": "capital_gains",
@@ -1428,7 +1476,20 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "personal_tax"
+   "theme": "personal_tax",
+   "standing": {
+    "kind": "position",
+    "key": "capital_gains",
+    "values": [
+     "Tax gains like income",
+     "Keep current gains rates",
+     "Cut capital gains tax"
+    ],
+    "status_quo": "centre",
+    "restore": {
+     "centre": "Return to the original gains rates"
+    }
+   }
   },
   {
    "id": "corp_tax",
@@ -1473,7 +1534,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      }
     }
    ],
-   "theme": "business_tax"
+   "theme": "business_tax",
+   "standing": {
+    "kind": "position",
+    "key": "corp_tax",
+    "values": [
+     "Raise corporation tax to 28%",
+     "Lock the rate at 25%",
+     "Cut corporation tax to 21%"
+    ],
+    "status_quo": "centre"
+   }
   },
   {
    "id": "inheritance",
@@ -1516,7 +1587,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "personal_tax"
+   "theme": "personal_tax",
+   "standing": {
+    "kind": "position",
+    "key": "inheritance",
+    "values": [
+     "End farm and business reliefs",
+     "Extend the inheritance threshold freeze",
+     "Scrap inheritance tax"
+    ],
+    "status_quo": null
+   }
   },
   {
    "id": "north_sea",
@@ -1562,7 +1643,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      }
     }
    ],
-   "theme": "business_tax"
+   "theme": "business_tax",
+   "standing": {
+    "kind": "position",
+    "key": "north_sea",
+    "values": [
+     "Raise and extend windfall tax",
+     "Tax only when prices spike",
+     "Scrap windfall tax early"
+    ],
+    "status_quo": null
+   }
   },
   {
    "id": "council_tax",
@@ -1606,7 +1697,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "personal_tax"
+   "theme": "personal_tax",
+   "standing": {
+    "kind": "position",
+    "key": "council_tax",
+    "values": [
+     "Revalue homes, charge mansions more",
+     "Add two new top bands",
+     "Freeze council tax bills"
+    ],
+    "status_quo": null
+   }
   },
   {
    "id": "duties",
@@ -1645,7 +1746,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "consumer_tax"
+   "theme": "consumer_tax",
+   "standing": {
+    "kind": "position",
+    "key": "duties",
+    "values": [
+     "Sharply raise gambling duty",
+     "Uprate duties with inflation",
+     "Cut pub and drink duty"
+    ],
+    "status_quo": null
+   }
   },
   {
    "id": "winter_fuel",
@@ -1688,7 +1799,20 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": "uk-2024-reeves-budget-employer-ni#D3"
     }
    ],
-   "theme": "pensions"
+   "theme": "pensions",
+   "standing": {
+    "kind": "position",
+    "key": "winter_fuel",
+    "values": [
+     "Restore winter fuel for all",
+     "Keep the £35k income test",
+     "Limit to Pension Credit claimants"
+    ],
+    "status_quo": "centre",
+    "restore": {
+     "centre": "Return to the £35k income test"
+    }
+   }
   },
   {
    "id": "state_pension",
@@ -1746,7 +1870,20 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      }
     }
    ],
-   "theme": "pensions"
+   "theme": "pensions",
+   "standing": {
+    "kind": "position",
+    "key": "pension",
+    "values": [
+     "Triple Lock",
+     "Double Lock",
+     "CPI only"
+    ],
+    "status_quo": "left",
+    "restore": {
+     "left": "Restore the triple lock"
+    }
+   }
   },
   {
    "id": "disability",
@@ -1794,7 +1931,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": "uk-2025-gilt-pressure-welfare-squeeze#D1"
     }
    ],
-   "theme": "welfare"
+   "theme": "welfare",
+   "standing": {
+    "kind": "position",
+    "key": "disability",
+    "values": [
+     "Protect disability benefits in full",
+     "Fund back-to-work support",
+     "Tighten disability benefit rules"
+    ],
+    "status_quo": "left"
+   }
   },
   {
    "id": "child_benefits",
@@ -1839,7 +1986,10 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "welfare"
+   "theme": "welfare",
+   "standing": {
+    "kind": "increment"
+   }
   },
   {
    "id": "nhs",
@@ -1890,7 +2040,10 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "services"
+   "theme": "services",
+   "standing": {
+    "kind": "increment"
+   }
   },
   {
    "id": "public_pay",
@@ -1937,7 +2090,10 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "services"
+   "theme": "services",
+   "standing": {
+    "kind": "increment"
+   }
   },
   {
    "id": "energy_bills",
@@ -1981,7 +2137,10 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "energy_utilities"
+   "theme": "energy_utilities",
+   "standing": {
+    "kind": "increment"
+   }
   },
   {
    "id": "defence",
@@ -2027,7 +2186,10 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "services"
+   "theme": "services",
+   "standing": {
+    "kind": "increment"
+   }
   },
   {
    "id": "childcare",
@@ -2075,7 +2237,10 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "welfare"
+   "theme": "welfare",
+   "standing": {
+    "kind": "increment"
+   }
   },
   {
    "id": "job_support",
@@ -2122,7 +2287,10 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "welfare"
+   "theme": "welfare",
+   "standing": {
+    "kind": "increment"
+   }
   },
   {
    "id": "student_loans",
@@ -2175,7 +2343,10 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      }
     }
    ],
-   "theme": "welfare"
+   "theme": "welfare",
+   "standing": {
+    "kind": "increment"
+   }
   },
   {
    "id": "councils",
@@ -2222,7 +2393,10 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      }
     }
    ],
-   "theme": "services"
+   "theme": "services",
+   "standing": {
+    "kind": "increment"
+   }
   },
   {
    "id": "fiscal_rules",
@@ -2267,7 +2441,20 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "rules_growth"
+   "theme": "rules_growth",
+   "standing": {
+    "kind": "position",
+    "key": "fiscal_rules",
+    "values": [
+     "New debt rule to invest more",
+     "Keep the current rules",
+     "Adopt a strict debt rule"
+    ],
+    "status_quo": "centre",
+    "restore": {
+     "centre": "Return to the original fiscal rules"
+    }
+   }
   },
   {
    "id": "scrutiny",
@@ -2310,7 +2497,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": "uk-2022-mini-budget-gilt-ldi-crisis#D1"
     }
    ],
-   "theme": "rules_growth"
+   "theme": "rules_growth",
+   "standing": {
+    "kind": "position",
+    "key": "scrutiny",
+    "values": [
+     "Invest now, forecast comes later",
+     "Wait for the OBR forecast",
+     "Tax cuts without OBR forecast"
+    ],
+    "status_quo": null
+   }
   },
   {
    "id": "bond_sales",
@@ -2348,7 +2545,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "rules_growth"
+   "theme": "rules_growth",
+   "standing": {
+    "kind": "position",
+    "key": "bond_sales",
+    "values": [
+     "Press Bank to halt sales",
+     "Ask for slower sales",
+     "Back Bank independence fully"
+    ],
+    "status_quo": null
+   }
   },
   {
    "id": "planning",
@@ -2403,7 +2610,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "rules_growth"
+   "theme": "rules_growth",
+   "standing": {
+    "kind": "position",
+    "key": "planning",
+    "values": [
+     "Build council homes at scale",
+     "Set targets, free the grey belt",
+     "Protect green belt with vetoes"
+    ],
+    "status_quo": null
+   }
   },
   {
    "id": "home_buyers",
@@ -2446,7 +2663,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": "uk-2012-omnishambles-help-to-buy-recovery#D2"
     }
    ],
-   "theme": "rules_growth"
+   "theme": "rules_growth",
+   "standing": {
+    "kind": "position",
+    "key": "home_buyers",
+    "values": [
+     "Tax landlords, fund social homes",
+     "Guarantee small-deposit mortgages",
+     "Revive Help to Buy loans"
+    ],
+    "status_quo": null
+   }
   },
   {
    "id": "workplace_saving",
@@ -2506,7 +2733,20 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "pensions"
+   "theme": "pensions",
+   "standing": {
+    "kind": "position",
+    "key": "ae",
+    "values": [
+     11,
+     12,
+     8
+    ],
+    "status_quo": "right",
+    "restore": {
+     "right": "Return to minimum saving at 8%"
+    }
+   }
   },
   {
    "id": "pot_access",
@@ -2545,7 +2785,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": "uk-2014-pension-freedoms-scottish-referendum#D1"
     }
    ],
-   "theme": "pensions"
+   "theme": "pensions",
+   "standing": {
+    "kind": "position",
+    "key": "pot_access",
+    "values": [
+     "Default pots into lifetime income",
+     "Guidance before cashing pots",
+     "Widen early pot access"
+    ],
+    "status_quo": "left"
+   }
   },
   {
    "id": "pension_invest",
@@ -2595,7 +2845,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "pensions"
+   "theme": "pensions",
+   "standing": {
+    "kind": "position",
+    "key": "pension_invest",
+    "values": [
+     "Require UK investment by pensions",
+     "Sign a voluntary pension pact",
+     "Leave trustees free to choose"
+    ],
+    "status_quo": null
+   }
   },
   {
    "id": "shared_funds",
@@ -2645,7 +2905,20 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "pensions"
+   "theme": "pensions",
+   "standing": {
+    "kind": "position",
+    "key": "shared_funds",
+    "values": [
+     "Build a state default fund",
+     "Expand collective CDC schemes",
+     "Keep pensions with private providers"
+    ],
+    "status_quo": "centre",
+    "restore": {
+     "right": "Return to private pension providers"
+    }
+   }
   },
   {
    "id": "pension_age",
@@ -2704,7 +2977,20 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      }
     }
    ],
-   "theme": "pensions"
+   "theme": "pensions",
+   "standing": {
+    "kind": "position",
+    "key": "spa",
+    "values": [
+     "paused at 67",
+     "67 (legislated)",
+     68
+    ],
+    "status_quo": "centre",
+    "restore": {
+     "centre": "Return to the legislated timetable"
+    }
+   }
   },
   {
    "id": "green_invest",
@@ -2760,7 +3046,10 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "energy_utilities"
+   "theme": "energy_utilities",
+   "standing": {
+    "kind": "increment"
+   }
   },
   {
    "id": "trade",
@@ -2808,7 +3097,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      }
     }
    ],
-   "theme": "rules_growth"
+   "theme": "rules_growth",
+   "standing": {
+    "kind": "position",
+    "key": "trade",
+    "values": [
+     "Subsidise strategic home industries",
+     "Seek closer EU food deal",
+     "Sign fast global trade deals"
+    ],
+    "status_quo": null
+   }
   },
   {
    "id": "water",
@@ -2850,7 +3149,17 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "dataset_decision": null
     }
    ],
-   "theme": "energy_utilities"
+   "theme": "energy_utilities",
+   "standing": {
+    "kind": "position",
+    "key": "water",
+    "values": [
+     "Take failing firms public",
+     "Tougher regulator and fines",
+     "Loosen rules to attract investors"
+    ],
+    "status_quo": "centre"
+   }
   }
  ],
  "shocks": [
@@ -3123,6 +3432,15 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      }
     }
    ],
+   "standing": {
+    "key": "pension",
+    "restore": "Restore the triple lock",
+    "keep": {
+     "Triple Lock": "Hold the line: keep the triple lock",
+     "CPI only": "Hold the prices-only link",
+     "Double Lock": "Hold the line: keep the double lock"
+    }
+   },
    "history": {
     "years": [
      2010,
@@ -4405,14 +4723,6 @@ function create(SPEC, D) {
   /* RB5-002: the election clock lives in game state, so a snap win can reset it. */
   function electionTurns() { return S && S.elections ? S.elections : CAL.election_turns; }
   function isElection(turn) { return electionTurns().indexOf(turn) >= 0; }
-  /* RB5-016: a reply's cost can depend on the pension rule already in force. */
-  function live(r) {
-    if (!r || !r.unless || S.pension !== r.unless.pension_rule) { return r; }
-    var x = copy(r);
-    x.drivers = r.unless.drivers;
-    delete x.headline_risk;
-    return x;
-  }
   function turnLabel(turn) { return CAL.labels[turn - 1] || ('Turn ' + turn); }
   var BILL = {};
   var BILL_IDS = {};
@@ -4424,6 +4734,117 @@ function create(SPEC, D) {
   var CONST_IDS = D.shocks.filter(function (s) { return !!s.constitutional; }).map(function (s) { return s.id; });
   var MORT = C.mortgage;
   var S = null;
+
+  /* ---------- v6.4: standing policy state, and the views built from it ---------- */
+  var REPEAT_TAPER = 0.8; /* [A] a repeated measure applies this share of its first drivers */
+  var PENSION_WORDS = { 'Triple Lock': 'the triple lock', 'Double Lock': 'a double lock', 'CPI only': 'prices only' };
+  var POLICY_BILL = {};
+  D.bills.forEach(function (b) { if (b.standing.kind === 'position') { POLICY_BILL[b.standing.key] = b; } });
+  function startPolicy() {
+    var base = { pension: MT.triple_lock.value, ae: MT.ae_min_contrib_pct.value };
+    var out = {};
+    Object.keys(POLICY_BILL).forEach(function (key) {
+      var st = POLICY_BILL[key].standing;
+      var value = st.status_quo ? st.values[LEANS.indexOf(st.status_quo)] : null;
+      if (base[key] !== undefined) { value = base[key]; }
+      out[key] = { value: value, optionLean: value === null ? null : LEANS[st.values.indexOf(value)], since: 1, by: 'start' };
+    });
+    return out;
+  }
+  var START_POLICY = startPolicy();
+  /* "Keep the Triple Lock" reads as "Triple Lock" after "Keep:" or "Currently:". */
+  function plainTitle(title) {
+    var t = title.replace(/^Keep (the )?/, '');
+    return t.charAt(0).toUpperCase() + t.slice(1);
+  }
+  /* The only writer of S.policy. A change cancels the old setting's delayed effect. */
+  function setPolicy(key, value, source) {
+    var now = S.policy[key];
+    if (!now || value === null || value === undefined || now.value === value) { return false; }
+    var bill = POLICY_BILL[key];
+    var lean = LEANS[bill.standing.values.indexOf(value)];
+    S.policy[key] = { value: value, optionLean: lean, since: S.turn, by: source };
+    S.lag = S.lag.filter(function (q) { return q.policy !== key; });
+    chronicle(key === 'pension' ? 'Policy: pensions moved to ' + PENSION_WORDS[value] :
+      'Policy: ' + bill.title + ' moved to "' + plainTitle(bill.options[LEANS.indexOf(lean)].title) + '"');
+    return true;
+  }
+  /* "Keep": the option already in force. It changes nothing and carries no lean. */
+  function keepView(o) {
+    var x = copy(o);
+    ['lag', 'tailwind', 'headline_risk', 'sets', 'unless', 'obr_bypass'].forEach(function (k) { delete x[k]; });
+    x.drivers = {};
+    x.lean_value = 0;
+    x.current = true;
+    return x;
+  }
+  function againTitle(title) {
+    if (/ again$/i.test(title)) { return title.replace(/ again$/i, ' a further time'); }
+    if (/\bby \d/.test(title)) { return title.replace(/\bby (\d)/, 'by a further $1'); }
+    return title + ' again';
+  }
+  function taper(d) {
+    var r = {};
+    Object.keys(d || {}).forEach(function (k) { r[k] = k === 'one_off' ? d[k] : round2(d[k] * REPEAT_TAPER); });
+    return r;
+  }
+  function repeatView(o) {
+    var x = copy(o);
+    x.title = againTitle(o.title);
+    x.drivers = taper(o.drivers);
+    if (o.lag) { x.lag = { turns: o.lag.turns, drivers: taper(o.lag.drivers) }; }
+    if (o.tailwind) {
+      x.tailwind = { lag: o.tailwind.lag, growth_pp: round2(o.tailwind.growth_pp * REPEAT_TAPER), markets: round2(o.tailwind.markets * REPEAT_TAPER) };
+    }
+    x.repeated = true;
+    return x;
+  }
+  function optionView(bill, at) {
+    var o = bill.options[at];
+    if (!o) { return null; }
+    var st = bill.standing;
+    if (st.kind === 'increment') { return S && S.repeats[bill.id + ':' + o.lean] ? repeatView(o) : o; }
+    var current = !!S && S.policy[st.key].value === st.values[at];
+    var x = current ? keepView(o) : copy(o);
+    if (current) { x.title = 'Keep: ' + plainTitle(o.title); }
+    else if (st.restore && st.restore[o.lean] && S && S.policy[st.key].value !== START_POLICY[st.key].value) { x.title = st.restore[o.lean]; }
+    x.setting = { key: st.key, value: st.values[at] };
+    return x;
+  }
+  /* Shock replies on a standing policy are written from the setting in force. */
+  function replyView(shock, at) {
+    var r = shock.responses[at];
+    var st = shock.standing;
+    if (!r || !st) { return r || null; }
+    var value = S.policy[st.key].value;
+    var sets = r.sets && r.sets.pension_rule;
+    var x;
+    /* [A] under a double lock the savings nudge gives way to "keep", so all three rules are on offer. */
+    if (sets === value || (value === 'Double Lock' && !sets)) {
+      x = keepView(r);
+      x.label = st.keep[value];
+      x.setting = { key: st.key, value: value };
+      return x;
+    }
+    x = copy(r);
+    delete x.unless;
+    if (sets) { x.setting = { key: st.key, value: sets }; }
+    if (sets === 'Triple Lock') { x.label = st.restore; }
+    return x;
+  }
+  function stemFor(key) {
+    var p = S && S.policy[key];
+    if (!p || p.value === null) { return ''; }
+    return 'Currently: ' + plainTitle(POLICY_BILL[key].options[LEANS.indexOf(p.optionLean)].title) + ' (since ' + shortDate(p.since) + ')';
+  }
+  function billView(id) {
+    var bill = BILL[id];
+    if (!bill) { return null; }
+    var x = copy(bill);
+    x.options = bill.options.map(function (o, at) { return optionView(bill, at); });
+    x.stem = bill.standing.kind === 'position' ? stemFor(bill.standing.key) : '';
+    return x;
+  }
 
   function stance(v) { return clamp(round2(v), -50, 50); }
   function settle(m) { Object.keys(RANGE).forEach(function (k) { m[k] = clamp(m[k], RANGE[k][0], RANGE[k][1]); }); }
@@ -4493,6 +4914,8 @@ function create(SPEC, D) {
   }
   function enact(w, o, step, opts) {
     var x = opts || {};
+    /* v6.4: only a committed move passes a source; previews never write policy. */
+    if (x.source && o.setting) { setPolicy(o.setting.key, o.setting.value, x.source); }
     applyDrivers(w, o.drivers, !!o.obr_bypass, x.m);
     w.gov = stance(w.gov + step * o.lean_value);
     if (o.headline_risk && !x.noKick) {
@@ -4566,13 +4989,18 @@ function create(SPEC, D) {
       inaction: { score: 0, cautious: 0, budgets: 0, line: '', peak: 0, peakCautious: 0 },
       w: { m: m, mood: POL.public_mood, gov: POL.gov_stance, goodwill: POL.goodwill, conf: 0, wear: 0, trust: 0, mortgage: 0, driftPen: 0, surprise: noSurprise() },
       govShown: POL.gov_stance, lastRate: B0.bankRate, tele: newTele(), elections: CAL.election_turns.slice(), lastStance: null, themeLean: {}, constPlan: constitutionalPlan(s), preShock: null, lastNetLean: null, lastReveal: null, enactedLean: {}, stability: { kind: 'none', value: 0 },
-      pension: MT.triple_lock.value, ae: MT.ae_min_contrib_pct.value, spa: MT.state_pension_age.value,
+      policy: startPolicy(), repeats: {}, reply: null, shown: {},
       picks: {}, bills: {}, decks: {}, enacted: {}, billHistory: [],
       shock: null, shockDeck: [], shockHistory: [], shockImpact: null, response: null, fired: [], lag: [],
       lifelines: 0, meltStreak: 0, gameOver: false, gameOverReason: null, chron: [], headlines: [], lastHeadline: null,
       lastDrift: { delta: 0, dir: 'steady', reason: 'no honeymoon' }, result: null, snapResult: null, completed: false
     };
     CATS.forEach(function (c) { S.picks[c] = null; S.decks[c] = []; S.bills[c] = null; });
+    /* v6.4: the three older fields are read-only views of S.policy. */
+    var game = S;
+    Object.defineProperty(game, 'pension', { enumerable: true, get: function () { return game.policy.pension.value; } });
+    Object.defineProperty(game, 'ae', { enumerable: true, get: function () { return game.policy.ae.value; } });
+    Object.defineProperty(game, 'spa', { enumerable: true, get: function () { return game.policy.spa.value === 68 ? 68 : MT.state_pension_age.value; } });
     drawBills();
     chronicle('New Chancellor takes the Red Box');
   }
@@ -4672,6 +5100,7 @@ function create(SPEC, D) {
     S.shock = SHOCK[id];
     S.shockHistory.push(id);
     S.response = null;
+    S.reply = null;
     S.phase = 'shock';
     var before = pillarsOf(S.w);
     applyDrivers(S.w, S.shock.drivers, false);
@@ -4732,7 +5161,7 @@ function create(SPEC, D) {
     var t = o.tailwind;
     if (!o.lag && !t) { return; }
     var item = t ? { turns: t.lag, drivers: { growth_pp: t.growth_pp, conf: t.markets } } : o.lag;
-    S.lag.push({ fireTurn: S.turn + item.turns, billId: billId, lean: o.lean, title: title, drivers: item.drivers, tailwind: !!t });
+    S.lag.push({ policy: o.setting ? o.setting.key : null, fireTurn: S.turn + item.turns, billId: billId, lean: o.lean, title: title, drivers: item.drivers, tailwind: !!t });
     S.lag.sort(function (a, b) { return a.fireTurn - b.fireTurn; });
   }
 
@@ -4742,7 +5171,7 @@ function create(SPEC, D) {
     var list = S.shock.responses.map(function (r, i) { return i; });
     return shuffle(list, seeded([S.seed, S.turn, 'shock']));
   }
-  function responseAt(slot) { return live((S && S.shock && S.shock.responses[responseOrder()[slot]]) || null); }
+  function responseAt(slot) { return S && S.shock ? replyView(S.shock, responseOrder()[slot]) : null; }
 
   function respondShock(slot) {
     if (!S || S.phase !== 'shock' || !S.shock) { return false; }
@@ -4753,8 +5182,8 @@ function create(SPEC, D) {
     var before = pillarsOf(S.w);
     var quiet = cloneWorld(S.w);
     enact(quiet, r, C.steps.shock, { noKick: true });
-    enact(S.w, r, C.steps.shock);
-    if (r.sets && r.sets.pension_rule) { S.pension = r.sets.pension_rule; }
+    S.reply = r;
+    enact(S.w, r, C.steps.shock, { source: 'shock' });
     S.shockReaction = delta(before, pillarsOf(S.w));
     if (r.headline_risk) {
       S.tele.hrHits += 1;
@@ -4773,7 +5202,7 @@ function create(SPEC, D) {
 
   function optionFor(billId, lean) {
     var bill = BILL[billId];
-    return bill ? (bill.options[LEANS.indexOf(lean)] || null) : null;
+    return bill ? optionView(bill, LEANS.indexOf(lean)) : null;
   }
   function chooseOption(cat, lean) {
     if (!S || S.phase !== 'budget' || CATS.indexOf(cat) < 0 || !optionFor(S.bills[cat], lean)) { return false; }
@@ -4846,13 +5275,14 @@ function create(SPEC, D) {
   function tackles(o, pressure) {
     var K = C.inaction;
     var d = o.drivers;
-    if (o.lean === 'centre') { return false; }
+    if (o.lean === 'centre' || o.current) { return false; }
     if (pressure === 'high inflation') { return (d.cpi_pp || 0) <= -K.cpi_cut; }
     if (pressure === 'weak growth') { return (d.growth_pp || 0) >= K.growth_lift || !!o.tailwind; }
     return stanceOf([o]) >= K.tighten_bn;
   }
   function isCautious(options, pressures) {
-    var centre = options.filter(function (o) { return o.lean === 'centre'; }).length;
+    /* v6.4: a Keep is a no-change pick in whichever slot it sits. */
+    var centre = options.filter(function (o) { return o.lean === 'centre' || !!o.current; }).length;
     if (centre === options.length) { return true; }
     if (centre < options.length - 1 || Math.abs(netOf(options)) > C.inaction.net_max) { return false; }
     return !pressures.some(function (p) { return options.some(function (o) { return tackles(o, p); }); });
@@ -4921,14 +5351,11 @@ function create(SPEC, D) {
     var govBefore = S.govShown;
     picked.forEach(function (p, i) {
       var o = p.o;
-      enact(S.w, o, C.steps.budget, { repeat: repeats[i] });
-      S.enacted[p.bill.id] = S.turn;
-      if (o.sets) {
-        if (o.sets.pension_rule) { S.pension = o.sets.pension_rule; }
-        if (o.sets.ae) { S.ae = o.sets.ae; }
-        if (o.sets.spa) { S.spa = o.sets.spa; }
-      }
       chronicle('Budget: ' + o.title);
+      enact(S.w, o, C.steps.budget, { repeat: repeats[i], source: 'budget' });
+      S.enacted[p.bill.id] = S.turn;
+      S.shown[p.cat] = o;
+      if (p.bill.standing.kind === 'increment') { S.repeats[p.bill.id + ':' + o.lean] = (S.repeats[p.bill.id + ':' + o.lean] || 0) + 1; }
       if (o.headline_risk) { headline(o.headline_risk.headline); headlines.push(o.headline_risk.headline); }
     });
     var net = netOf(picked.map(function (p) { return p.o; }));
@@ -4951,6 +5378,7 @@ function create(SPEC, D) {
     /* Queue after firing, so nothing lands on the day it is announced. */
     picked.forEach(function (p) {
       queueLag(p.o, p.bill.title, p.bill.id);
+      if (p.o.current) { return; } /* v6.4: a Keep leaves the U-turn history alone */
       S.enactedLean[p.bill.id] = { turn: S.turn, value: p.o.lean_value };
       if (Math.abs(p.o.lean_value) >= C.stability.uturn_lean) { S.themeLean[p.bill.theme] = { turn: S.turn, value: p.o.lean_value }; }
     });
@@ -5371,7 +5799,7 @@ function create(SPEC, D) {
       shock: S.shock ? { id: S.shock.id, title: S.shock.short_title, constitutional: !!S.shock.constitutional } : null,
       tele: JSON.parse(JSON.stringify(S.tele)),
       mortgage: w.mortgage,
-      pensionRule: S.pension, spaDisplay: spaLabel(),
+      pensionRule: S.pension, spaDisplay: spaLabel(), policy: JSON.parse(JSON.stringify(S.policy)),
       shockHistory: S.shockHistory.slice(),
       picks: copy(S.picks),
       lagQueue: S.lag.map(function (q) {
@@ -5394,7 +5822,13 @@ function create(SPEC, D) {
   }
   function gini(m) { return round2(clamp(MT.gini_coeff.value - (m.livingStandards - 50) * 0.0008, 0.3, 0.4)); }
   /* RB5-031 and RB5-022: the rise from 66 to 67 phases in until 2028; a rise to 68 is phased, not immediate. */
-  function spaLabel() { return (S.turn <= 2 ? '66 to 67' : '67') + (S.spa > 67 ? ', 68 phased' : ''); }
+  function spaLabel() {
+    var p = S.policy.spa;
+    var base = S.turn <= 2 ? '66 to 67' : '67';
+    if (p.value === 68) { return base + ', 68 phased'; }
+    if (p.value === 'paused at 67') { return p.value; }
+    return S.turn <= 2 && p.by === 'start' ? base : p.value;
+  }
 
   return {
     newGame: newGame, getState: getState, advance: advance, respondShock: respondShock, chooseOption: chooseOption,
@@ -5465,6 +5899,8 @@ function create(SPEC, D) {
     gini: function () { return gini(S.w.m); },
     winChance: winChance,
     bill: function (id) { return BILL[id] || null; },
+    billView: billView,
+    policyStem: stemFor,
     cats: CATS
   };
 }
@@ -5588,7 +6024,7 @@ function driverChips(d) {
   }).join('');
 }
 function tags(o) {
-  var out = '';
+  var out = o.current ? '<span class="policy-tag">Current policy</span>' : '';
   if (o.headline_risk) {
     var risk = G.riskRange(o);
     out += '<span class="headline-risk" title="' + esc(o.headline_risk.headline) + '">Headline Risk: Voters -' + risk.low + ' to -' + risk.high + '</span>';
@@ -5747,13 +6183,14 @@ function renderShock() {
       html = '<div class="shock-head" title="' + esc(shockHistoryText(sh)) + '"><span class="kicker">Shock · ' + esc(sh.year_tag) + '</span>' + (sh.constitutional ? BADGE : '') + '<h2>' + esc(sh.short_title) + '</h2>' +
         impactHtml(s.shockImpact, true) + '</div><div class="shock-line">' + esc(sh.headline) + '</div>' +
         (sh.constitutional ? '<div class="shock-history">' + esc(sh.history_title) + '</div>' : '<div class="shock-history shock-bg m-only">Background: ' + esc(shockHistoryText(sh)) + '</div>') +
+        (sh.standing ? '<div class="policy-stem">' + esc(G.policyStem(sh.standing.key)) + '</div>' : '') +
         '<div class="responses">' + G.responseOrder().map(function (at, slot) {
           var r = G.responseAt(slot);
           return '<button type="button" class="shock-response" data-action="respond" data-index="' + slot + '">' +
             '<strong><kbd>' + (slot + 1) + '</kbd>' + esc(r.label) + '</strong>' + analystHtml(G.analystResponse(slot), true, !!r.tailwind) + tags(r) + '</button>';
         }).join('') + '</div>';
     } else {
-      var picked = s.response === null ? null : sh.responses[s.response];
+      var picked = s.reply;
       html = '<div class="shock-head" title="' + esc(shockHistoryText(sh)) + '"><span class="kicker">Shock · ' + esc(sh.year_tag) + '</span>' + (sh.constitutional ? BADGE : '') + '<b>' + esc(sh.short_title) + '</b>' +
         (picked ? '<span>' + esc(picked.label) + '</span>' : '') + '</div>';
     }
@@ -5807,18 +6244,18 @@ function renderCards() {
     wrap.classList.toggle('revealed', shown);
   }
   DATA.categories.forEach(function (c) {
-    var bill = G.bill(s.bills[c.id]);
+    var bill = G.billView(s.bills[c.id]);
     setText('cat-' + c.id, c.title);
     setText('title-' + c.id, bill ? bill.title : '');
     var html = '<span class="later-note">Opens after the shock</span>';
     if (open && bill) {
-      html = RBEngine.orderFor(s.seed, s.turn, c.id).map(function (lean, slot) {
+      html = (bill.stem ? '<div class="policy-stem">' + esc(bill.stem) + '</div>' : '') + RBEngine.orderFor(s.seed, s.turn, c.id).map(function (lean, slot) {
         var o = bill.options[LEANS.indexOf(lean)];
         return '<button type="button" class="bill-option" data-action="option" data-category="' + c.id + '" data-slot="' + slot + '" data-lean="' + lean + '" aria-pressed="false">' +
           '<strong>' + esc(o.title) + '</strong>' + analystHtml(G.analystView(c.id, lean), false, !!o.tailwind) + tags(o) + '</button>';
       }).join('');
     } else if (shown && bill && s.picks[c.id]) {
-      var done = bill.options[LEANS.indexOf(s.picks[c.id])];
+      var done = s.shown[c.id];
       html = '<div class="bill-chosen" data-category="' + c.id + '" data-lean="' + done.lean + '"><strong>' + esc(done.title) + '</strong>' + pill(done.lean_value) + '</div>';
     }
     setHTML('opts-' + c.id, html);
@@ -6055,7 +6492,7 @@ function modalSpec() {
     'advance', 'Open the Red Box', '<button type="button" class="secondary" data-action="help">How to play</button>');
   }
   if (ph === 'shock-result' && s.shock && s.response !== null) {
-    var r = s.shock.responses[s.response];
+    var r = s.reply;
     return modal('shock-result', (s.shock.constitutional ? '<p>' + BADGE + ' ' + esc(s.shock.short_title) + '</p>' : '') + '<h2>' + esc(r.label) + '</h2>' + (r.headline_risk ? '<p><span class="headline-risk">Headline</span> ' + esc(r.headline_risk.headline) + '</p>' : '') +
       '<p>What happened:</p>' + impactHtml(s.shockReaction, true), 'advance', 'Build your Budget');
   }
