@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Red Box">
 <meta name="theme-color" content="#8B1E24">
-<title>RED BOX v6.4</title>
+<title>RED BOX v6.5</title>
 <style>
 :root{
   --crimson:#8B1E24; --crimson-dk:#6B141A; --cream:#F6F0E4; --paper:#FFFDF7; --edge:#E4DAC4;
@@ -286,7 +286,6 @@ button,input,summary,label{-webkit-tap-highlight-color:transparent;touch-action:
   .hbtns button:hover{background:var(--cream)}
   .hbtns button+button{border-top:.5px solid var(--edge)}
   #menu-info{display:block;font-size:12px;color:var(--muted);padding:8px 14px 4px}
-  #menu-version{display:block;font-size:11px;color:var(--muted);padding:2px 14px 8px;opacity:.8}
 
   /* pillar meters */
   #cockpit{display:contents}
@@ -666,19 +665,25 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 .policy-tag{display:inline-block;align-self:flex-start;margin-top:4px;padding:1px 6px;border:1px solid var(--edge);border-radius:6px;font-size:11px;font-weight:600}
 .policy-stem{grid-column:1/-1;font-size:12px;line-height:1.35;margin:2px 0}
 .options:has(.policy-stem){grid-template-rows:min-content}
-/* v6.4:end */</style>
+/* v6.4:end *//* v6.5:begin */
+.ledger-block{margin:4px 12px;font-size:12px;line-height:1.45}
+.ledger-block summary{cursor:pointer;font-weight:700}
+.ledger-block p{margin:2px 0}
+.origin-tag{margin-left:6px;font-size:11px;font-weight:400;color:var(--muted)}
+@media (max-width: 1023px){.ledger-block{margin:10px 0 0;font-size:13px}#menu-version{display:block;font-size:12px;color:var(--muted);padding:6px 14px 4px;border-top:.5px solid var(--edge);pointer-events:none}}
+/* v6.5:end */</style>
 </head>
 <body>
 <div id="app">
   <div id="hud">
   <header id="topbar">
-    <h1>RED BOX v6.4</h1>
+    <h1>RED BOX v6.5</h1>
     <div class="turnbox"><span id="turn-label"></span><span id="term-label"></span></div>
     <div class="hbtns">
       <button type="button" id="btn-help" data-action="help">How to play</button>
       <button type="button" id="btn-restart" data-action="ask-restart">Restart</button>
       <span class="m-only" id="menu-info"></span>
-      <span class="m-only" id="menu-version">RED BOX v6.4</span>
+      <span class="m-only" id="menu-version"></span>
     </div>
     <span class="m-only" id="hud-line"></span>
     <div class="hud-btns m-only">
@@ -745,6 +750,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
     <span class="macro" id="macro-triple_lock"></span>
   </section>
   <div class="m-only" id="macro-notes"></div>
+  <details class="ledger-block" id="ledger-block"><summary>Treasury ledger</summary><div id="ledger-body"></div></details>
   </div>
   </div>
 
@@ -844,7 +850,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 }
 </script>
 <script type="application/json" id="v4-data">{
- "version": "6.4",
+ "version": "6.5",
  "coef": {
   "markets": {
    "start": 59,
@@ -868,13 +874,15 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
   "voters": {
    "base": 54.5,
    "per_gap_pt": 0.125,
-   "free_gap": 30,
+   "free_gap": 40,
    "per_cpi_pt": 2,
    "per_living_pt": 0.1,
    "bad_news_weight": 1.4,
    "per_goodwill_pt": 0.25,
    "feelgood_above": 52,
-   "per_feelgood_pt": 0.15
+   "per_feelgood_pt": 0.15,
+   "mood_k": 4,
+   "mood_cap": 6
   },
   "gilt": {
    "base_bp_per_bn": 1.0,
@@ -1073,7 +1081,12 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
    "saver_rate": 4.75,
    "saver": 1
   },
-  "decisive_points": 6
+  "decisive_points": 6,
+  "ledger": {
+   "lapse_turns": 4,
+   "gap_fade": 0.88,
+   "exo_scale": "game"
+  }
  },
  "calendar": {
   "labels": [
@@ -1448,7 +1461,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "lean_value": -0.7,
      "title": "Tax gains like income",
      "drivers": {
-      "fiscal_bn": 2,
+      "fiscal_bn": 1,
       "growth_pp": -0.2,
       "living": 0.5,
       "goodwill": 2
@@ -1469,7 +1482,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "lean_value": 0.7,
      "title": "Cut capital gains tax",
      "drivers": {
-      "fiscal_bn": -2.5,
+      "fiscal_bn": -1,
       "growth_pp": 0.15,
       "goodwill": -1
      },
@@ -1719,7 +1732,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "lean_value": -0.5,
      "title": "Sharply raise gambling duty",
      "drivers": {
-      "fiscal_bn": 3,
+      "fiscal_bn": 1.5,
       "goodwill": 1
      },
      "dataset_decision": null
@@ -1788,7 +1801,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "lean_value": 0.3,
      "title": "Limit to Pension Credit claimants",
      "drivers": {
-      "fiscal_bn": 2,
+      "fiscal_bn": 1.6,
       "living": -1.5,
       "goodwill": -1
      },
@@ -1920,7 +1933,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "lean_value": 0.4,
      "title": "Tighten disability benefit rules",
      "drivers": {
-      "fiscal_bn": 5,
+      "fiscal_bn": 3,
       "living": -2,
       "goodwill": -1
      },
@@ -1975,7 +1988,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "lean_value": 0.5,
      "title": "Cap benefits for larger families",
      "drivers": {
-      "fiscal_bn": 3,
+      "fiscal_bn": 1.5,
       "living": -2,
       "goodwill": 1
      },
@@ -3160,6 +3173,2052 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
     ],
     "status_quo": "centre"
    }
+  },
+  {
+   "id": "personal_allowance",
+   "category": "tax",
+   "title": "Tax-free allowance",
+   "theme": "personal_tax",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.35,
+     "title": "Withdraw the allowance from high incomes",
+     "drivers": {
+      "fiscal_bn": 2.5,
+      "living": -0.2,
+      "goodwill": 0.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2008-04"
+     ],
+     "source_ids": [
+      "A01",
+      "B01",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.0,
+     "title": "Uprate the tax allowance with prices",
+     "drivers": {
+      "fiscal_bn": -3.7,
+      "living": 0.8,
+      "goodwill": 1.5
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2011-01"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.35,
+     "title": "Raise the tax-free allowance",
+     "drivers": {
+      "fiscal_bn": -6.4,
+      "growth_pp": 0.1,
+      "living": 2,
+      "goodwill": 3
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2008-02"
+     ],
+     "source_ids": [
+      "A01",
+      "B01",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "increment"
+   }
+  },
+  {
+   "id": "investment_allowances",
+   "category": "tax",
+   "title": "Investment allowances",
+   "theme": "business_tax",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.3,
+     "title": "Slow tax write-offs for machinery",
+     "drivers": {
+      "fiscal_bn": 4.6,
+      "growth_pp": -0.15,
+      "goodwill": -0.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2007-02"
+     ],
+     "source_ids": [
+      "A01",
+      "B01",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.0,
+     "title": "Full relief on limited yearly investment",
+     "drivers": {
+      "fiscal_bn": -1.9,
+      "growth_pp": 0.08
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2007-03"
+     ],
+     "source_ids": [
+      "A01",
+      "B01",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.35,
+     "title": "Make full investment expensing permanent",
+     "drivers": {
+      "fiscal_bn": -10,
+      "growth_pp": 0.3,
+      "goodwill": -0.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2021-01"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "investment_allowances",
+    "values": [
+     "Slow tax write-offs for machinery",
+     "Full relief on limited yearly investment",
+     "Make full investment expensing permanent"
+    ],
+    "status_quo": null
+   }
+  },
+  {
+   "id": "bank_tax",
+   "category": "tax",
+   "title": "Taxing the banks",
+   "theme": "business_tax",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.5,
+     "title": "Charge a levy on bank balances",
+     "drivers": {
+      "fiscal_bn": 4.2,
+      "growth_pp": -0.05,
+      "goodwill": 2
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2010-03"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.0,
+     "title": "Leave bank taxes unchanged",
+     "drivers": {
+      "growth_pp": 0.02
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2010-03"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.55,
+     "title": "Cut the bank profits surcharge",
+     "drivers": {
+      "fiscal_bn": -1,
+      "growth_pp": 0.05,
+      "goodwill": -2
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2021-03"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "bank_tax",
+    "values": [
+     "Charge a levy on bank balances",
+     "Leave bank taxes unchanged",
+     "Cut the bank profits surcharge"
+    ],
+    "status_quo": "centre",
+    "restore": {
+     "centre": "Return to the old bank taxes"
+    }
+   }
+  },
+  {
+   "id": "flight_tax",
+   "category": "tax",
+   "title": "Taxing flights",
+   "theme": "consumer_tax",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.35,
+     "title": "Green taxes to fund lower income tax",
+     "drivers": {
+      "living": 0.3,
+      "goodwill": 0.3
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2006-02"
+     ],
+     "source_ids": [
+      "B14"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": -0.1,
+     "title": "Double the tax on flights",
+     "drivers": {
+      "fiscal_bn": 2,
+      "living": -0.5,
+      "goodwill": -1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2006-02"
+     ],
+     "source_ids": [
+      "A01",
+      "B01",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.5,
+     "title": "Cut flight tax to boost travel",
+     "drivers": {
+      "fiscal_bn": -2,
+      "growth_pp": 0.05,
+      "living": 0.5,
+      "goodwill": 1.5
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2006-02"
+     ],
+     "source_ids": [
+      "A01",
+      "B01",
+      "B02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "flight_tax",
+    "values": [
+     "Green taxes to fund lower income tax",
+     "Double the tax on flights",
+     "Cut flight tax to boost travel"
+    ],
+    "status_quo": null
+   }
+  },
+  {
+   "id": "stamp_duty",
+   "category": "tax",
+   "title": "Stamp duty on homes",
+   "theme": "personal_tax",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.3,
+     "title": "Keep stamp duty to cool prices",
+     "drivers": {
+      "growth_pp": -0.02,
+      "goodwill": -1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2020-09"
+     ],
+     "source_ids": [
+      "D11"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.15,
+     "title": "Offer a temporary stamp duty holiday",
+     "drivers": {
+      "fiscal_bn": -3.6,
+      "growth_pp": 0.15,
+      "cpi_pp": 0.1,
+      "goodwill": 2,
+      "one_off": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2020-09"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.7,
+     "title": "Abolish stamp duty for most homes",
+     "drivers": {
+      "fiscal_bn": -9,
+      "growth_pp": 0.2,
+      "living": 1,
+      "goodwill": 3
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2020-09"
+     ],
+     "source_ids": [
+      "D12"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "stamp_duty",
+    "values": [
+     "Keep stamp duty to cool prices",
+     "Offer a temporary stamp duty holiday",
+     "Abolish stamp duty for most homes"
+    ],
+    "status_quo": "left",
+    "restore": {
+     "left": "Restore stamp duty"
+    }
+   }
+  },
+  {
+   "id": "school_fees",
+   "category": "tax",
+   "title": "Private school fees",
+   "theme": "consumer_tax",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.55,
+     "title": "Charge VAT on private school fees",
+     "drivers": {
+      "fiscal_bn": 2,
+      "goodwill": 1.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2024-03"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.25,
+     "title": "Keep school fees free of VAT",
+     "drivers": {
+      "goodwill": -0.5
+     },
+     "origin": "framed",
+     "research_ids": [
+      "R65-2024-03"
+     ],
+     "source_ids": [
+      "D12",
+      "D26"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.7,
+     "title": "Give tax relief on school fees",
+     "drivers": {
+      "fiscal_bn": -1.5,
+      "goodwill": -2
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2024-03"
+     ],
+     "source_ids": [
+      "D12"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "school_fees",
+    "values": [
+     "Charge VAT on private school fees",
+     "Keep school fees free of VAT",
+     "Give tax relief on school fees"
+    ],
+    "status_quo": "centre",
+    "restore": {
+     "centre": "Return to VAT-free school fees"
+    }
+   }
+  },
+  {
+   "id": "non_dom",
+   "category": "tax",
+   "title": "Foreign income of residents",
+   "theme": "personal_tax",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.5,
+     "title": "End the non-domicile tax regime",
+     "drivers": {
+      "fiscal_bn": 9,
+      "growth_pp": -0.05,
+      "goodwill": 2
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2024-01"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.0,
+     "title": "Short tax relief for new arrivals",
+     "drivers": {
+      "fiscal_bn": 4,
+      "goodwill": 0.5
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2024-01"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.6,
+     "title": "Keep tax breaks for foreign income",
+     "drivers": {
+      "growth_pp": 0.05,
+      "goodwill": -1.5
+     },
+     "origin": "framed",
+     "research_ids": [
+      "R65-2024-01"
+     ],
+     "source_ids": [
+      "D25"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "non_dom",
+    "values": [
+     "End the non-domicile tax regime",
+     "Short tax relief for new arrivals",
+     "Keep tax breaks for foreign income"
+    ],
+    "status_quo": "right",
+    "restore": {
+     "right": "Restore tax breaks for foreign income"
+    }
+   }
+  },
+  {
+   "id": "business_rates",
+   "category": "tax",
+   "title": "Business rates",
+   "theme": "business_tax",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.3,
+     "title": "Keep rates, protect local services",
+     "drivers": {
+      "living": 0.2,
+      "goodwill": -0.5
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2016-01"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.15,
+     "title": "Widen small business rates relief",
+     "drivers": {
+      "fiscal_bn": -1.7,
+      "growth_pp": 0.05,
+      "goodwill": 1.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2016-01"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.6,
+     "title": "Slash business rates across the board",
+     "drivers": {
+      "fiscal_bn": -8,
+      "growth_pp": 0.2,
+      "goodwill": 1.5
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2016-01"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "business_rates",
+    "values": [
+     "Keep rates, protect local services",
+     "Widen small business rates relief",
+     "Slash business rates across the board"
+    ],
+    "status_quo": "left",
+    "restore": {
+     "left": "Restore the old business rates"
+    }
+   }
+  },
+  {
+   "id": "self_employed",
+   "category": "tax",
+   "title": "Tax on the self-employed",
+   "theme": "personal_tax",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.35,
+     "title": "Raise self-employed National Insurance",
+     "drivers": {
+      "fiscal_bn": 0.7,
+      "growth_pp": -0.02,
+      "goodwill": -2
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2017-90"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.0,
+     "title": "Tighten contractor tax status rules",
+     "drivers": {
+      "fiscal_bn": 0.8,
+      "growth_pp": -0.03
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2018-01"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.5,
+     "title": "Scrap the contractor status rules",
+     "drivers": {
+      "fiscal_bn": -1,
+      "growth_pp": 0.08,
+      "goodwill": 0.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2018-01"
+     ],
+     "source_ids": [
+      "D08"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "self_employed",
+    "values": [
+     "Raise self-employed National Insurance",
+     "Tighten contractor tax status rules",
+     "Scrap the contractor status rules"
+    ],
+    "status_quo": null
+   }
+  },
+  {
+   "id": "carbon_price",
+   "category": "tax",
+   "title": "Carbon price",
+   "theme": "energy_utilities",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.35,
+     "title": "Set a minimum price on carbon",
+     "drivers": {
+      "fiscal_bn": 2.3,
+      "cpi_pp": 0.1,
+      "living": -0.5,
+      "goodwill": -0.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2011-02"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.0,
+     "title": "Carbon floor with rebates for industry",
+     "drivers": {
+      "fiscal_bn": 1.3,
+      "cpi_pp": 0.05,
+      "living": -0.3
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2011-02"
+     ],
+     "source_ids": [
+      "C07"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.5,
+     "title": "Scrap the carbon price floor",
+     "drivers": {
+      "fiscal_bn": -2.3,
+      "growth_pp": 0.05,
+      "cpi_pp": -0.1,
+      "living": 0.5,
+      "goodwill": 1
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2011-02"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "carbon_price",
+    "values": [
+     "Set a minimum price on carbon",
+     "Carbon floor with rebates for industry",
+     "Scrap the carbon price floor"
+    ],
+    "status_quo": null
+   }
+  },
+  {
+   "id": "tax_gap",
+   "category": "tax",
+   "title": "Tax compliance",
+   "theme": "business_tax",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.35,
+     "title": "Crack down harder on tax havens",
+     "drivers": {
+      "fiscal_bn": 2.5,
+      "growth_pp": -0.02,
+      "goodwill": 2
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2014-02"
+     ],
+     "source_ids": [
+      "C12"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.0,
+     "title": "Fund more tax compliance staff",
+     "drivers": {
+      "fiscal_bn": 2,
+      "goodwill": 0.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2014-02"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.3,
+     "title": "Simplify rules instead of adding enforcers",
+     "drivers": {
+      "fiscal_bn": -0.5,
+      "growth_pp": 0.05
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2014-02"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    }
+   ],
+   "standing": {
+    "kind": "increment"
+   }
+  },
+  {
+   "id": "pensioner_income",
+   "category": "spend",
+   "title": "Poorer pensioners",
+   "theme": "pensions",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.55,
+     "title": "Pay a higher pension from 75",
+     "drivers": {
+      "fiscal_bn": -4,
+      "living": 1,
+      "goodwill": 2
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2001-03"
+     ],
+     "source_ids": [
+      "B11"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": -0.15,
+     "title": "Top up the poorest pensioners' income",
+     "drivers": {
+      "fiscal_bn": -5,
+      "living": 1,
+      "goodwill": 1.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2001-03"
+     ],
+     "source_ids": [
+      "B04",
+      "B01",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.2,
+     "title": "Refuse more pensioner means testing",
+     "drivers": {
+      "goodwill": -0.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2001-03"
+     ],
+     "source_ids": [
+      "B04"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "pensioner_income",
+    "values": [
+     "Pay a higher pension from 75",
+     "Top up the poorest pensioners' income",
+     "Refuse more pensioner means testing"
+    ],
+    "status_quo": "right",
+    "restore": {
+     "right": "Return to current pensioner support"
+    }
+   }
+  },
+  {
+   "id": "child_endowment",
+   "category": "spend",
+   "title": "A stake for every child",
+   "theme": "welfare",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.5,
+     "title": "Spend the money on smaller classes",
+     "drivers": {
+      "fiscal_bn": -0.7,
+      "growth_pp": 0.02,
+      "goodwill": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2003-01"
+     ],
+     "source_ids": [
+      "B11"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": -0.1,
+     "title": "Open a savings account per newborn",
+     "drivers": {
+      "fiscal_bn": -0.7,
+      "living": 0.2,
+      "goodwill": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2003-01"
+     ],
+     "source_ids": [
+      "B11",
+      "B01",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.45,
+     "title": "Offer tax-free saving, no deposits",
+     "drivers": {
+      "fiscal_bn": -0.2,
+      "goodwill": -0.5
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2003-01"
+     ],
+     "source_ids": [
+      "B11",
+      "B01",
+      "B02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "child_endowment",
+    "values": [
+     "Spend the money on smaller classes",
+     "Open a savings account per newborn",
+     "Offer tax-free saving, no deposits"
+    ],
+    "status_quo": null
+   }
+  },
+  {
+   "id": "in_work_support",
+   "category": "spend",
+   "title": "Help for low-paid families",
+   "theme": "welfare",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.55,
+     "title": "Expand tax credits for working families",
+     "drivers": {
+      "fiscal_bn": -5.9,
+      "living": 2,
+      "goodwill": 2
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2003-90"
+     ],
+     "source_ids": [
+      "B09",
+      "B01",
+      "B02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.1,
+     "title": "Keep the existing family tax credits",
+     "drivers": {
+      "goodwill": -0.5
+     },
+     "origin": "framed",
+     "research_ids": [
+      "R65-2003-90"
+     ],
+     "source_ids": [
+      "B08"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.5,
+     "title": "Swap tax credits for tax cuts",
+     "drivers": {
+      "fiscal_bn": -2,
+      "growth_pp": 0.1,
+      "living": 0.3
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2003-90"
+     ],
+     "source_ids": [
+      "B09",
+      "B01",
+      "B02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "in_work_support",
+    "values": [
+     "Expand tax credits for working families",
+     "Keep the existing family tax credits",
+     "Swap tax credits for tax cuts"
+    ],
+    "status_quo": "centre",
+    "restore": {
+     "centre": "Return to the existing tax credits"
+    }
+   }
+  },
+  {
+   "id": "benefit_uprating",
+   "category": "spend",
+   "title": "Uprating working-age benefits",
+   "theme": "welfare",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.4,
+     "title": "Uprate benefits with the higher index",
+     "drivers": {
+      "fiscal_bn": -5,
+      "living": 1,
+      "goodwill": 0.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2010-04"
+     ],
+     "source_ids": [
+      "C06"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.25,
+     "title": "Uprate benefits with consumer prices",
+     "drivers": {
+      "fiscal_bn": 5,
+      "living": -1,
+      "goodwill": -1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2010-04"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.6,
+     "title": "Freeze working-age benefit rates",
+     "drivers": {
+      "fiscal_bn": 9.3,
+      "living": -2.5,
+      "goodwill": -3
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2010-04"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "increment"
+   }
+  },
+  {
+   "id": "child_benefit_test",
+   "category": "spend",
+   "title": "Who gets Child Benefit",
+   "theme": "welfare",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.45,
+     "title": "Restore Child Benefit for every family",
+     "drivers": {
+      "fiscal_bn": -4,
+      "living": 1,
+      "goodwill": 2
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2010-07"
+     ],
+     "source_ids": [
+      "C03"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.0,
+     "title": "Withdraw Child Benefit from higher earners",
+     "drivers": {
+      "fiscal_bn": 2.5,
+      "living": -0.5,
+      "goodwill": -0.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2010-07"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.5,
+     "title": "Freeze and means-test Child Benefit",
+     "drivers": {
+      "fiscal_bn": 4.4,
+      "living": -1.5,
+      "goodwill": -2
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2010-07"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "child_benefit_test",
+    "values": [
+     "Restore Child Benefit for every family",
+     "Withdraw Child Benefit from higher earners",
+     "Freeze and means-test Child Benefit"
+    ],
+    "status_quo": null
+   }
+  },
+  {
+   "id": "tuition_fees",
+   "category": "spend",
+   "title": "University tuition",
+   "theme": "welfare",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.7,
+     "title": "Abolish university tuition fees",
+     "drivers": {
+      "fiscal_bn": -9,
+      "living": 1,
+      "goodwill": 4
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2010-10"
+     ],
+     "source_ids": [
+      "C05"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": -0.2,
+     "title": "Set graduate payments by income",
+     "drivers": {
+      "living": 0.2,
+      "goodwill": 0.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2010-10"
+     ],
+     "source_ids": [
+      "C05"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.5,
+     "title": "Raise fees and cut teaching grants",
+     "drivers": {
+      "fiscal_bn": 3,
+      "living": -1,
+      "goodwill": -4
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2010-10"
+     ],
+     "source_ids": [
+      "C05"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "tuition_fees",
+    "values": [
+     "Abolish university tuition fees",
+     "Set graduate payments by income",
+     "Raise fees and cut teaching grants"
+    ],
+    "status_quo": null
+   }
+  },
+  {
+   "id": "benefit_cap",
+   "category": "spend",
+   "title": "Household benefit cap",
+   "theme": "welfare",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.45,
+     "title": "Scrap the household benefit cap",
+     "drivers": {
+      "fiscal_bn": -0.5,
+      "living": 0.3,
+      "goodwill": -0.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2010-11"
+     ],
+     "source_ids": [
+      "C13"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.15,
+     "title": "Keep a cap with work support",
+     "drivers": {
+      "growth_pp": 0.02,
+      "goodwill": 0.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2010-11"
+     ],
+     "source_ids": [
+      "C13"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.55,
+     "title": "Set a tighter household benefit cap",
+     "drivers": {
+      "fiscal_bn": 0.5,
+      "living": -0.5,
+      "goodwill": 0.5
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2010-11"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "benefit_cap",
+    "values": [
+     "Scrap the household benefit cap",
+     "Keep a cap with work support",
+     "Set a tighter household benefit cap"
+    ],
+    "status_quo": "centre",
+    "restore": {
+     "centre": "Return to a cap with support"
+    }
+   }
+  },
+  {
+   "id": "uc_rate",
+   "category": "spend",
+   "title": "Universal Credit basic rate",
+   "theme": "welfare",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.65,
+     "title": "Make the weekly uplift permanent",
+     "drivers": {
+      "fiscal_bn": -6,
+      "living": 2,
+      "goodwill": 2
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2020-15"
+     ],
+     "source_ids": [
+      "D14"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": -0.15,
+     "title": "Raise the basic rate above inflation",
+     "drivers": {
+      "fiscal_bn": -1.7,
+      "living": 0.7,
+      "goodwill": 0.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2025-03"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.3,
+     "title": "Give no extra Universal Credit rise",
+     "drivers": {
+      "living": -0.2
+     },
+     "origin": "framed",
+     "research_ids": [
+      "R65-2025-03"
+     ],
+     "source_ids": [
+      "D12",
+      "D27"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "uc_rate",
+    "values": [
+     "Make the weekly uplift permanent",
+     "Raise the basic rate above inflation",
+     "Give no extra Universal Credit rise"
+    ],
+    "status_quo": "right",
+    "restore": {
+     "right": "Return to price uprating only"
+    }
+   }
+  },
+  {
+   "id": "housing_support",
+   "category": "spend",
+   "title": "Help with rent",
+   "theme": "welfare",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.35,
+     "title": "Relink rent support to local rents",
+     "drivers": {
+      "fiscal_bn": -1.6,
+      "living": 1,
+      "goodwill": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2023-04"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": -0.15,
+     "title": "Exempt tenants with no smaller home",
+     "drivers": {
+      "fiscal_bn": -0.3,
+      "living": 0.3,
+      "goodwill": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2012-03"
+     ],
+     "source_ids": [
+      "C16"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.5,
+     "title": "Freeze local rent support rates",
+     "drivers": {
+      "fiscal_bn": 1.5,
+      "living": -1,
+      "goodwill": -1
+     },
+     "origin": "framed",
+     "research_ids": [
+      "R65-2023-04"
+     ],
+     "source_ids": [
+      "D08"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "housing_support",
+    "values": [
+     "Relink rent support to local rents",
+     "Exempt tenants with no smaller home",
+     "Freeze local rent support rates"
+    ],
+    "status_quo": null
+   }
+  },
+  {
+   "id": "minimum_wage",
+   "category": "growth",
+   "title": "The wage floor",
+   "theme": "rules_growth",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.55,
+     "title": "Set a much higher wage floor",
+     "drivers": {
+      "growth_pp": -0.1,
+      "cpi_pp": 0.15,
+      "living": 1.5,
+      "goodwill": 3
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2015-10"
+     ],
+     "source_ids": [
+      "C18"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": -0.2,
+     "title": "Raise a national living wage steadily",
+     "drivers": {
+      "growth_pp": -0.03,
+      "cpi_pp": 0.05,
+      "living": 1,
+      "goodwill": 2
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2015-10"
+     ],
+     "source_ids": [
+      "C18"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.5,
+     "title": "Freeze the wage floor to protect jobs",
+     "drivers": {
+      "growth_pp": 0.05,
+      "living": -1,
+      "goodwill": -2
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2015-10"
+     ],
+     "source_ids": [
+      "C18"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    }
+   ],
+   "standing": {
+    "kind": "increment"
+   }
+  },
+  {
+   "id": "skills_levy",
+   "category": "growth",
+   "title": "Paying for apprenticeships",
+   "theme": "rules_growth",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.35,
+     "title": "Levy large employers for apprenticeships",
+     "drivers": {
+      "fiscal_bn": 4.2,
+      "growth_pp": 0.03,
+      "cpi_pp": 0.03
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2015-11"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.0,
+     "title": "Fund apprenticeships from general budgets",
+     "drivers": {
+      "fiscal_bn": -2,
+      "growth_pp": 0.05
+     },
+     "origin": "framed",
+     "research_ids": [
+      "R65-2015-11"
+     ],
+     "source_ids": [
+      "C14",
+      "C15"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.35,
+     "title": "Leave training funding to employers",
+     "drivers": {
+      "fiscal_bn": -1,
+      "growth_pp": -0.03,
+      "goodwill": 0.5
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2015-11"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "skills_levy",
+    "values": [
+     "Levy large employers for apprenticeships",
+     "Fund apprenticeships from general budgets",
+     "Leave training funding to employers"
+    ],
+    "status_quo": null
+   }
+  },
+  {
+   "id": "asset_sales",
+   "category": "growth",
+   "title": "Airwave auction receipts",
+   "theme": "rules_growth",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.4,
+     "title": "Spend auction cash on new homes",
+     "drivers": {
+      "growth_pp": 0.1,
+      "living": 0.5,
+      "goodwill": 2,
+      "one_off": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2012-07"
+     ],
+     "source_ids": [
+      "C09"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.05,
+     "title": "Use auction cash to cut borrowing",
+     "drivers": {
+      "fiscal_bn": 6.4,
+      "gilt_bp": -3,
+      "one_off": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2012-07"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.55,
+     "title": "Sell more state assets quickly",
+     "drivers": {
+      "fiscal_bn": 8,
+      "growth_pp": 0.02,
+      "goodwill": -1.5,
+      "one_off": 1
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2012-07"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    }
+   ],
+   "standing": {
+    "kind": "increment"
+   }
+  },
+  {
+   "id": "digital_infra",
+   "category": "growth",
+   "title": "Rural broadband",
+   "theme": "rules_growth",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.35,
+     "title": "Levy phone lines to fund broadband",
+     "drivers": {
+      "fiscal_bn": 0.3,
+      "growth_pp": 0.05,
+      "living": -0.2,
+      "goodwill": -1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2009-02"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.0,
+     "title": "Co-fund rural broadband from budgets",
+     "drivers": {
+      "fiscal_bn": -0.5,
+      "growth_pp": 0.06
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2009-02"
+     ],
+     "source_ids": [
+      "A01",
+      "C21",
+      "B02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.3,
+     "title": "Leave broadband rollout to providers",
+     "drivers": {
+      "growth_pp": -0.02,
+      "goodwill": 0.5
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2009-02"
+     ],
+     "source_ids": [
+      "A01"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "digital_infra",
+    "values": [
+     "Levy phone lines to fund broadband",
+     "Co-fund rural broadband from budgets",
+     "Leave broadband rollout to providers"
+    ],
+    "status_quo": "right",
+    "restore": {
+     "right": "Return to provider-led broadband"
+    }
+   }
+  },
+  {
+   "id": "research_support",
+   "category": "growth",
+   "title": "Research tax relief",
+   "theme": "rules_growth",
+   "options": [
+    {
+     "lean": "left",
+     "lean_value": -0.2,
+     "title": "Keep richer relief for small innovators",
+     "drivers": {
+      "fiscal_bn": -1.25,
+      "growth_pp": 0.08
+     },
+     "origin": "framed",
+     "research_ids": [
+      "R65-2022-10"
+     ],
+     "source_ids": [
+      "D22"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.1,
+     "title": "Merge research reliefs at lower cost",
+     "drivers": {
+      "fiscal_bn": 1.25,
+      "growth_pp": -0.03
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2022-10"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.45,
+     "title": "Widen what counts as research",
+     "drivers": {
+      "fiscal_bn": -1.5,
+      "growth_pp": 0.12
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2022-10"
+     ],
+     "source_ids": [
+      "D22"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "standing": {
+    "kind": "position",
+    "key": "research_support",
+    "values": [
+     "Keep richer relief for small innovators",
+     "Merge research reliefs at lower cost",
+     "Widen what counts as research"
+    ],
+    "status_quo": null,
+    "restore": {
+     "left": "Restore richer relief for small innovators"
+    }
+   }
   }
  ],
  "shocks": [
@@ -3432,15 +5491,6 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      }
     }
    ],
-   "standing": {
-    "key": "pension",
-    "restore": "Restore the triple lock",
-    "keep": {
-     "Triple Lock": "Hold the line: keep the triple lock",
-     "CPI only": "Hold the prices-only link",
-     "Double Lock": "Hold the line: keep the double lock"
-    }
-   },
    "history": {
     "years": [
      2010,
@@ -3453,6 +5503,15 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
     ],
     "mood_from": "Centre-Right",
     "mood_to": "Centre-Right"
+   },
+   "standing": {
+    "key": "pension",
+    "restore": "Restore the triple lock",
+    "keep": {
+     "Triple Lock": "Hold the line: keep the triple lock",
+     "CPI only": "Hold the prices-only link",
+     "Double Lock": "Hold the line: keep the double lock"
+    }
    }
   },
   {
@@ -3773,7 +5832,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "lean": "left",
      "lean_value": -0.5,
      "drivers": {
-      "fiscal_bn": -45,
+      "fiscal_bn": -54,
       "growth_pp": 2.4,
       "living": 3,
       "goodwill": 9,
@@ -3785,7 +5844,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
      "lean": "centre",
      "lean_value": 0.0,
      "drivers": {
-      "fiscal_bn": -12,
+      "fiscal_bn": -33,
       "growth_pp": 1.6,
       "goodwill": 3,
       "one_off": 1
@@ -4325,6 +6384,472 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
    }
   },
   {
+   "id": "r65-lockdown-cash-crunch",
+   "short_title": "Shutters down",
+   "year_tag": "2020 echo",
+   "headline": "Firms ordered to close say their cash is running out.",
+   "history_title": "[A] Based on Budget history: Spending Review 2020",
+   "drivers": {
+    "growth_pp": -1.5,
+    "headroom_bn": -5,
+    "goodwill": -2
+   },
+   "mood_shift": 1.5,
+   "mood_reason": "fear for jobs",
+   "responses": [
+    {
+     "lean": "left",
+     "lean_value": -0.35,
+     "label": "Pay grants to closed businesses",
+     "drivers": {
+      "fiscal_bn": -11.7,
+      "growth_pp": 0.5,
+      "goodwill": 3,
+      "one_off": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2020-14"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.1,
+     "label": "Defer tax bills and collect later",
+     "drivers": {
+      "fiscal_bn": -8.8,
+      "growth_pp": 0.3,
+      "goodwill": 1,
+      "one_off": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2020-07"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.55,
+     "label": "Offer firms no special help",
+     "drivers": {
+      "growth_pp": -0.5,
+      "goodwill": -4
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2020-07"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    }
+   ],
+   "history": {
+    "years": [
+     2020,
+     2020
+    ],
+    "facts": [
+     "Businesses and the self-employed could defer VAT and self-assessment payments in 2020",
+     "Cash grants to small and hard-hit firms, then Restart Grants in 2021"
+    ]
+   }
+  },
+  {
+   "id": "r65-business-energy-spike",
+   "short_title": "Factory bills",
+   "year_tag": "2022 echo",
+   "headline": "Firms warn of closures as energy bills multiply.",
+   "history_title": "[A] Based on Budget history: Autumn Statement 2022",
+   "drivers": {
+    "growth_pp": -0.8,
+    "cpi_pp": 0.8,
+    "goodwill": -2
+   },
+   "mood_shift": 1.0,
+   "mood_reason": "cost pressures",
+   "responses": [
+    {
+     "lean": "left",
+     "lean_value": -0.35,
+     "label": "Business bill relief, windfall funded",
+     "drivers": {
+      "fiscal_bn": -10,
+      "growth_pp": 0.2,
+      "cpi_pp": -0.3,
+      "goodwill": 2,
+      "one_off": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2022-09"
+     ],
+     "source_ids": [
+      "D11"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.0,
+     "label": "Discount business energy for six months",
+     "drivers": {
+      "fiscal_bn": -18,
+      "growth_pp": 0.4,
+      "cpi_pp": -0.5,
+      "goodwill": 3,
+      "one_off": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2022-09"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.5,
+     "label": "Leave firms to renegotiate bills",
+     "drivers": {
+      "growth_pp": -0.3,
+      "gilt_bp": -4,
+      "goodwill": -3
+     },
+     "origin": "framed",
+     "research_ids": [
+      "R65-2022-09"
+     ],
+     "source_ids": [
+      "D11",
+      "D22"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "history": {
+    "years": [
+     2022,
+     2022
+    ],
+    "facts": [
+     "Discounted wholesale energy prices for businesses and public bodies for six months from October 2022"
+    ]
+   }
+  },
+  {
+   "id": "r65-living-cost-squeeze",
+   "short_title": "Winter squeeze",
+   "year_tag": "2022 echo",
+   "headline": "Food and fuel prices outrun pay and benefits.",
+   "history_title": "[A] Based on Budget history: Autumn Statement 2022, Cost of living package May 2022",
+   "drivers": {
+    "cpi_pp": 1.5,
+    "living": -3,
+    "goodwill": -3
+   },
+   "mood_shift": -1.0,
+   "mood_reason": "household hardship",
+   "responses": [
+    {
+     "lean": "left",
+     "lean_value": -0.5,
+     "label": "Send one-off cash to struggling households",
+     "drivers": {
+      "fiscal_bn": -15.5,
+      "living": 2.5,
+      "goodwill": 4,
+      "one_off": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2022-07"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": -0.1,
+     "label": "Top up a local hardship fund",
+     "drivers": {
+      "fiscal_bn": -1,
+      "living": 0.5,
+      "goodwill": 0.5,
+      "one_off": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2022-08"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.5,
+     "label": "Answer the squeeze with tax cuts",
+     "drivers": {
+      "fiscal_bn": -8,
+      "growth_pp": 0.1,
+      "living": 1,
+      "goodwill": 1,
+      "one_off": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2022-07"
+     ],
+     "source_ids": [
+      "D23"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "history": {
+    "years": [
+     2022,
+     2022
+    ],
+    "facts": [
+     "Flat payments to households on means-tested benefits, pensioners and disabled people in 2022-23 and 2023-24",
+     "A council-run hardship fund extended to March 2024"
+    ]
+   }
+  },
+  {
+   "id": "r65-energy-supplier-fails",
+   "short_title": "Supplier collapse",
+   "year_tag": "2021 echo",
+   "headline": "A large energy supplier fails with customers stranded.",
+   "history_title": "[A] Based on Budget history: Autumn Statement 2022",
+   "drivers": {
+    "gilt_bp": 3,
+    "goodwill": -2
+   },
+   "mood_shift": 0.5,
+   "mood_reason": "competence doubts",
+   "responses": [
+    {
+     "lean": "left",
+     "lean_value": -0.6,
+     "label": "Take the failed supplier public",
+     "drivers": {
+      "fiscal_bn": -7,
+      "gilt_bp": 4,
+      "goodwill": 2,
+      "one_off": 1
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2022-12"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    },
+    {
+     "lean": "centre",
+     "lean_value": -0.1,
+     "label": "Fund a special administration",
+     "drivers": {
+      "fiscal_bn": -4.6,
+      "goodwill": 0.5,
+      "one_off": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2022-12"
+     ],
+     "source_ids": [
+      "A01",
+      "D01",
+      "B02",
+      "D02"
+     ],
+     "fiscal_label": "D",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.3,
+     "label": "Move customers to rival suppliers",
+     "drivers": {
+      "cpi_pp": 0.1,
+      "goodwill": -1.5
+     },
+     "origin": "framed",
+     "research_ids": [
+      "R65-2022-12"
+     ],
+     "source_ids": [
+      "D22"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null
+    }
+   ],
+   "history": {
+    "years": [
+     2022,
+     2022
+    ],
+    "facts": [
+     "Re-costing of the state funding of Bulb after its administration"
+    ]
+   }
+  },
+  {
+   "id": "r65-wage-support-cliff",
+   "short_title": "Support cliff",
+   "year_tag": "2020 echo",
+   "headline": "Wage support is due to end as cases rise again.",
+   "history_title": "[A] Based on Budget history: Winter Economy Plan 2020",
+   "drivers": {
+    "growth_pp": -0.5,
+    "goodwill": -2
+   },
+   "mood_shift": 1.0,
+   "mood_reason": "fear for jobs",
+   "responses": [
+    {
+     "lean": "left",
+     "lean_value": -0.4,
+     "label": "Extend furlough where firms are shut",
+     "drivers": {
+      "fiscal_bn": -8,
+      "growth_pp": 0.3,
+      "living": 1,
+      "goodwill": 3,
+      "one_off": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2020-90"
+     ],
+     "source_ids": [
+      "D15"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "centre",
+     "lean_value": 0.2,
+     "label": "Offer targeted part-time wage support",
+     "drivers": {
+      "fiscal_bn": -3,
+      "growth_pp": 0.15,
+      "goodwill": 1,
+      "one_off": 1
+     },
+     "origin": "historical",
+     "research_ids": [
+      "R65-2020-90"
+     ],
+     "source_ids": [
+      "A01"
+     ],
+     "fiscal_label": "E",
+     "drivers_label": "E",
+     "dataset_decision": null
+    },
+    {
+     "lean": "right",
+     "lean_value": 0.6,
+     "label": "Let wage support end on schedule",
+     "drivers": {
+      "growth_pp": -0.3,
+      "gilt_bp": -3,
+      "living": -1,
+      "goodwill": -4
+     },
+     "origin": "designed",
+     "research_ids": [
+      "R65-2020-90"
+     ],
+     "source_ids": [
+      "A01"
+     ],
+     "fiscal_label": null,
+     "drivers_label": "E",
+     "dataset_decision": null,
+     "designed": true
+    }
+   ],
+   "history": {
+    "years": [
+     2020,
+     2020
+    ],
+    "facts": [
+     "A part-time wage top-up announced in September 2020 to follow furlough from November; furlough was extended instead"
+    ]
+   }
+  },
+  {
    "id": "const-eu-trade",
    "constitutional": true,
    "brief": "EU debate",
@@ -4618,9 +7143,12 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
   }
  ]
 }</script>
+<script type="application/json" id="ledger-data">{"scale":{"tax_take":0.4,"gdp_bn_per_pct":31.7,"interest_bn_per_pt":16.0,"pass_start":0.25,"pass_turns":8,"state_pension_bn":154.4},"rules":{"no_gap_lag":["pension_invest:left"],"ramp_only":["state_pension:right"]},"bills":{"income_tax:left":{"s":8.25,"r":0.0,"line":"rec_income_tax","tier":"S"},"income_tax:centre":{"s":4.6,"r":4.6,"line":"rec_income_tax","tier":"D","cap":9.0},"income_tax:right":{"s":-5.3,"r":0.0,"line":"rec_income_tax","tier":"S"},"employer_ni:left":{"s":9.0,"r":0.0,"line":"rec_ni","tier":"D"},"employer_ni:centre":{"s":0.0,"r":0.0,"line":"rec_ni","tier":"I"},"employer_ni:right":{"s":-2.5,"r":0.0,"line":"rec_ni","tier":"E"},"fuel_duty:left":{"s":2.2,"r":0.0,"line":"rec_other_tax","tier":"D"},"fuel_duty:centre":{"s":-0.8,"r":0.0,"line":"rec_other_tax","tier":"D"},"fuel_duty:right":{"s":-2.2,"r":0.0,"line":"rec_other_tax","tier":"D"},"vat:left":{"s":-2.4,"r":0.0,"line":"rec_vat","tier":"D"},"vat:centre":{"s":1.5,"r":0.0,"line":"rec_vat","tier":"E"},"vat:right":{"s":18.4,"r":0.0,"line":"rec_vat","tier":"S"},"top_rate:left":{"s":0.65,"r":0.0,"line":"rec_income_tax","tier":"D"},"top_rate:centre":{"s":0.0,"r":0.0,"line":"rec_income_tax","tier":"I"},"top_rate:right":{"s":-1.7,"r":0.0,"line":"rec_income_tax","tier":"D"},"pension_relief:left":{"s":4.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"pension_relief:centre":{"s":2.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"pension_relief:right":{"s":-3.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"capital_gains:left":{"s":1.0,"r":0.0,"line":"rec_other_tax","tier":"D"},"capital_gains:centre":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"capital_gains:right":{"s":-1.0,"r":0.0,"line":"rec_other_tax","tier":"D"},"corp_tax:left":{"s":11.7,"r":0.0,"line":"rec_corp_tax","tier":"S"},"corp_tax:centre":{"s":0.0,"r":0.0,"line":"rec_corp_tax","tier":"I"},"corp_tax:right":{"s":-15.6,"r":0.0,"line":"rec_corp_tax","tier":"S"},"inheritance:left":{"s":1.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"inheritance:centre":{"s":0.3,"r":0.3,"line":"rec_other_tax","tier":"D","cap":0.6},"inheritance:right":{"s":-8.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"north_sea:left":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"north_sea:centre":{"s":1.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"north_sea:right":{"s":-3.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"council_tax:left":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"council_tax:centre":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"council_tax:right":{"s":-2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"duties:left":{"s":1.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"duties:centre":{"s":0.4,"r":0.0,"line":"rec_other_tax","tier":"D"},"duties:right":{"s":-1.2,"r":0.0,"line":"rec_other_tax","tier":"D"},"winter_fuel:left":{"s":-0.5,"r":0.0,"line":"spd_welfare_other","tier":"D"},"winter_fuel:centre":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"Z"},"winter_fuel:right":{"s":1.6,"r":0.0,"line":"spd_welfare_other","tier":"E"},"state_pension:left":{"s":0.0,"r":0.0,"line":"spd_state_pension","tier":"Z"},"state_pension:centre":{"s":0.0,"r":0.3,"line":"spd_state_pension","tier":"E"},"state_pension:right":{"s":0.0,"r":1.1,"line":"spd_state_pension","tier":"D"},"disability:left":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"Z"},"disability:centre":{"s":-1.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"disability:right":{"s":3.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"child_benefits:left":{"s":-1.1,"r":0.0,"line":"spd_welfare_other","tier":"D"},"child_benefits:centre":{"s":-1.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"child_benefits:right":{"s":1.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"nhs:left":{"s":-12.0,"r":0.0,"line":"spd_health","tier":"E"},"nhs:centre":{"s":0.0,"r":0.0,"line":"spd_health","tier":"Z"},"nhs:right":{"s":6.0,"r":0.0,"line":"spd_health","tier":"E"},"public_pay:left":{"s":-6.0,"r":0.0,"line":"spd_public_pay","tier":"E"},"public_pay:centre":{"s":-2.0,"r":0.0,"line":"spd_public_pay","tier":"E"},"public_pay:right":{"s":5.0,"r":0.0,"line":"spd_public_pay","tier":"E"},"energy_bills:left":{"s":-20.0,"r":0.0,"line":"spd_energy_support","tier":"E"},"energy_bills:centre":{"s":-3.0,"r":0.0,"line":"spd_energy_support","tier":"E"},"energy_bills:right":{"s":-3.0,"r":0.0,"line":"spd_energy_support","tier":"E"},"defence:left":{"s":-10.0,"r":0.0,"line":"spd_defence","tier":"D"},"defence:centre":{"s":-4.0,"r":0.0,"line":"spd_defence","tier":"D"},"defence:right":{"s":0.0,"r":0.0,"line":"spd_defence","tier":"Z"},"childcare:left":{"s":-3.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"childcare:centre":{"s":-3.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"childcare:right":{"s":-1.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"job_support:left":{"s":-2.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"job_support:centre":{"s":-2.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"job_support:right":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"student_loans:left":{"s":-4.0,"r":0.0,"line":"spd_student_loans","tier":"E"},"student_loans:centre":{"s":-2.0,"r":0.0,"line":"spd_student_loans","tier":"E"},"student_loans:right":{"s":1.0,"r":0.0,"line":"spd_student_loans","tier":"E"},"councils:left":{"s":-4.0,"r":0.0,"line":"spd_local_gov","tier":"E"},"councils:centre":{"s":-1.5,"r":0.0,"line":"spd_local_gov","tier":"E"},"councils:right":{"s":1.0,"r":0.0,"line":"spd_local_gov","tier":"E"},"fiscal_rules:left":{"s":-6.0,"r":0.0,"line":"spd_other","tier":"E"},"fiscal_rules:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"fiscal_rules:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"scrutiny:left":{"s":-9.0,"r":0.0,"line":"spd_other","tier":"E"},"scrutiny:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"scrutiny:right":{"s":-14.0,"r":0.0,"line":"spd_other","tier":"E"},"bond_sales:left":{"s":3.0,"r":0.0,"line":"spd_other","tier":"E"},"bond_sales:centre":{"s":1.0,"r":0.0,"line":"spd_other","tier":"E"},"bond_sales:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"planning:left":{"s":-6.0,"r":0.0,"line":"spd_capital","tier":"E"},"planning:centre":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"I"},"planning:right":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"I"},"home_buyers:left":{"s":2.0,"r":0.0,"line":"spd_capital","tier":"E"},"home_buyers:centre":{"s":-1.0,"r":0.0,"line":"spd_capital","tier":"E"},"home_buyers:right":{"s":-4.0,"r":0.0,"line":"spd_capital","tier":"E"},"workplace_saving:left":{"s":-0.3,"r":0.0,"line":"spd_other","tier":"E"},"workplace_saving:centre":{"s":-1.0,"r":0.0,"line":"spd_other","tier":"E"},"workplace_saving:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"Z"},"pot_access:left":{"s":0.0,"r":0.0,"line":"rec_income_tax","tier":"Z"},"pot_access:centre":{"s":-0.5,"r":0.0,"line":"rec_income_tax","tier":"E"},"pot_access:right":{"s":3.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"pension_invest:left":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"pension_invest:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"pension_invest:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"shared_funds:left":{"s":-2.0,"r":0.0,"line":"spd_other","tier":"E"},"shared_funds:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"Z"},"shared_funds:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"pension_age:left":{"s":-0.5,"r":0.0,"line":"spd_state_pension","tier":"E"},"pension_age:centre":{"s":0.0,"r":0.0,"line":"spd_state_pension","tier":"I"},"pension_age:right":{"s":0.0,"r":0.6,"line":"spd_state_pension","tier":"E"},"green_invest:left":{"s":-9.0,"r":0.0,"line":"spd_capital","tier":"E"},"green_invest:centre":{"s":-3.0,"r":0.0,"line":"spd_capital","tier":"E"},"green_invest:right":{"s":4.0,"r":0.0,"line":"spd_capital","tier":"E"},"trade:left":{"s":-5.0,"r":0.0,"line":"spd_other","tier":"E"},"trade:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"trade:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"water:left":{"s":-8.0,"r":0.0,"line":"spd_capital","tier":"E"},"water:centre":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"Z"},"water:right":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"I"},"personal_allowance:left":{"s":2.5,"r":0.0,"line":"rec_income_tax","tier":"D"},"personal_allowance:centre":{"s":-3.7,"r":0.0,"line":"rec_income_tax","tier":"E"},"personal_allowance:right":{"s":-6.4,"r":0.0,"line":"rec_income_tax","tier":"D"},"investment_allowances:left":{"s":4.6,"r":0.0,"line":"rec_corp_tax","tier":"D"},"investment_allowances:centre":{"s":-1.9,"r":0.0,"line":"rec_corp_tax","tier":"D"},"investment_allowances:right":{"s":-10.0,"r":0.0,"line":"rec_corp_tax","tier":"D"},"bank_tax:left":{"s":4.2,"r":0.0,"line":"rec_corp_tax","tier":"D"},"bank_tax:centre":{"s":0.0,"r":0.0,"line":"rec_corp_tax","tier":"I"},"bank_tax:right":{"s":-1.0,"r":0.0,"line":"rec_corp_tax","tier":"D"},"flight_tax:left":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"flight_tax:centre":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"D"},"flight_tax:right":{"s":-2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"stamp_duty:left":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"stamp_duty:centre":{"s":-3.6,"r":0.0,"line":"rec_other_tax","tier":"D"},"stamp_duty:right":{"s":-9.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"school_fees:left":{"s":2.0,"r":0.0,"line":"rec_vat","tier":"D"},"school_fees:centre":{"s":0.0,"r":0.0,"line":"rec_vat","tier":"I"},"school_fees:right":{"s":-1.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"non_dom:left":{"s":9.0,"r":0.0,"line":"rec_income_tax","tier":"D"},"non_dom:centre":{"s":4.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"non_dom:right":{"s":0.0,"r":0.0,"line":"rec_income_tax","tier":"I"},"business_rates:left":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"business_rates:centre":{"s":-1.7,"r":0.0,"line":"rec_other_tax","tier":"D"},"business_rates:right":{"s":-8.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"self_employed:left":{"s":0.7,"r":0.0,"line":"rec_ni","tier":"D"},"self_employed:centre":{"s":0.8,"r":0.0,"line":"rec_ni","tier":"D"},"self_employed:right":{"s":-1.0,"r":0.0,"line":"rec_ni","tier":"E"},"carbon_price:left":{"s":2.3,"r":0.0,"line":"rec_other_tax","tier":"D"},"carbon_price:centre":{"s":1.3,"r":0.0,"line":"rec_other_tax","tier":"E"},"carbon_price:right":{"s":-2.3,"r":0.0,"line":"rec_other_tax","tier":"E"},"tax_gap:left":{"s":2.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"tax_gap:centre":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"D"},"tax_gap:right":{"s":-0.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"pensioner_income:left":{"s":-4.0,"r":0.0,"line":"spd_state_pension","tier":"E"},"pensioner_income:centre":{"s":-5.0,"r":0.0,"line":"spd_welfare_other","tier":"D"},"pensioner_income:right":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"child_endowment:left":{"s":-0.7,"r":0.0,"line":"spd_education_childcare","tier":"D"},"child_endowment:centre":{"s":-0.7,"r":0.0,"line":"spd_welfare_other","tier":"D"},"child_endowment:right":{"s":-0.2,"r":0.0,"line":"spd_welfare_other","tier":"E"},"in_work_support:left":{"s":-5.9,"r":0.0,"line":"spd_welfare_other","tier":"E"},"in_work_support:centre":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"in_work_support:right":{"s":-2.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"benefit_uprating:left":{"s":-5.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"benefit_uprating:centre":{"s":5.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"benefit_uprating:right":{"s":9.3,"r":0.0,"line":"spd_welfare_other","tier":"D"},"child_benefit_test:left":{"s":-4.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"child_benefit_test:centre":{"s":2.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"child_benefit_test:right":{"s":4.4,"r":0.0,"line":"spd_welfare_other","tier":"D"},"tuition_fees:left":{"s":-9.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"tuition_fees:centre":{"s":0.0,"r":0.0,"line":"spd_education_childcare","tier":"I"},"tuition_fees:right":{"s":3.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"benefit_cap:left":{"s":-0.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"benefit_cap:centre":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"benefit_cap:right":{"s":0.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"uc_rate:left":{"s":-6.0,"r":0.0,"line":"spd_welfare_other","tier":"D"},"uc_rate:centre":{"s":-1.7,"r":0.0,"line":"spd_welfare_other","tier":"D"},"uc_rate:right":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"housing_support:left":{"s":-1.6,"r":0.0,"line":"spd_welfare_other","tier":"D"},"housing_support:centre":{"s":-0.3,"r":0.0,"line":"spd_welfare_other","tier":"E"},"housing_support:right":{"s":1.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"minimum_wage:left":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"minimum_wage:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"minimum_wage:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"skills_levy:left":{"s":4.2,"r":0.0,"line":"rec_other_tax","tier":"D"},"skills_levy:centre":{"s":-2.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"skills_levy:right":{"s":-1.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"asset_sales:left":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"asset_sales:centre":{"s":6.4,"r":0.0,"line":"rec_other_tax","tier":"D"},"asset_sales:right":{"s":8.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"digital_infra:left":{"s":0.3,"r":0.0,"line":"rec_other_tax","tier":"D"},"digital_infra:centre":{"s":-0.5,"r":0.0,"line":"spd_capital","tier":"E"},"digital_infra:right":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"I"},"research_support:left":{"s":-1.25,"r":0.0,"line":"rec_corp_tax","tier":"E"},"research_support:centre":{"s":1.25,"r":0.0,"line":"rec_corp_tax","tier":"D"},"research_support:right":{"s":-1.5,"r":0.0,"line":"rec_corp_tax","tier":"E"}},"replies":{"uk-2007-northern-rock-credit-crunch:Guarantee every deposit now":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2007-northern-rock-credit-crunch:Take the bank public":{"s":-5.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2007-northern-rock-credit-crunch:Wait for a private buyer":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2008-gfc-bank-bailouts:Recapitalise banks with public money":{"s":-37.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2008-gfc-bank-bailouts:Cut VAT for a year":{"s":-12.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2008-gfc-bank-bailouts:Protect the public balance sheet":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2010-coalition-emergency-budget:Raise VAT and cut budgets":{"s":10.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2010-coalition-emergency-budget:Give the forecaster new powers":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2010-coalition-emergency-budget:Cut slowly, protect services":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2010-pensions-triple-lock-auto-enrolment:Guarantee pensions with triple lock":{"s":0.0,"r":0.0,"line":"spd_state_pension","tier":"D"},"uk-2010-pensions-triple-lock-auto-enrolment:Nudge workers to save more":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2010-pensions-triple-lock-auto-enrolment:Link pensions to prices only":{"s":0.0,"r":1.1,"line":"spd_state_pension","tier":"D"},"uk-2012-omnishambles-help-to-buy-recovery:Back exporters with credit guarantees":{"s":-2.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2012-omnishambles-help-to-buy-recovery:Back homebuyers with loan support":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2012-omnishambles-help-to-buy-recovery:Ease cuts, spend on building":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2014-pension-freedoms-scottish-referendum:Offer new powers and funding":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2014-pension-freedoms-scottish-referendum:Rule out a currency union":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2014-pension-freedoms-scottish-referendum:Warn of costs, stand firm":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2016-eu-referendum-sterling-shock:Delay targets and support demand":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2016-eu-referendum-sterling-shock:Cut business taxes to compete":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2016-eu-referendum-sterling-shock:Protect workers with wage top-ups":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2017-snap-election-hung-parliament:End austerity and fund NHS":{"s":-7.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2017-snap-election-hung-parliament:Offer a targeted pay rise":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2017-snap-election-hung-parliament:Stick to the plan":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2019-landslide-levelling-up:Fund levelling up missions":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2019-landslide-levelling-up:Launch low-tax freeport zones":{"s":-2.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2019-landslide-levelling-up:Promise later, hold spending":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"uk-2020-covid-furlough-debt-surge:Furlough wages at 80%":{"s":-54.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2020-covid-furlough-debt-surge:Guarantee business loans":{"s":-33.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2020-covid-furlough-debt-surge:Limit help, guard finances":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"uk-2021-inflation-energy-shock-boe-tightening:Cap bills for everyone":{"s":-25.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2021-inflation-energy-shock-boe-tightening:Rebate the poorest homes":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2021-inflation-energy-shock-boe-tightening:Leave it to the Bank":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2022-mini-budget-gilt-ldi-crisis:Cut taxes without a forecast":{"s":-20.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2022-mini-budget-gilt-ldi-crisis:Rule them out in public":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2022-mini-budget-gilt-ldi-crisis:Offer one small funded cut":{"s":-2.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2022-sunak-hunt-credibility-reset:Help struggling borrowers":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2022-sunak-hunt-credibility-reset:Freeze thresholds, steady the ship":{"s":4.6,"r":0.0,"line":"exo_shock","tier":"D"},"uk-2022-sunak-hunt-credibility-reset:No bailout, fight inflation first":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2023-ni-cuts-mansion-house-labour-landslide:Cut employee NI by 2p":{"s":-10.6,"r":0.0,"line":"exo_shock","tier":"D"},"uk-2023-ni-cuts-mansion-house-labour-landslide:Offer a pension investment compact":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2023-ni-cuts-mansion-house-labour-landslide:Spend on services instead":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2024-reeves-budget-employer-ni:Raise employer National Insurance":{"s":9.0,"r":0.0,"line":"exo_shock","tier":"D"},"uk-2024-reeves-budget-employer-ni:Means-test winter fuel":{"s":3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2024-reeves-budget-employer-ni:Borrow under a new rule":{"s":-2.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2025-gilt-pressure-welfare-squeeze:Trim welfare to restore headroom":{"s":6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2025-gilt-pressure-welfare-squeeze:Extend the threshold freeze":{"s":4.6,"r":0.0,"line":"exo_shock","tier":"D"},"uk-2025-gilt-pressure-welfare-squeeze:Hold steady, change nothing":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2025-pension-schemes-act-cdc-mansion-house-accord:Agree a voluntary provider pact":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2025-pension-schemes-act-cdc-mansion-house-accord:Require bigger default contributions":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2025-pension-schemes-act-cdc-mansion-house-accord:Consult first, decide later":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"uk-2026-energy-shock-leadership-change-squeeze:Subsidise winter energy bills":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2026-energy-shock-leadership-change-squeeze:Levy more on energy windfalls":{"s":3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2026-energy-shock-leadership-change-squeeze:Protect headroom, no handouts":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-eu-trade:Align with Single Market and Customs Union":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"const-eu-trade:Keep course, sign a veterinary deal":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-eu-trade:Push regulatory divergence for growth":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-scot-indyref:Grant a Section 30 vote":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-scot-indyref:Offer a devo-max fiscal deal":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"const-scot-indyref:Refuse a referendum":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-pr-reform:Back a proportional representation bill":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"const-pr-reform:Set up a Citizens' Assembly":{"s":-0.2,"r":0.0,"line":"exo_shock","tier":"E"},"const-pr-reform:Defend First Past the Post":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"const-union-settlement:Above-inflation deal and union rights":{"s":-8.0,"r":0.0,"line":"exo_shock","tier":"E"},"const-union-settlement:Back an independent pay review":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"const-union-settlement:Pass tough anti-strike curbs":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"r65-lockdown-cash-crunch:Pay grants to closed businesses":{"s":-11.7,"r":0.0,"line":"exo_shock","tier":"D"},"r65-lockdown-cash-crunch:Defer tax bills and collect later":{"s":-8.8,"r":0.0,"line":"exo_shock","tier":"D"},"r65-lockdown-cash-crunch:Offer firms no special help":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"r65-business-energy-spike:Business bill relief, windfall funded":{"s":-10.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-business-energy-spike:Discount business energy for six months":{"s":-18.0,"r":0.0,"line":"exo_shock","tier":"D"},"r65-business-energy-spike:Leave firms to renegotiate bills":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"r65-living-cost-squeeze:Send one-off cash to struggling households":{"s":-15.5,"r":0.0,"line":"exo_shock","tier":"D"},"r65-living-cost-squeeze:Top up a local hardship fund":{"s":-1.0,"r":0.0,"line":"exo_shock","tier":"D"},"r65-living-cost-squeeze:Answer the squeeze with tax cuts":{"s":-8.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-energy-supplier-fails:Take the failed supplier public":{"s":-7.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-energy-supplier-fails:Fund a special administration":{"s":-4.6,"r":0.0,"line":"exo_shock","tier":"D"},"r65-energy-supplier-fails:Move customers to rival suppliers":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"r65-wage-support-cliff:Extend furlough where firms are shut":{"s":-8.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-wage-support-cliff:Offer targeted part-time wage support":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-wage-support-cliff:Let wage support end on schedule":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"}},"crisis":{"U-turn on the Budget":{"s":6.0,"r":0.0,"line":"exo_shock","tier":"E"},"Emergency spending cuts":{"s":9.0,"r":0.0,"line":"exo_shock","tier":"E"},"Ask the Bank for a backstop":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"}}}</script>
 
 <script id="engine">
 /* RED BOX v5 engine. No DOM access: the page and results/balance_sim.js both run this block. */
+var VERSION = '6.5';
+var LEDGER_DATA = {"scale":{"tax_take":0.4,"gdp_bn_per_pct":31.7,"interest_bn_per_pt":16.0,"pass_start":0.25,"pass_turns":8,"state_pension_bn":154.4},"rules":{"no_gap_lag":["pension_invest:left"],"ramp_only":["state_pension:right"]},"bills":{"income_tax:left":{"s":8.25,"r":0.0,"line":"rec_income_tax","tier":"S"},"income_tax:centre":{"s":4.6,"r":4.6,"line":"rec_income_tax","tier":"D","cap":9.0},"income_tax:right":{"s":-5.3,"r":0.0,"line":"rec_income_tax","tier":"S"},"employer_ni:left":{"s":9.0,"r":0.0,"line":"rec_ni","tier":"D"},"employer_ni:centre":{"s":0.0,"r":0.0,"line":"rec_ni","tier":"I"},"employer_ni:right":{"s":-2.5,"r":0.0,"line":"rec_ni","tier":"E"},"fuel_duty:left":{"s":2.2,"r":0.0,"line":"rec_other_tax","tier":"D"},"fuel_duty:centre":{"s":-0.8,"r":0.0,"line":"rec_other_tax","tier":"D"},"fuel_duty:right":{"s":-2.2,"r":0.0,"line":"rec_other_tax","tier":"D"},"vat:left":{"s":-2.4,"r":0.0,"line":"rec_vat","tier":"D"},"vat:centre":{"s":1.5,"r":0.0,"line":"rec_vat","tier":"E"},"vat:right":{"s":18.4,"r":0.0,"line":"rec_vat","tier":"S"},"top_rate:left":{"s":0.65,"r":0.0,"line":"rec_income_tax","tier":"D"},"top_rate:centre":{"s":0.0,"r":0.0,"line":"rec_income_tax","tier":"I"},"top_rate:right":{"s":-1.7,"r":0.0,"line":"rec_income_tax","tier":"D"},"pension_relief:left":{"s":4.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"pension_relief:centre":{"s":2.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"pension_relief:right":{"s":-3.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"capital_gains:left":{"s":1.0,"r":0.0,"line":"rec_other_tax","tier":"D"},"capital_gains:centre":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"capital_gains:right":{"s":-1.0,"r":0.0,"line":"rec_other_tax","tier":"D"},"corp_tax:left":{"s":11.7,"r":0.0,"line":"rec_corp_tax","tier":"S"},"corp_tax:centre":{"s":0.0,"r":0.0,"line":"rec_corp_tax","tier":"I"},"corp_tax:right":{"s":-15.6,"r":0.0,"line":"rec_corp_tax","tier":"S"},"inheritance:left":{"s":1.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"inheritance:centre":{"s":0.3,"r":0.3,"line":"rec_other_tax","tier":"D","cap":0.6},"inheritance:right":{"s":-8.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"north_sea:left":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"north_sea:centre":{"s":1.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"north_sea:right":{"s":-3.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"council_tax:left":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"council_tax:centre":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"council_tax:right":{"s":-2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"duties:left":{"s":1.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"duties:centre":{"s":0.4,"r":0.0,"line":"rec_other_tax","tier":"D"},"duties:right":{"s":-1.2,"r":0.0,"line":"rec_other_tax","tier":"D"},"winter_fuel:left":{"s":-0.5,"r":0.0,"line":"spd_welfare_other","tier":"D"},"winter_fuel:centre":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"Z"},"winter_fuel:right":{"s":1.6,"r":0.0,"line":"spd_welfare_other","tier":"E"},"state_pension:left":{"s":0.0,"r":0.0,"line":"spd_state_pension","tier":"Z"},"state_pension:centre":{"s":0.0,"r":0.3,"line":"spd_state_pension","tier":"E"},"state_pension:right":{"s":0.0,"r":1.1,"line":"spd_state_pension","tier":"D"},"disability:left":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"Z"},"disability:centre":{"s":-1.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"disability:right":{"s":3.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"child_benefits:left":{"s":-1.1,"r":0.0,"line":"spd_welfare_other","tier":"D"},"child_benefits:centre":{"s":-1.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"child_benefits:right":{"s":1.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"nhs:left":{"s":-12.0,"r":0.0,"line":"spd_health","tier":"E"},"nhs:centre":{"s":0.0,"r":0.0,"line":"spd_health","tier":"Z"},"nhs:right":{"s":6.0,"r":0.0,"line":"spd_health","tier":"E"},"public_pay:left":{"s":-6.0,"r":0.0,"line":"spd_public_pay","tier":"E"},"public_pay:centre":{"s":-2.0,"r":0.0,"line":"spd_public_pay","tier":"E"},"public_pay:right":{"s":5.0,"r":0.0,"line":"spd_public_pay","tier":"E"},"energy_bills:left":{"s":-20.0,"r":0.0,"line":"spd_energy_support","tier":"E"},"energy_bills:centre":{"s":-3.0,"r":0.0,"line":"spd_energy_support","tier":"E"},"energy_bills:right":{"s":-3.0,"r":0.0,"line":"spd_energy_support","tier":"E"},"defence:left":{"s":-10.0,"r":0.0,"line":"spd_defence","tier":"D"},"defence:centre":{"s":-4.0,"r":0.0,"line":"spd_defence","tier":"D"},"defence:right":{"s":0.0,"r":0.0,"line":"spd_defence","tier":"Z"},"childcare:left":{"s":-3.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"childcare:centre":{"s":-3.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"childcare:right":{"s":-1.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"job_support:left":{"s":-2.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"job_support:centre":{"s":-2.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"job_support:right":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"student_loans:left":{"s":-4.0,"r":0.0,"line":"spd_student_loans","tier":"E"},"student_loans:centre":{"s":-2.0,"r":0.0,"line":"spd_student_loans","tier":"E"},"student_loans:right":{"s":1.0,"r":0.0,"line":"spd_student_loans","tier":"E"},"councils:left":{"s":-4.0,"r":0.0,"line":"spd_local_gov","tier":"E"},"councils:centre":{"s":-1.5,"r":0.0,"line":"spd_local_gov","tier":"E"},"councils:right":{"s":1.0,"r":0.0,"line":"spd_local_gov","tier":"E"},"fiscal_rules:left":{"s":-6.0,"r":0.0,"line":"spd_other","tier":"E"},"fiscal_rules:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"fiscal_rules:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"scrutiny:left":{"s":-9.0,"r":0.0,"line":"spd_other","tier":"E"},"scrutiny:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"scrutiny:right":{"s":-14.0,"r":0.0,"line":"spd_other","tier":"E"},"bond_sales:left":{"s":3.0,"r":0.0,"line":"spd_other","tier":"E"},"bond_sales:centre":{"s":1.0,"r":0.0,"line":"spd_other","tier":"E"},"bond_sales:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"planning:left":{"s":-6.0,"r":0.0,"line":"spd_capital","tier":"E"},"planning:centre":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"I"},"planning:right":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"I"},"home_buyers:left":{"s":2.0,"r":0.0,"line":"spd_capital","tier":"E"},"home_buyers:centre":{"s":-1.0,"r":0.0,"line":"spd_capital","tier":"E"},"home_buyers:right":{"s":-4.0,"r":0.0,"line":"spd_capital","tier":"E"},"workplace_saving:left":{"s":-0.3,"r":0.0,"line":"spd_other","tier":"E"},"workplace_saving:centre":{"s":-1.0,"r":0.0,"line":"spd_other","tier":"E"},"workplace_saving:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"Z"},"pot_access:left":{"s":0.0,"r":0.0,"line":"rec_income_tax","tier":"Z"},"pot_access:centre":{"s":-0.5,"r":0.0,"line":"rec_income_tax","tier":"E"},"pot_access:right":{"s":3.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"pension_invest:left":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"pension_invest:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"pension_invest:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"shared_funds:left":{"s":-2.0,"r":0.0,"line":"spd_other","tier":"E"},"shared_funds:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"Z"},"shared_funds:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"pension_age:left":{"s":-0.5,"r":0.0,"line":"spd_state_pension","tier":"E"},"pension_age:centre":{"s":0.0,"r":0.0,"line":"spd_state_pension","tier":"I"},"pension_age:right":{"s":0.0,"r":0.6,"line":"spd_state_pension","tier":"E"},"green_invest:left":{"s":-9.0,"r":0.0,"line":"spd_capital","tier":"E"},"green_invest:centre":{"s":-3.0,"r":0.0,"line":"spd_capital","tier":"E"},"green_invest:right":{"s":4.0,"r":0.0,"line":"spd_capital","tier":"E"},"trade:left":{"s":-5.0,"r":0.0,"line":"spd_other","tier":"E"},"trade:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"trade:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"water:left":{"s":-8.0,"r":0.0,"line":"spd_capital","tier":"E"},"water:centre":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"Z"},"water:right":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"I"},"personal_allowance:left":{"s":2.5,"r":0.0,"line":"rec_income_tax","tier":"D"},"personal_allowance:centre":{"s":-3.7,"r":0.0,"line":"rec_income_tax","tier":"E"},"personal_allowance:right":{"s":-6.4,"r":0.0,"line":"rec_income_tax","tier":"D"},"investment_allowances:left":{"s":4.6,"r":0.0,"line":"rec_corp_tax","tier":"D"},"investment_allowances:centre":{"s":-1.9,"r":0.0,"line":"rec_corp_tax","tier":"D"},"investment_allowances:right":{"s":-10.0,"r":0.0,"line":"rec_corp_tax","tier":"D"},"bank_tax:left":{"s":4.2,"r":0.0,"line":"rec_corp_tax","tier":"D"},"bank_tax:centre":{"s":0.0,"r":0.0,"line":"rec_corp_tax","tier":"I"},"bank_tax:right":{"s":-1.0,"r":0.0,"line":"rec_corp_tax","tier":"D"},"flight_tax:left":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"flight_tax:centre":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"D"},"flight_tax:right":{"s":-2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"stamp_duty:left":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"stamp_duty:centre":{"s":-3.6,"r":0.0,"line":"rec_other_tax","tier":"D"},"stamp_duty:right":{"s":-9.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"school_fees:left":{"s":2.0,"r":0.0,"line":"rec_vat","tier":"D"},"school_fees:centre":{"s":0.0,"r":0.0,"line":"rec_vat","tier":"I"},"school_fees:right":{"s":-1.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"non_dom:left":{"s":9.0,"r":0.0,"line":"rec_income_tax","tier":"D"},"non_dom:centre":{"s":4.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"non_dom:right":{"s":0.0,"r":0.0,"line":"rec_income_tax","tier":"I"},"business_rates:left":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"business_rates:centre":{"s":-1.7,"r":0.0,"line":"rec_other_tax","tier":"D"},"business_rates:right":{"s":-8.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"self_employed:left":{"s":0.7,"r":0.0,"line":"rec_ni","tier":"D"},"self_employed:centre":{"s":0.8,"r":0.0,"line":"rec_ni","tier":"D"},"self_employed:right":{"s":-1.0,"r":0.0,"line":"rec_ni","tier":"E"},"carbon_price:left":{"s":2.3,"r":0.0,"line":"rec_other_tax","tier":"D"},"carbon_price:centre":{"s":1.3,"r":0.0,"line":"rec_other_tax","tier":"E"},"carbon_price:right":{"s":-2.3,"r":0.0,"line":"rec_other_tax","tier":"E"},"tax_gap:left":{"s":2.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"tax_gap:centre":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"D"},"tax_gap:right":{"s":-0.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"pensioner_income:left":{"s":-4.0,"r":0.0,"line":"spd_state_pension","tier":"E"},"pensioner_income:centre":{"s":-5.0,"r":0.0,"line":"spd_welfare_other","tier":"D"},"pensioner_income:right":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"child_endowment:left":{"s":-0.7,"r":0.0,"line":"spd_education_childcare","tier":"D"},"child_endowment:centre":{"s":-0.7,"r":0.0,"line":"spd_welfare_other","tier":"D"},"child_endowment:right":{"s":-0.2,"r":0.0,"line":"spd_welfare_other","tier":"E"},"in_work_support:left":{"s":-5.9,"r":0.0,"line":"spd_welfare_other","tier":"E"},"in_work_support:centre":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"in_work_support:right":{"s":-2.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"benefit_uprating:left":{"s":-5.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"benefit_uprating:centre":{"s":5.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"benefit_uprating:right":{"s":9.3,"r":0.0,"line":"spd_welfare_other","tier":"D"},"child_benefit_test:left":{"s":-4.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"child_benefit_test:centre":{"s":2.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"child_benefit_test:right":{"s":4.4,"r":0.0,"line":"spd_welfare_other","tier":"D"},"tuition_fees:left":{"s":-9.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"tuition_fees:centre":{"s":0.0,"r":0.0,"line":"spd_education_childcare","tier":"I"},"tuition_fees:right":{"s":3.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"benefit_cap:left":{"s":-0.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"benefit_cap:centre":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"benefit_cap:right":{"s":0.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"uc_rate:left":{"s":-6.0,"r":0.0,"line":"spd_welfare_other","tier":"D"},"uc_rate:centre":{"s":-1.7,"r":0.0,"line":"spd_welfare_other","tier":"D"},"uc_rate:right":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"housing_support:left":{"s":-1.6,"r":0.0,"line":"spd_welfare_other","tier":"D"},"housing_support:centre":{"s":-0.3,"r":0.0,"line":"spd_welfare_other","tier":"E"},"housing_support:right":{"s":1.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"minimum_wage:left":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"minimum_wage:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"minimum_wage:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"skills_levy:left":{"s":4.2,"r":0.0,"line":"rec_other_tax","tier":"D"},"skills_levy:centre":{"s":-2.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"skills_levy:right":{"s":-1.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"asset_sales:left":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"asset_sales:centre":{"s":6.4,"r":0.0,"line":"rec_other_tax","tier":"D"},"asset_sales:right":{"s":8.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"digital_infra:left":{"s":0.3,"r":0.0,"line":"rec_other_tax","tier":"D"},"digital_infra:centre":{"s":-0.5,"r":0.0,"line":"spd_capital","tier":"E"},"digital_infra:right":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"I"},"research_support:left":{"s":-1.25,"r":0.0,"line":"rec_corp_tax","tier":"E"},"research_support:centre":{"s":1.25,"r":0.0,"line":"rec_corp_tax","tier":"D"},"research_support:right":{"s":-1.5,"r":0.0,"line":"rec_corp_tax","tier":"E"}},"replies":{"uk-2007-northern-rock-credit-crunch:Guarantee every deposit now":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2007-northern-rock-credit-crunch:Take the bank public":{"s":-5.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2007-northern-rock-credit-crunch:Wait for a private buyer":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2008-gfc-bank-bailouts:Recapitalise banks with public money":{"s":-37.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2008-gfc-bank-bailouts:Cut VAT for a year":{"s":-12.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2008-gfc-bank-bailouts:Protect the public balance sheet":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2010-coalition-emergency-budget:Raise VAT and cut budgets":{"s":10.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2010-coalition-emergency-budget:Give the forecaster new powers":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2010-coalition-emergency-budget:Cut slowly, protect services":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2010-pensions-triple-lock-auto-enrolment:Guarantee pensions with triple lock":{"s":0.0,"r":0.0,"line":"spd_state_pension","tier":"D"},"uk-2010-pensions-triple-lock-auto-enrolment:Nudge workers to save more":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2010-pensions-triple-lock-auto-enrolment:Link pensions to prices only":{"s":0.0,"r":1.1,"line":"spd_state_pension","tier":"D"},"uk-2012-omnishambles-help-to-buy-recovery:Back exporters with credit guarantees":{"s":-2.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2012-omnishambles-help-to-buy-recovery:Back homebuyers with loan support":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2012-omnishambles-help-to-buy-recovery:Ease cuts, spend on building":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2014-pension-freedoms-scottish-referendum:Offer new powers and funding":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2014-pension-freedoms-scottish-referendum:Rule out a currency union":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2014-pension-freedoms-scottish-referendum:Warn of costs, stand firm":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2016-eu-referendum-sterling-shock:Delay targets and support demand":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2016-eu-referendum-sterling-shock:Cut business taxes to compete":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2016-eu-referendum-sterling-shock:Protect workers with wage top-ups":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2017-snap-election-hung-parliament:End austerity and fund NHS":{"s":-7.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2017-snap-election-hung-parliament:Offer a targeted pay rise":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2017-snap-election-hung-parliament:Stick to the plan":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2019-landslide-levelling-up:Fund levelling up missions":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2019-landslide-levelling-up:Launch low-tax freeport zones":{"s":-2.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2019-landslide-levelling-up:Promise later, hold spending":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"uk-2020-covid-furlough-debt-surge:Furlough wages at 80%":{"s":-54.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2020-covid-furlough-debt-surge:Guarantee business loans":{"s":-33.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2020-covid-furlough-debt-surge:Limit help, guard finances":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"uk-2021-inflation-energy-shock-boe-tightening:Cap bills for everyone":{"s":-25.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2021-inflation-energy-shock-boe-tightening:Rebate the poorest homes":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2021-inflation-energy-shock-boe-tightening:Leave it to the Bank":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2022-mini-budget-gilt-ldi-crisis:Cut taxes without a forecast":{"s":-20.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2022-mini-budget-gilt-ldi-crisis:Rule them out in public":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2022-mini-budget-gilt-ldi-crisis:Offer one small funded cut":{"s":-2.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2022-sunak-hunt-credibility-reset:Help struggling borrowers":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2022-sunak-hunt-credibility-reset:Freeze thresholds, steady the ship":{"s":4.6,"r":0.0,"line":"exo_shock","tier":"D"},"uk-2022-sunak-hunt-credibility-reset:No bailout, fight inflation first":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2023-ni-cuts-mansion-house-labour-landslide:Cut employee NI by 2p":{"s":-10.6,"r":0.0,"line":"exo_shock","tier":"D"},"uk-2023-ni-cuts-mansion-house-labour-landslide:Offer a pension investment compact":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2023-ni-cuts-mansion-house-labour-landslide:Spend on services instead":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2024-reeves-budget-employer-ni:Raise employer National Insurance":{"s":9.0,"r":0.0,"line":"exo_shock","tier":"D"},"uk-2024-reeves-budget-employer-ni:Means-test winter fuel":{"s":3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2024-reeves-budget-employer-ni:Borrow under a new rule":{"s":-2.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2025-gilt-pressure-welfare-squeeze:Trim welfare to restore headroom":{"s":6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2025-gilt-pressure-welfare-squeeze:Extend the threshold freeze":{"s":4.6,"r":0.0,"line":"exo_shock","tier":"D"},"uk-2025-gilt-pressure-welfare-squeeze:Hold steady, change nothing":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2025-pension-schemes-act-cdc-mansion-house-accord:Agree a voluntary provider pact":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2025-pension-schemes-act-cdc-mansion-house-accord:Require bigger default contributions":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2025-pension-schemes-act-cdc-mansion-house-accord:Consult first, decide later":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"uk-2026-energy-shock-leadership-change-squeeze:Subsidise winter energy bills":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2026-energy-shock-leadership-change-squeeze:Levy more on energy windfalls":{"s":3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2026-energy-shock-leadership-change-squeeze:Protect headroom, no handouts":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-eu-trade:Align with Single Market and Customs Union":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"const-eu-trade:Keep course, sign a veterinary deal":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-eu-trade:Push regulatory divergence for growth":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-scot-indyref:Grant a Section 30 vote":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-scot-indyref:Offer a devo-max fiscal deal":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"const-scot-indyref:Refuse a referendum":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-pr-reform:Back a proportional representation bill":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"const-pr-reform:Set up a Citizens' Assembly":{"s":-0.2,"r":0.0,"line":"exo_shock","tier":"E"},"const-pr-reform:Defend First Past the Post":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"const-union-settlement:Above-inflation deal and union rights":{"s":-8.0,"r":0.0,"line":"exo_shock","tier":"E"},"const-union-settlement:Back an independent pay review":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"const-union-settlement:Pass tough anti-strike curbs":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"r65-lockdown-cash-crunch:Pay grants to closed businesses":{"s":-11.7,"r":0.0,"line":"exo_shock","tier":"D"},"r65-lockdown-cash-crunch:Defer tax bills and collect later":{"s":-8.8,"r":0.0,"line":"exo_shock","tier":"D"},"r65-lockdown-cash-crunch:Offer firms no special help":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"r65-business-energy-spike:Business bill relief, windfall funded":{"s":-10.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-business-energy-spike:Discount business energy for six months":{"s":-18.0,"r":0.0,"line":"exo_shock","tier":"D"},"r65-business-energy-spike:Leave firms to renegotiate bills":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"r65-living-cost-squeeze:Send one-off cash to struggling households":{"s":-15.5,"r":0.0,"line":"exo_shock","tier":"D"},"r65-living-cost-squeeze:Top up a local hardship fund":{"s":-1.0,"r":0.0,"line":"exo_shock","tier":"D"},"r65-living-cost-squeeze:Answer the squeeze with tax cuts":{"s":-8.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-energy-supplier-fails:Take the failed supplier public":{"s":-7.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-energy-supplier-fails:Fund a special administration":{"s":-4.6,"r":0.0,"line":"exo_shock","tier":"D"},"r65-energy-supplier-fails:Move customers to rival suppliers":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"r65-wage-support-cliff:Extend furlough where firms are shut":{"s":-8.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-wage-support-cliff:Offer targeted part-time wage support":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-wage-support-cliff:Let wage support end on schedule":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"}},"crisis":{"U-turn on the Budget":{"s":6.0,"r":0.0,"line":"exo_shock","tier":"E"},"Emergency spending cuts":{"s":9.0,"r":0.0,"line":"exo_shock","tier":"E"},"Ask the Bank for a backstop":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"}}};
 var RBEngine = (function () {
 'use strict';
 
@@ -4700,7 +7228,7 @@ function gradeFor(p, opts) {
   return { average: average, base: base, weakest: weakest, cap: cap, grade: grade, text: text };
 }
 
-function create(SPEC, D) {
+function create(SPEC, D, ledgerData) {
   var ST = SPEC.structure;
   var BS = SPEC.starting_baseline;
   var MT = BS.macro_telemetry;
@@ -4735,6 +7263,130 @@ function create(SPEC, D) {
   var MORT = C.mortgage;
   var S = null;
 
+  /* ---------- v6.5: the hidden Treasury ledger ---------- */
+  /* Sign as fiscal_bn: positive means the Treasury is better off by that GBP bn a year. */
+  var LD = ledgerData || LEDGER_DATA;
+  var SC = LD.scale;
+  var LINES = ['rec_income_tax', 'rec_ni', 'rec_vat', 'rec_corp_tax', 'rec_other_tax', 'spd_state_pension', 'spd_welfare_other', 'spd_health',
+    'spd_public_pay', 'spd_defence', 'spd_education_childcare', 'spd_local_gov', 'spd_capital', 'spd_energy_support', 'spd_student_loans',
+    'spd_other', 'exo_shock', 'gdp_dividend', 'int_debt_interest'];
+  var TAGS = { S: 'V', D: 'D' };
+  /* The CSV quanta become each option's first-year fiscal value, so previews, stance and Budget Day agree. */
+  function attach(o, q) {
+    if (!o || !q) { return; }
+    o.q = q;
+    var d = o.drivers || (o.drivers = {});
+    if (d.headroom_bn !== undefined) { d.headroom_bn = q.s; }
+    else if (d.fiscal_bn !== undefined || q.s) { d.fiscal_bn = q.s; }
+  }
+  D.bills.forEach(function (b) { b.options.forEach(function (o) { attach(o, LD.bills[b.id + ':' + o.lean]); }); });
+  D.shocks.forEach(function (s) { s.responses.forEach(function (r) { attach(r, LD.replies[s.id + ':' + r.label]); }); });
+  C.crisis_responses.forEach(function (r) { attach(r, LD.crisis[r.label]); });
+  /* v6.5 spec 3.2: a spending increase from a repeatable bill lapses unless the same option is picked again. */
+  var LAPSE = C.ledger.lapse_turns;
+  D.bills.forEach(function (b) {
+    b.options.forEach(function (o) {
+      var key = b.id + ':' + o.lean;
+      if (b.standing.kind === 'increment' && o.q && o.q.line.indexOf('spd_') === 0 && o.q.s < 0 && !o.drivers.one_off) { o.boost = key; }
+      if (LD.rules.no_gap_lag.indexOf(key) >= 0) { o.lagOutsideGap = true; }
+      if (LD.rules.ramp_only.indexOf(key) >= 0) { o.lagUnbooked = true; }
+    });
+  });
+  function boostLive(key) { return !!S && S.book.some(function (e) { return e.boost === key; }); }
+  function bookBoost(key) {
+    var e = S.book[S.book.length - 1];
+    e.boost = key;
+    e.until = S.turn + LAPSE;
+  }
+  function renewBoost(key) { S.book.forEach(function (e) { if (e.boost === key) { e.until = S.turn + LAPSE; } }); }
+  var POSITION_Q = {};
+  D.bills.forEach(function (b) {
+    if (b.standing.kind !== 'position') { return; }
+    POSITION_Q[b.standing.key] = {};
+    b.options.forEach(function (o, at) { POSITION_Q[b.standing.key][b.standing.values[at]] = o.q; });
+  });
+  var ledgerOn = true;
+  function bookValue(e) { return e.base + e.accrued; }
+  function held(key) { return S ? S.book.reduce(function (a, e) { return e.key === key ? a + bookValue(e) : a; }, 0) : 0; }
+  function book(key, line, base, ramp, cap, tier) {
+    S.book.push({ key: key, line: line, base: base, accrued: 0, ramp: ramp || 0, cap: cap === undefined ? null : cap, tier: tier || 'E', since: S.turn });
+  }
+  /* A switch on a standing policy costs the difference between the new level and the one in force. */
+  function difference(x, q, key) {
+    if (!q || !ledgerOn) { return; }
+    x.swing = round2(q.s - held(key));
+    x.q = q;
+  }
+  /* The drivers as they act now: a switch on a standing policy prices only the change in level. */
+  function effective(o) {
+    if (o.swing === undefined) { return o.drivers; }
+    var d = copy(o.drivers);
+    if (d.fiscal_bn !== undefined || o.swing !== 0) { d.fiscal_bn = o.swing; }
+    return d;
+  }
+  function passThrough(turn) { return Math.min(1, SC.pass_start + (1 - SC.pass_start) * Math.max(0, turn - 2) / SC.pass_turns); }
+  function ledgerSync() {
+    var L = S.ledger;
+    var lines = {};
+    LINES.forEach(function (l) { lines[l] = { runRate: 0, ramp: 0, since: null }; });
+    S.book.forEach(function (e) {
+      var x = lines[e.line];
+      x.runRate += bookValue(e);
+      x.ramp += e.ramp;
+      x.since = x.since === null ? e.since : Math.min(x.since, e.since);
+    });
+    lines.gdp_dividend.runRate = SC.tax_take * SC.gdp_bn_per_pct * L.gdpGap;
+    lines.int_debt_interest.runRate = -SC.interest_bn_per_pt * S.w.pr * passThrough(S.turn);
+    L.lines = lines;
+    L.net = LINES.reduce(function (a, l) { return a + lines[l].runRate; }, 0);
+    S.w.net = L.net;
+    settle(S.w);
+    L.borrowingBn = S.w.m.deficit * SC.gdp_bn_per_pct;
+    L.statePensionBn = SC.state_pension_bn - lines.spd_state_pension.runRate;
+  }
+  /* One entry per half year: what the standing policies did in this turn, in GBP bn. */
+  function ledgerClose() {
+    S.book = S.book.filter(function (e) { return e.until === undefined || S.turn < e.until; });
+    ledgerSync();
+    var L = S.ledger;
+    var row = { turn: S.turn, receipts: 0, spending: 0, interest: 0, net: L.net / 2, runRate: L.net, headroom: S.w.m.headroom };
+    LINES.forEach(function (l) {
+      var v = L.lines[l].runRate / 2;
+      if (l === 'int_debt_interest') { row.interest -= v; }
+      else if (l.indexOf('rec_') === 0 || l === 'gdp_dividend') { row.receipts += v; }
+      else { row.spending -= v; }
+    });
+    L.byTurn.push(row);
+    ['receipts', 'spending', 'interest', 'net'].forEach(function (k) { L.cum[k] += row[k]; });
+    L.debtBnDelta += row.net;
+  }
+  /* Half-year step: ramps accrue, policy growth builds the GDP gap, and the growth and gilt channels are re-read. */
+  function ledgerStep() {
+    var w = S.w;
+    var m = w.m;
+    S.book.forEach(function (e) {
+      if (!e.ramp) { return; }
+      e.accrued += e.ramp / 2;
+      if (e.cap !== null) { e.accrued = e.ramp > 0 ? Math.min(e.accrued, e.cap - e.base) : Math.max(e.accrued, e.cap - e.base); }
+    });
+    S.ledger.gdpGap = S.ledger.gdpGap * C.ledger.gap_fade + (w.pg - w.px) / 2;
+    /* v6.5: moves no choice caused reach the base path by exo_scale. Policy growth (pg) and gilts (pr) are taken out: the ledger books them. */
+    w.ng = w.ng * C.ledger.gap_fade + (m.growth - w.pg - DR.trend_growth) / 2;
+    var level = 0;
+    if (C.ledger.exo_scale === 'game') {
+      /* Default: the v6.3 per-point channels, added to the base forecast and pulled back with it. */
+      w.hb += DR.headroom_per_growth_pt * (m.growth - w.pg - DR.trend_growth) - DR.headroom_per_gilt_pt * (m.gilt10y - B0.gilt10y - w.pr);
+    } else {
+      level = SC.tax_take * SC.gdp_bn_per_pct * w.ng - SC.interest_bn_per_pt * (m.gilt10y - B0.gilt10y - w.pr) * passThrough(S.turn);
+    }
+    var move = level - w.lv;
+    w.lv = level;
+    w.pg *= 1 - DR.growth_revert;
+    w.px *= 1 - DR.growth_revert;
+    w.pr *= 1 - DR.gilt_revert;
+    return move;
+  }
+
   /* ---------- v6.4: standing policy state, and the views built from it ---------- */
   var REPEAT_TAPER = 0.8; /* [A] a repeated measure applies this share of its first drivers */
   var PENSION_WORDS = { 'Triple Lock': 'the triple lock', 'Double Lock': 'a double lock', 'CPI only': 'prices only' };
@@ -4765,6 +7417,11 @@ function create(SPEC, D) {
     var lean = LEANS[bill.standing.values.indexOf(value)];
     S.policy[key] = { value: value, optionLean: lean, since: S.turn, by: source };
     S.lag = S.lag.filter(function (q) { return q.policy !== key; });
+    if (ledgerOn) {
+      S.book = S.book.filter(function (e) { return e.key !== key; });
+      var q = POSITION_Q[key][value];
+      if (q) { book(key, q.line, q.s, q.r, q.cap, q.tier); }
+    }
     chronicle(key === 'pension' ? 'Policy: pensions moved to ' + PENSION_WORDS[value] :
       'Policy: ' + bill.title + ' moved to "' + plainTitle(bill.options[LEANS.indexOf(lean)].title) + '"');
     return true;
@@ -4776,6 +7433,7 @@ function create(SPEC, D) {
     x.drivers = {};
     x.lean_value = 0;
     x.current = true;
+    delete x.q;
     return x;
   }
   function againTitle(title) {
@@ -4803,11 +7461,21 @@ function create(SPEC, D) {
     var o = bill.options[at];
     if (!o) { return null; }
     var st = bill.standing;
-    if (st.kind === 'increment') { return S && S.repeats[bill.id + ':' + o.lean] ? repeatView(o) : o; }
+    if (st.kind === 'increment') {
+      var again = S && S.repeats[bill.id + ':' + o.lean] ? repeatView(o) : o;
+      if (!o.boost || !boostLive(o.boost)) { return again; }
+      var renewal = copy(again);
+      renewal.swing = 0;
+      renewal.renews = true;
+      return renewal;
+    }
+    /* v6.5 spec 2.4: a one-off measure is booked in its turn only and leaves the standing setting alone. */
+    if (o.drivers.one_off) { return o; }
     var current = !!S && S.policy[st.key].value === st.values[at];
     var x = current ? keepView(o) : copy(o);
     if (current) { x.title = 'Keep: ' + plainTitle(o.title); }
     else if (st.restore && st.restore[o.lean] && S && S.policy[st.key].value !== START_POLICY[st.key].value) { x.title = st.restore[o.lean]; }
+    if (!current) { difference(x, o.q, st.key); }
     x.setting = { key: st.key, value: st.values[at] };
     return x;
   }
@@ -4828,7 +7496,7 @@ function create(SPEC, D) {
     }
     x = copy(r);
     delete x.unless;
-    if (sets) { x.setting = { key: st.key, value: sets }; }
+    if (sets) { x.setting = { key: st.key, value: sets }; difference(x, POSITION_Q[st.key][sets], st.key); }
     if (sets === 'Triple Lock') { x.label = st.restore; }
     return x;
   }
@@ -4847,7 +7515,14 @@ function create(SPEC, D) {
   }
 
   function stance(v) { return clamp(round2(v), -50, 50); }
-  function settle(m) { Object.keys(RANGE).forEach(function (k) { m[k] = clamp(m[k], RANGE[k][0], RANGE[k][1]); }); }
+  function settle(w) {
+    var m = w.m;
+    w.hb = clamp(w.hb, RANGE.headroom[0], RANGE.headroom[1]);
+    w.db = clamp(w.db, RANGE.deficit[0], RANGE.deficit[1]);
+    m.headroom = w.hb + w.lv + w.net;
+    m.deficit = w.db - w.net / SC.gdp_bn_per_pct;
+    Object.keys(RANGE).forEach(function (k) { m[k] = clamp(m[k], RANGE[k][0], RANGE[k][1]); });
+  }
 
   /* ---------- pillars and market sensitivity ---------- */
   function pillarsOf(w) {
@@ -4863,7 +7538,7 @@ function create(SPEC, D) {
     if (economy < E.floor_knee) { economy = E.floor_knee - (E.floor_knee - economy) * E.floor_slope; }
     var voters = V.base - V.per_gap_pt * Math.max(0, Math.abs(w.gov - w.mood) - V.free_gap) + V.per_goodwill_pt * (w.goodwill < 0 ? V.bad_news_weight : 1) * w.goodwill +
       V.per_feelgood_pt * Math.max(0, economy - V.feelgood_above) + (w.trust || 0) -
-      V.per_cpi_pt * (m.cpi - E.cpi_target) + V.per_living_pt * (m.livingStandards - 50) - w.wear - (w.driftPen || 0);
+      V.per_cpi_pt * (m.cpi - E.cpi_target) + V.per_living_pt * (m.livingStandards - 50) - w.wear - (w.driftPen || 0) + cappedMood(w);
     /* conf: markets confidence (stability, growth feedback, tailwinds). surprise: this Budget Day's noise. */
     var x = w.surprise;
     return {
@@ -4873,6 +7548,7 @@ function create(SPEC, D) {
     };
   }
   function noSurprise() { return { markets: 0, economy: 0, voters: 0 }; }
+  function cappedMood(w) { return clamp(w.moodMatch || 0, -C.voters.mood_cap, C.voters.mood_cap); }
   function sensitivity(m, bypass) {
     var K = C.sensitivity;
     var x = 1;
@@ -4887,37 +7563,66 @@ function create(SPEC, D) {
 
   /* ---------- applying drivers ---------- */
   function cloneWorld(w) {
-    return { m: copy(w.m), mood: w.mood, gov: w.gov, goodwill: w.goodwill, conf: w.conf, wear: w.wear, trust: w.trust, mortgage: w.mortgage, driftPen: w.driftPen, surprise: copy(w.surprise) };
+    return { m: copy(w.m), mood: w.mood, gov: w.gov, goodwill: w.goodwill, conf: w.conf, wear: w.wear, trust: w.trust, mortgage: w.mortgage, driftPen: w.driftPen, moodMatch: w.moodMatch, surprise: copy(w.surprise), hb: w.hb, db: w.db, lv: w.lv, net: w.net, ooh: w.ooh, ood: w.ood, px: w.px, pg: w.pg, pr: w.pr, ng: w.ng };
   }
   function addConfidence(w, v) { w.conf = clamp(round2(w.conf + v), C.confidence.min, C.confidence.max); }
   /* fixedM: the analysts' neutral market sensitivity. Left undefined, the real state-dependent one applies. */
-  function applyDrivers(w, d, bypass, fixedM) {
+  function applyDrivers(w, d, bypass, fixedM, policy) {
     if (!d) { return; }
+    /* v6.5: a committed standing choice is booked in the ledger; one-off packages stay on the base path. */
+    var standing = !!policy && ledgerOn && !d.one_off;
     var m = w.m;
     if (d.conf) { addConfidence(w, d.conf); }
     if (d.fiscal_bn) {
       /* [A] one-off crisis support sits mostly outside the headroom rule, but it still adds to debt. */
       var share = d.one_off ? C.gilt.one_off_share : 1;
-      if (d.fiscal_bn < 0) { m.gilt10y += share * C.gilt.base_bp_per_bn * -d.fiscal_bn * (fixedM || sensitivity(m, bypass).multiplier) / 100; }
-      else { m.gilt10y -= C.gilt.credit_bp_per_bn * d.fiscal_bn / 100; }
-      m.headroom += share * d.fiscal_bn;
-      m.deficit -= share * d.fiscal_bn / DR.gdp_per_point;
+      var moved = d.fiscal_bn < 0 ? share * C.gilt.base_bp_per_bn * -d.fiscal_bn * (fixedM || sensitivity(m, bypass).multiplier) / 100 :
+        -C.gilt.credit_bp_per_bn * d.fiscal_bn / 100;
+      m.gilt10y += moved;
+      if (standing) { w.pr += moved; } else if (d.one_off) {
+        /* What is added inside the limits is remembered, and taken out again before the next half year. */
+        var hb = clamp(w.hb + share * d.fiscal_bn, RANGE.headroom[0], RANGE.headroom[1]);
+        var db = clamp(w.db - share * d.fiscal_bn / DR.gdp_per_point, RANGE.deficit[0], RANGE.deficit[1]);
+        w.ooh += hb - w.hb;
+        w.ood += db - w.db;
+        w.hb = hb;
+        w.db = db;
+      } else {
+        w.hb += share * d.fiscal_bn;
+        w.db -= share * d.fiscal_bn / DR.gdp_per_point;
+      }
       if (d.one_off) { m.debt -= d.fiscal_bn / DR.gdp_per_point; }
     }
-    if (d.headroom_bn) { m.headroom += d.headroom_bn; m.deficit -= d.headroom_bn / DR.gdp_per_point; }
-    if (d.gilt_bp) { m.gilt10y += d.gilt_bp / 100; }
-    if (d.growth_pp) { m.growth += d.growth_pp; }
+    if (d.headroom_bn && !standing) { w.hb += d.headroom_bn; w.db -= d.headroom_bn / DR.gdp_per_point; }
+    if (d.gilt_bp) { m.gilt10y += d.gilt_bp / 100; if (standing) { w.pr += d.gilt_bp / 100; } }
+    if (d.growth_pp) { m.growth += d.growth_pp; if (standing) { w.pg += d.growth_pp; } }
     if (d.cpi_pp) { m.cpi += d.cpi_pp; }
     if (d.living) { m.livingStandards += d.living; }
     if (d.goodwill) { w.goodwill = clamp(w.goodwill + d.goodwill, -35, 30); }
-    settle(m);
+    settle(w);
   }
   function enact(w, o, step, opts) {
     var x = opts || {};
     /* v6.4: only a committed move passes a source; previews never write policy. */
     if (x.source && o.setting) { setPolicy(o.setting.key, o.setting.value, x.source); }
-    applyDrivers(w, o.drivers, !!o.obr_bypass, x.m);
+    applyDrivers(w, effective(o), !!o.obr_bypass, x.m, !!x.source);
+    if (x.source && ledgerOn) {
+      /* standing positions are booked by setPolicy; repeatable measures and replies are booked here. */
+      if (o.q && !o.setting && !o.current && !(o.drivers && o.drivers.one_off)) {
+        if (o.renews) { renewBoost(o.boost); }
+        else {
+          book(null, o.q.line, (o.drivers.fiscal_bn || 0) + (o.drivers.headroom_bn || 0), o.q.r * (o.repeated ? REPEAT_TAPER : 1), o.q.cap, o.q.tier);
+          if (o.boost) { bookBoost(o.boost); }
+        }
+      }
+      ledgerSync();
+    }
     w.gov = stance(w.gov + step * o.lean_value);
+    /* v6.5 spec 4: a choice that matches the public mood wins voters, an opposed one loses them. Keeps carry lean 0. */
+    if (o.lean_value) {
+      /* summed uncapped, so the card order cannot matter; capped where it is read and once the choice is committed. */
+      w.moodMatch = round2((w.moodMatch || 0) + C.voters.mood_k * o.lean_value * (w.mood / 50));
+    }
     if (o.headline_risk && !x.noKick) {
       w.goodwill = clamp(w.goodwill - o.headline_risk.kick * C.kick.scale * (x.repeat === undefined ? 1 : x.repeat), -35, 30);
     }
@@ -4953,7 +7658,15 @@ function create(SPEC, D) {
   }
 
   /* ---------- game flow ---------- */
-  function chronicle(text, constitutional) { S.chron.unshift({ turn: S.turn, text: text, constitutional: !!constitutional }); }
+  /* v6.5: shown only once a choice is made (Budget Reveal and Chronicle), never on a card. */
+  function originTag(o) {
+    if (!o || o.current) { return ''; }
+    if (o.origin === 'designed') { return 'Designed option'; }
+    if (o.origin !== 'historical') { return ''; }
+    var year = /^R65-(\d{4})-/.exec((o.research_ids || [])[0] || '');
+    return year ? 'From Budget history (' + year[1] + ')' : '';
+  }
+  function chronicle(text, constitutional, tag) { S.chron.unshift({ turn: S.turn, text: text, constitutional: !!constitutional, tag: tag || '' }); }
   /* Mortgage and saver channel: read at the Budget Reveal. The mortgage rate follows the 10y gilt and Bank Rate. */
   function mortgageChannel(gilt, bankRate) {
     var g = Number(gilt) + MORT.bank_weight * ((isNum(bankRate) ? Number(bankRate) : B0.bankRate) - B0.bankRate);
@@ -4986,8 +7699,9 @@ function create(SPEC, D) {
     var m = copy(B0);
     S = {
       seed: s, rng: mulberry32(s >>> 0), turn: 1, phase: 'intro',
+      book: [], ledger: { lines: {}, gdpGap: 0, cum: { receipts: 0, spending: 0, interest: 0, net: 0 }, debtBnDelta: 0, byTurn: [], net: 0 },
       inaction: { score: 0, cautious: 0, budgets: 0, line: '', peak: 0, peakCautious: 0 },
-      w: { m: m, mood: POL.public_mood, gov: POL.gov_stance, goodwill: POL.goodwill, conf: 0, wear: 0, trust: 0, mortgage: 0, driftPen: 0, surprise: noSurprise() },
+      w: { m: m, mood: POL.public_mood, gov: POL.gov_stance, goodwill: POL.goodwill, conf: 0, wear: 0, trust: 0, mortgage: 0, driftPen: 0, moodMatch: 0, surprise: noSurprise(), hb: B0.headroom, db: B0.deficit, lv: 0, net: 0, ooh: 0, ood: 0, px: 0, pg: 0, pr: 0, ng: 0 },
       govShown: POL.gov_stance, lastRate: B0.bankRate, tele: newTele(), elections: CAL.election_turns.slice(), lastStance: null, themeLean: {}, constPlan: constitutionalPlan(s), preShock: null, lastNetLean: null, lastReveal: null, enactedLean: {}, stability: { kind: 'none', value: 0 },
       policy: startPolicy(), repeats: {}, reply: null, shown: {},
       picks: {}, bills: {}, decks: {}, enacted: {}, billHistory: [],
@@ -5001,6 +7715,7 @@ function create(SPEC, D) {
     Object.defineProperty(game, 'pension', { enumerable: true, get: function () { return game.policy.pension.value; } });
     Object.defineProperty(game, 'ae', { enumerable: true, get: function () { return game.policy.ae.value; } });
     Object.defineProperty(game, 'spa', { enumerable: true, get: function () { return game.policy.spa.value === 68 ? 68 : MT.state_pension_age.value; } });
+    ledgerSync();
     drawBills();
     chronicle('New Chancellor takes the Red Box');
   }
@@ -5021,14 +7736,20 @@ function create(SPEC, D) {
   function drift() {
     var w = S.w;
     var m = w.m;
-    var h0 = m.headroom;
+    /* v6.5: last half year's one-offs leave headroom and borrowing before the debt roll. */
+    w.hb -= w.ooh;
+    w.db -= w.ood;
+    w.ooh = 0;
+    w.ood = 0;
+    var h0 = w.hb;
     /* RB5-004: last turn's high gilt yields now slow the real economy. */
     var giltOver = Math.max(0, m.gilt10y - B0.gilt10y);
-    m.headroom += -DR.pressure_bn + DR.headroom_per_growth_pt * (m.growth - DR.trend_growth) -
-      DR.headroom_per_gilt_pt * (m.gilt10y - B0.gilt10y) + DR.headroom_revert * (B0.headroom - m.headroom);
-    m.deficit -= (m.headroom - h0) / DR.gdp_per_point;
+    w.hb += -DR.pressure_bn + DR.headroom_revert * (B0.headroom - w.hb);
+    var channels = ledgerStep();
+    w.db -= (w.hb - h0 + channels) / DR.gdp_per_point;
     /* [A] the forecast has borrowing falling as a share of GDP if nothing else changes. */
-    if (m.deficit > DR.deficit_floor) { m.deficit = Math.max(DR.deficit_floor, m.deficit - DR.deficit_glide); }
+    if (w.db > DR.deficit_floor) { w.db = Math.max(DR.deficit_floor, w.db - DR.deficit_glide); }
+    ledgerSync();
     /* [E] the GDP deflator moves about half as far from 2% as CPI does. */
     var deflator = C.economy.cpi_target + DR.deflator_cpi_weight * (m.cpi - C.economy.cpi_target);
     m.debt = round2(m.debt + (m.deficit - (m.growth + deflator) * m.debt / 100) / 2);
@@ -5050,8 +7771,9 @@ function create(SPEC, D) {
     m.gilt10y += (fair - m.gilt10y) * DR.gilt_revert + DR.gilt_bank_nudge * move;
     m.livingStandards += (50 - m.livingStandards) * DR.living_revert + DR.living_per_growth * (m.growth - B0.growth) -
       DR.living_per_cpi * Math.max(0, m.cpi - 3);
-    settle(m);
+    settle(w);
     w.goodwill = clamp(w.goodwill * DR.goodwill_decay - DR.fatigue, -35, 30);
+    w.moodMatch = round2((w.moodMatch || 0) * DR.goodwill_decay);
     w.gov = stance(w.gov * DR.gov_decay);
     S.govShown = stance(S.govShown * DR.gov_decay);
     w.conf = round2(w.conf * C.confidence.decay);
@@ -5133,9 +7855,15 @@ function create(SPEC, D) {
   function fireLagged() {
     var due = S.lag.filter(function (q) { return q.fireTurn <= S.turn; });
     S.lag = S.lag.filter(function (q) { return q.fireTurn > S.turn; });
-    S.fired = due.map(function (q) {
+    S.fired = due.filter(function (q) { return Object.keys(q.drivers).length > 0; }).map(function (q) {
       var before = pillarsOf(S.w);
-      applyDrivers(S.w, q.drivers, false);
+      applyDrivers(S.w, q.drivers, false, undefined, !!q.line);
+      if (q.offGap && q.line && ledgerOn) { S.w.px += q.drivers.growth_pp || 0; }
+      if (q.line && ledgerOn && q.drivers.fiscal_bn) {
+        book(q.policy, q.line, q.drivers.fiscal_bn, 0, null, q.tier);
+        if (q.boost && q.drivers.fiscal_bn < 0) { bookBoost(q.boost); }
+      }
+      ledgerSync();
       var d = delta(before, pillarsOf(S.w));
       if (q.tailwind || q.drivers.growth_pp > 0) { S.tele.payoffs += 1; S.tele.payoffPts += d.economy + d.markets; }
       S.tele.constitutional.forEach(function (rec) {
@@ -5161,7 +7889,10 @@ function create(SPEC, D) {
     var t = o.tailwind;
     if (!o.lag && !t) { return; }
     var item = t ? { turns: t.lag, drivers: { growth_pp: t.growth_pp, conf: t.markets } } : o.lag;
-    S.lag.push({ policy: o.setting ? o.setting.key : null, fireTurn: S.turn + item.turns, billId: billId, lean: o.lean, title: title, drivers: item.drivers, tailwind: !!t });
+    var drivers = item.drivers;
+    /* v6.5: a renewal adds no second delayed cost; a ramp-only policy does not also book its delayed lump (spec 3.6). */
+    if (ledgerOn && (o.renews || o.lagUnbooked)) { drivers = copy(drivers); delete drivers.fiscal_bn; }
+    S.lag.push({ boost: o.boost || null, offGap: !!o.lagOutsideGap, line: o.q ? o.q.line : null, tier: o.q ? o.q.tier : null, policy: o.setting ? o.setting.key : null, fireTurn: S.turn + item.turns, billId: billId, lean: o.lean, title: title, drivers: drivers, tailwind: !!t });
     S.lag.sort(function (a, b) { return a.fireTurn - b.fireTurn; });
   }
 
@@ -5184,6 +7915,7 @@ function create(SPEC, D) {
     enact(quiet, r, C.steps.shock, { noKick: true });
     S.reply = r;
     enact(S.w, r, C.steps.shock, { source: 'shock' });
+    S.w.moodMatch = cappedMood(S.w);
     S.shockReaction = delta(before, pillarsOf(S.w));
     if (r.headline_risk) {
       S.tele.hrHits += 1;
@@ -5193,7 +7925,7 @@ function create(SPEC, D) {
       S.tele.constitutional.push({ turn: S.turn, id: S.shock.id, title: S.shock.short_title, brief: S.shock.brief,
         response: r.label, delta: copy(S.shockReaction) });
       chronicle('Constitutional: ' + S.shock.short_title + ': ' + r.label, true);
-    } else { chronicle('You: ' + r.label); }
+    } else { chronicle('You: ' + r.label, false, originTag(r)); }
     if (r.headline_risk) { headline(r.headline_risk.headline); }
     queueLag(r, r.label, S.shock.id);
     S.phase = 'shock-result';
@@ -5227,7 +7959,7 @@ function create(SPEC, D) {
   /* RB5-005: the fiscal stance in GBP bn (positive tightens), with gilt effects counted. Never party lean. */
   function stanceOf(options) {
     return round2(options.reduce(function (a, o) {
-      var d = o.drivers;
+      var d = effective(o);
       return a + (d.fiscal_bn || 0) + (d.headroom_bn || 0) - (d.gilt_bp || 0) / C.stability.bp_per_bn;
     }, 0));
   }
@@ -5351,13 +8083,14 @@ function create(SPEC, D) {
     var govBefore = S.govShown;
     picked.forEach(function (p, i) {
       var o = p.o;
-      chronicle('Budget: ' + o.title);
+      chronicle('Budget: ' + o.title, false, originTag(o));
       enact(S.w, o, C.steps.budget, { repeat: repeats[i], source: 'budget' });
       S.enacted[p.bill.id] = S.turn;
       S.shown[p.cat] = o;
       if (p.bill.standing.kind === 'increment') { S.repeats[p.bill.id + ':' + o.lean] = (S.repeats[p.bill.id + ':' + o.lean] || 0) + 1; }
       if (o.headline_risk) { headline(o.headline_risk.headline); headlines.push(o.headline_risk.headline); }
     });
+    S.w.moodMatch = cappedMood(S.w);
     var net = netOf(picked.map(function (p) { return p.o; }));
     var fiscalNow = stanceOf(picked.map(function (p) { return p.o; }));
     var st = stabilityOf(fiscalNow, picked, S.w.m.headroom);
@@ -5442,7 +8175,11 @@ function create(SPEC, D) {
       constitutional: T.constitutional.filter(function (c) { return c.turn === S.turn; })
         .map(function (c) { return { title: c.title, response: c.response }; })[0] || null,
       chosen: picked.map(function (p) {
-        return { category: p.cat, billId: p.bill.id, title: p.o.title, lean: p.o.lean, lean_value: p.o.lean_value, label: leanLabel(p.o.lean_value) };
+        var q = p.o.current ? null : p.o.q;
+        return { category: p.cat, billId: p.bill.id, title: p.o.title, lean: p.o.lean, lean_value: p.o.lean_value, label: leanLabel(p.o.lean_value),
+          origin: originTag(p.o),
+          treasury: { renews: !!p.o.renews, oneOff: !!(p.o.drivers && p.o.drivers.one_off), years: p.o.boost ? LAPSE / 2 : 0,
+            bn: round1(effective(p.o).fiscal_bn || 0), ramp: q ? round2(q.r * (p.o.repeated ? REPEAT_TAPER : 1)) : 0, tag: q ? (TAGS[q.tier] || 'E') : 'A' } };
       })
     };
     S.phase = 'reveal';
@@ -5450,6 +8187,7 @@ function create(SPEC, D) {
   }
 
   function endTurn() {
+    ledgerClose();
     var p = pillarsOf(S.w);
     S.meltStreak = p.markets < GILT.meltdown_below ? S.meltStreak + 1 : 0;
     if (p.markets < GILT.threshold_below || S.w.m.gilt10y > GILT.ten_yr_gilt_above_pct) {
@@ -5499,7 +8237,9 @@ function create(SPEC, D) {
   function respondCrisis(i) {
     var r = C.crisis_responses[i];
     if (!S || S.phase !== 'gilt-crisis' || !r) { return false; }
-    applyDrivers(S.w, r.drivers, false);
+    applyDrivers(S.w, r.drivers, false, undefined, true);
+    if (r.q && ledgerOn && r.q.s) { book(null, r.q.line, r.q.s, r.q.r, r.q.cap, r.q.tier); }
+    ledgerSync();
     chronicle('Crisis response: ' + r.label);
     S.crisisChoice = i;
     afterCrisis();
@@ -5866,7 +8606,9 @@ function create(SPEC, D) {
     setMacro: function (partial) {
       if (!S || !partial) { return false; }
       Object.keys(RANGE).forEach(function (k) { if (isNum(partial[k])) { S.w.m[k] = Number(partial[k]); } });
-      settle(S.w.m);
+      if (isNum(partial.headroom)) { S.w.hb = Number(partial.headroom) - S.w.lv - S.w.net; }
+      if (isNum(partial.deficit)) { S.w.db = Number(partial.deficit) + S.w.net / DR.gdp_per_point; }
+      settle(S.w);
       return true;
     },
     setAlignment: function (o) {
@@ -5891,6 +8633,9 @@ function create(SPEC, D) {
     },
     gradeFor: gradeFor,
     summary: summary,
+    ledger: function () { return S ? S.ledger : null; },
+    /* test hook: with the ledger off, choices feed the base path as before (used by the null-run probe). */
+    setLedger: function (on) { ledgerOn = !!on; return ledgerOn; },
     mortgageChannel: mortgageChannel,
     forceShock: forceShock,
     state: function () { return S; },
@@ -5926,6 +8671,7 @@ function esc(s) {
 
 var SPEC = null;
 var DATA = null;
+var LEDGER = LEDGER_DATA;
 try {
   SPEC = JSON.parse(byId('spec-data').textContent);
   DATA = JSON.parse(byId('v4-data').textContent);
@@ -5934,7 +8680,7 @@ try {
   return;
 }
 
-var G = RBEngine.create(SPEC, DATA);
+var G = RBEngine.create(SPEC, DATA, JSON.parse(byId('ledger-data').textContent));
 var ST = SPEC.structure;
 var MT = SPEC.starting_baseline.macro_telemetry;
 var SNAP = ST.snap_election_trigger;
@@ -5976,6 +8722,57 @@ function focusOn(id) {
 }
 function toTop() { if (isMobile() && window.scrollTo) { window.scrollTo(0, 0); } }
 function money(v) { return (v < 0 ? '-' : '') + '£' + Math.abs(v).toFixed(1) + 'bn'; }
+/* ---------- v6.5: Treasury ledger on screen ---------- */
+function flow(v) { return (v >= 0.05 ? '+' : '') + money(Math.abs(v) < 0.05 ? 0 : v); }
+var LINE_NAMES = { rec_income_tax: 'Income tax', rec_ni: 'National Insurance', rec_vat: 'VAT', rec_corp_tax: 'Corporation tax', rec_other_tax: 'Other taxes',
+  spd_state_pension: 'State pension', spd_welfare_other: 'Other welfare', spd_health: 'Health', spd_public_pay: 'Public pay', spd_defence: 'Defence',
+  spd_education_childcare: 'Education and childcare', spd_local_gov: 'Local government', spd_capital: 'Capital and infrastructure',
+  spd_energy_support: 'Energy support', spd_student_loans: 'Student loans', spd_other: 'Other spending', exo_shock: 'Shock and crisis replies',
+  gdp_dividend: 'Tax from growth', int_debt_interest: 'Debt interest' };
+function ledgerTotals(L) {
+  var t = { receipts: 0, spending: 0, interest: 0 };
+  Object.keys(L.lines).forEach(function (k) {
+    var v = L.lines[k].runRate;
+    if (k === 'int_debt_interest') { t.interest += v; } else if (k.indexOf('rec_') === 0 || k === 'gdp_dividend') { t.receipts += v; } else { t.spending += v; }
+  });
+  return t;
+}
+function debtLine(L) {
+  var bn = -L.debtBnDelta;
+  return 'Debt vs doing nothing: ' + flow(bn) + ' (' + (bn >= 0.05 ? '+' : '') + (Math.abs(bn) < 0.05 ? 0 : bn / LEDGER.scale.gdp_bn_per_pct).toFixed(1) + ' pp of GDP)';
+}
+function positionLine(L) {
+  var m = S().w.m;
+  return 'Borrowing ' + money(m.deficit * LEDGER.scale.gdp_bn_per_pct) + ' (' + m.deficit.toFixed(1) + '% of GDP) · Debt ' + m.debt.toFixed(1) +
+    '% of GDP · State pension ' + money(L.statePensionBn);
+}
+function contested() {
+  return S().policy.pension_invest.value === 'Require UK investment by pensions' ?
+    '<p title="Band -£1bn to +£6bn a year at peak">UK pension investment mandate: net effect is contested [E]</p>' : '';
+}
+function renderLedger() {
+  var L = G.ledger();
+  var t = ledgerTotals(L);
+  setHTML('ledger-body', '<p title="[E] Game ledger. Plus means better for the Treasury.">Net income minus outgo, £bn a year, vs doing nothing</p>' +
+    '<p>Receipts ' + flow(t.receipts) + ' · Spending ' + flow(t.spending) + ' · Interest ' + flow(t.interest) + '</p>' +
+    '<p><b>Net ' + flow(L.net) + ' a year</b></p><p>' + debtLine(L) + '</p><p>' + positionLine(L) + '</p>' + contested());
+}
+function treasuryChip(t) {
+  if (!t) { return ''; }
+  var span = t.oneOff ? ' one-off' : (t.years ? ' a year (for ' + t.years + ' years unless renewed)' : ' a year (standing)');
+  var text = 'Treasury: ' + (t.renews ? 'renewed for ' + t.years + ' years, no new cost' : (t.bn ? flow(t.bn) + span : (t.ramp ? '' : 'no direct change')));
+  if (t.ramp && !t.renews) { text += (t.bn ? ', ' : '') + flow(t.ramp) + ' a year more each year'; }
+  return '<span class="later" title="Source label [' + t.tag + ']">' + text + '</span>';
+}
+function treasuryCard() {
+  var L = G.ledger();
+  var top = Object.keys(L.lines).filter(function (k) { return Math.abs(L.lines[k].runRate) >= 0.05; })
+    .sort(function (a, b) { return Math.abs(L.lines[b].runRate) - Math.abs(L.lines[a].runRate); }).slice(0, 3);
+  return '<div id="treasury-card"><h3>Treasury scorecard</h3><ul class="sum-why">' + (top.length ? top.map(function (k) {
+    return '<li title="[E] Game ledger">' + LINE_NAMES[k] + ': ' + flow(L.lines[k].runRate) + ' a year</li>';
+  }).join('') : '<li>No standing changes</li>') + '</ul><p class="sum-foot">Net effect by ' + esc(G.turnLabel(S().turn).replace(/^.*\((.*)\)$/, '$1')) + ': ' +
+    flow(L.net) + ' a year · ' + debtLine(L) + '</p>' + contested() + '</div>';
+}
 function signClass(v) { return v > 0 ? 'up' : (v < 0 ? 'down' : ''); }
 function signed(v) { return v > 0 ? '▲ +' + v : (v < 0 ? '▼ ' + v : '● 0'); }
 function pos(v) { return Math.min(100, Math.max(0, v + 50)) + '%'; }
@@ -6015,6 +8812,7 @@ function impactHtml(d, row) {
     return '<span class="impact ' + signClass(d[p]) + '" data-pillar="' + p + '" data-value="' + d[p] + '"><span>' + NAMES[p] + '</span><span>' + signed(d[p]) + '</span></span>';
   }).join('') + '</span>';
 }
+function originSpan(tag) { return tag ? '<span class="origin-tag">' + esc(tag) + '</span>' : ''; }
 function driverChips(d) {
   return Object.keys(d || {}).map(function (k) {
     if (k === 'one_off') { return ''; }
@@ -6229,7 +9027,7 @@ function renderReveal() {
   var lands = r.tailwinds.concat(r.landed);
   if (lands.length) { html += '<div class="reveal-line up-t">' + lands.map(esc).join(' · ') + '</div>'; }
   html += '<div class="reveal-line">' + r.chosen.map(function (c) {
-    return '<span class="reveal-pick">' + pill(c.lean_value) + esc(c.title) + '</span>';
+    return '<span class="reveal-pick">' + pill(c.lean_value) + esc(c.title) + originSpan(c.origin) + treasuryChip(c.treasury) + '</span>';
   }).join('') + '</div>';
   setHTML('reveal-body', html);
 }
@@ -6284,7 +9082,7 @@ function renderSide() {
     var text = esc(c.text);
     if (c.constitutional) { text = /^Constitutional:/.test(text) ? BADGE + text.slice('Constitutional'.length) : BADGE + ' ' + text; }
     var warn = /drift sets in|chancellor of drift|nothing gets decided/i.test(c.text) ? ' class="drift-warn"' : '';
-    return '<li' + warn + '><span class="turn-tag">T' + c.turn + '</span>' + text + '</li>';
+    return '<li' + warn + '><span class="turn-tag">T' + c.turn + '</span>' + text + originSpan(c.tag) + '</li>';
   }).join(''));
 }
 
@@ -6295,6 +9093,7 @@ function renderHud() {
   var next = G.electionTurns().filter(function (t) { return t >= s.turn && t <= ST.total_turns; })[0];
   setHTML('hud-line', '<b>T' + s.turn + ' · ' + esc(short) + '</b>' +
     (next ? '<span> · ' + (next === s.turn ? 'Election now' : 'Election ' + esc(G.turnLabel(next))) + '</span>' : ''));
+  setText('menu-version', 'RED BOX v' + VERSION);
   setText('menu-info', 'Turn ' + s.turn + ' of ' + ST.total_turns + ' · Lifeline ' + (s.lifelines < SNAP.max_lifelines ? 'ready' : 'used'));
 }
 function cancelAdvance() {
@@ -6421,7 +9220,7 @@ function helpHtml() {
     '<details><summary><b>How it works</b></summary><ul class="mech">' +
     '<li>[A] Gilt Markets = ' + k.start + ' - ' + k.per_gilt_pt + ' per gilt point - ' + k.per_deficit_pt + ' per deficit point - ' + k.per_debt_pt + ' per debt point + ' + k.per_headroom_bn + ' per £bn headroom, all against the start.</li>' +
     '<li>[A] Economy = ' + e.base + ' + ' + e.per_growth_pt + ' x growth - ' + e.per_cpi_gap_pt + ' x CPI distance from ' + e.cpi_target + '% + ' + e.per_living_pt + ' x (living standards - 50) - ' + e.per_gilt_over_pt + ' per gilt point above the start.</li>' +
-    '<li>[A] Voters = ' + v.base + ' - ' + v.per_gap_pt + ' x (gap over ' + v.free_gap + ') - lost trust + ' + v.per_goodwill_pt + ' x goodwill (bad news weight ' + v.bad_news_weight + ') + ' + v.per_feelgood_pt + ' x (Economy over ' + v.feelgood_above + ') - ' + v.per_cpi_pt + ' x (CPI - 2) + ' + v.per_living_pt + ' x (living standards - 50) - office wear - drift penalty.</li>' +
+    '<li>[A] Voters = ' + v.base + ' - ' + v.per_gap_pt + ' x (gap over ' + v.free_gap + ') - lost trust + ' + v.per_goodwill_pt + ' x goodwill (bad news weight ' + v.bad_news_weight + ') + ' + v.per_feelgood_pt + ' x (Economy over ' + v.feelgood_above + ') - ' + v.per_cpi_pt + ' x (CPI - 2) + ' + v.per_living_pt + ' x (living standards - 50) - office wear - drift penalty + mood match (each pick or reply adds ' + v.mood_k + ' x its lean, from -1 left to 1 right, x public mood / 50; it fades like goodwill and stays within plus or minus ' + v.mood_cap + ').</li>' +
     '<li class="drift-warn">[A] Drift: a Budget with three centre picks, or two with a small net lean and no live pressure tackled, adds ' + K.inaction.rise + ' plus ' + K.inaction.per_pressure + ' per live pressure; any other takes off ' + K.inaction.decay + '. Each point above ' + K.inaction.free + ' costs ' + K.inaction.per_pt + ' Voters (up to ' + K.inaction.cap + ') and widens your gap with the public. A snap election win clears it. Over half cautious Budgets rules out A*.</li>' +
     '<li>[A] Unfunded £1bn lifts gilts ' + K.gilt.base_bp_per_bn + 'bp x sensitivity (1 to ' + z.cap + '): high CPI, high yields, thin headroom, skipping the OBR.</li>' +
     '<li>[A] Bank Rate steps 0.25 or 0.5 towards ' + K.drift.rule_base + ' + ' + K.drift.rule_slope + ' x (CPI - 2) + ' + K.drift.rule_growth + ' x (growth - ' + K.drift.trend_growth + '). No cut during a gilt blow-out with CPI at or above 2%.</li>' +
@@ -6457,7 +9256,7 @@ function resultHtml() {
     '<h3>Why you ' + (win ? 'won' : 'lost') + '</h3><ul class="sum-why">' + sum.reasons.map(function (r) { return '<li>' + esc(r) + '</li>'; }).join('') + '</ul>' +
     (/election/i.test(s.gameOverReason || '') && typeof s.electionVoters === 'number' ? voteBar(s.electionVoters, ST.scheduled_election_pass_threshold) : '') +
     '<div class="gradebox"><div class="grade">' + res.grade + '</div><div id="score-calc">' + esc(res.text) + '</div></div>' +
-    '<p class="sum-foot">' + PIDS.map(function (id) { return NAMES[id] + ' <b>' + p[id] + '</b>'; }).join(' · ') + ' · ' + s.turn + ' of ' + ST.total_turns + ' turns</p></div>' +
+    '<p class="sum-foot">' + PIDS.map(function (id) { return NAMES[id] + ' <b>' + p[id] + '</b>'; }).join(' · ') + ' · ' + s.turn + ' of ' + ST.total_turns + ' turns</p>' + treasuryCard() + '</div>' +
     '<div id="hall"' + (hallView ? '' : ' hidden') + '><h2>Hall of Chancellors</h2>' +
     '<div class="namerow"><label for="hall-name">Name</label><input id="hall-name" maxlength="24" value="' + esc(entry.name) + '"><button type="button" class="secondary" data-action="save-name">Save</button></div>' +
     '<table><tr><th>#</th><th>Name</th><th>Score</th><th>Grade</th><th>Outcome</th></tr>' + rows + '</table></div></div>';
@@ -6568,6 +9367,7 @@ function render() {
   renderSeg();
   renderPreview();
   renderSide();
+  renderLedger();
   renderModal();
   renderChrome();
 }
@@ -6792,6 +9592,7 @@ window.RB = {
   forceBills: debug(function (o) { return G.forceBills(o); }),
   gradeFor: function (p) { return RBEngine.gradeFor(p); },
   summary: function () { return G.summary(); },
+  ledger: function () { return JSON.parse(JSON.stringify(G.ledger())); },
   mortgageChannel: function (gilt) { return G.mortgageChannel(gilt); },
   respondCrisis: function (i) { return play(function () { return G.respondCrisis(i); }); },
   setLastStance: debug(function (n) { return G.setLastStance(n); }),

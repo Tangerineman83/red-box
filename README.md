@@ -1,4 +1,4 @@
-# RED BOX v6.4
+# RED BOX v6.5
 
 RED BOX is a single-file browser game in which you play the UK Chancellor, setting Budgets and steering the economy, public finances and voters across two terms, starting in Spring 2027.
 
