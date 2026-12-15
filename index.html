@@ -8,7 +8,8 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Red Box">
 <meta name="theme-color" content="#8B1E24">
-<title>RED BOX v6.5</title>
+<title>RED BOX v6.6</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='9' width='26' height='20' rx='3' fill='%238B1E24'/%3E%3Cpath d='M11 9V5h10v4' fill='none' stroke='%238B1E24' stroke-width='3'/%3E%3Crect x='13' y='16' width='6' height='5' rx='1' fill='%23C9A24B'/%3E%3C/svg%3E">
 <style>
 :root{
   --crimson:#8B1E24; --crimson-dk:#6B141A; --cream:#F6F0E4; --paper:#FFFDF7; --edge:#E4DAC4;
@@ -671,16 +672,54 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 .ledger-block p{margin:2px 0}
 .origin-tag{margin-left:6px;font-size:11px;font-weight:400;color:var(--muted)}
 @media (max-width: 1023px){.ledger-block{margin:10px 0 0;font-size:13px}#menu-version{display:block;font-size:12px;color:var(--muted);padding:6px 14px 4px;border-top:.5px solid var(--edge);pointer-events:none}}
-/* v6.5:end */</style>
+/* v6.5:end */
+/* v6.6:begin */
+#trends-side{flex:0 1 auto}
+#chron-panel{min-height:96px}
+.trend{margin:0 0 6px}
+.trend figcaption{font-size:12px;font-weight:700}
+.trend svg{display:block;width:100%;height:auto}
+.trend text{font-size:12px;fill:var(--text-muted)}
+.trend text.tc-now{fill:var(--text);font-weight:700}
+.tc-line,.tc-proj{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.tc-proj{stroke-dasharray:5 4}
+.tc-dot{fill:var(--ink)}
+.tc-grid{stroke:var(--line);stroke-width:1}
+.tc-elect{stroke:var(--text-muted);stroke-width:1;opacity:.4}
+.trend-note{display:block;font-size:11px;color:var(--text-muted)}
+.trend-label{margin:2px 0 0;font-size:11px;line-height:1.35;color:var(--text-muted)}
+.rec-turn{border-top:1px solid var(--line);padding-top:4px}
+.rec-measures{font-weight:700}
+#modal[data-kind="record"] .actions{position:sticky;bottom:-16px;background:var(--paper);padding:8px 0}
+@media (max-width: 1023px){#trends-side{display:none}#trends-phone{display:block;margin:0 0 12px;padding:8px 14px;background:var(--paper);border:.5px solid var(--edge);border-radius:14px}#trends-phone h3{font-size:17px;margin-bottom:4px}.trend figcaption{font-size:13px}.trend-note,.trend-label{font-size:13px}}
+.ticon{width:16px;height:16px;margin-right:4px;vertical-align:-3px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#shock-card.answered .banner{display:flex;flex-wrap:wrap;align-items:center;gap:3px 10px;margin-top:3px}
+.banner-line{min-width:0;font-size:13px}
+.banner-tags{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.reply-tag{font-size:11px;font-weight:700;border:1px solid var(--line);border-radius:6px;padding:0 6px;background:var(--card-soft)}
+.opt-wrap{display:flex;flex-direction:column;min-width:0}
+.opt-wrap>.bill-option,.opt-wrap>.shock-response{flex:1 0 auto}
+.info-btn{display:flex;flex:none;align-self:flex-end;align-items:center;justify-content:center;width:28px;height:28px;padding:0;background:transparent;border:0;border-radius:50%}
+.info-btn i{display:block;width:20px;height:20px;border:2px solid currentColor;border-radius:50%;font:italic 700 13px/16px var(--serif);text-align:center}
+#toast.under-info{visibility:hidden;opacity:0}
+@media (min-width: 1024px){.opt-wrap{position:relative}.opt-wrap>.bill-option,.opt-wrap>.shock-response{padding-bottom:30px}.info-btn{position:absolute;right:3px;bottom:3px;z-index:1}#main{grid-template-columns:minmax(0,1fr) clamp(280px,23.5vw,400px)}#side{overflow:auto}#side .panel{flex-shrink:0}#chron-panel{flex:1 0 140px}#trend-desk .trend{margin-bottom:10px}#trend-desk figcaption{font-size:13px}#trend-desk .trend text{font-size:13px}.trend-note,.trend-label{font-size:12px}}
+#modal[data-kind="info"]{background:rgba(20,33,61,.14);-webkit-backdrop-filter:none;backdrop-filter:none;cursor:pointer}
+#modal[data-kind="info"] #sheet{width:360px;cursor:auto}
+.info-body h3{margin:8px 0 2px}
+#sheet .info-body p{margin:3px 0;font-size:14px}
+.info-body .analyst-view,.info-body .later{align-self:flex-start}
+@media (max-width: 1023px){.opt-wrap{flex-direction:row;gap:2px}.opt-wrap>.bill-option,.opt-wrap>.shock-response{flex:1 1 0}.info-btn{align-self:flex-start;width:44px;height:44px}#shock-card.answered{padding:4px 6px 4px 8px}#shock-card.answered .kicker{display:none}#shock-card.answered h2{line-height:1.2}#shock-card.answered .banner{display:block;margin-top:2px;line-height:17px}#shock-card.answered .banner-line{font-size:12px;letter-spacing:-.01em;margin-right:6px}#shock-card.answered .banner-tags{display:inline}.reply-tag{display:inline-block;font-size:12px;line-height:15px}#modal[data-kind="info"] #sheet{width:100%;position:static !important}#modal[data-kind="info"] .actions{bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--paper)}}
+/* v6.6:end */</style>
 </head>
 <body>
 <div id="app">
   <div id="hud">
   <header id="topbar">
-    <h1>RED BOX v6.5</h1>
+    <h1>RED BOX v6.6</h1>
     <div class="turnbox"><span id="turn-label"></span><span id="term-label"></span></div>
     <div class="hbtns">
       <button type="button" id="btn-help" data-action="help">How to play</button>
+      <button type="button" id="btn-record" data-action="record">This game</button>
       <button type="button" id="btn-restart" data-action="ask-restart">Restart</button>
       <span class="m-only" id="menu-info"></span>
       <span class="m-only" id="menu-version"></span>
@@ -689,26 +728,26 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
     <div class="hud-btns m-only">
       <button type="button" id="btn-macro" data-action="open-macro" aria-label="Macro Telemetry" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V4M19 20v-6"/></svg></button>
       <button type="button" id="btn-chron" data-action="open-chronicle" aria-label="Chronicle and coming later" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h14v18H5zM8 8h8M8 12h8M8 16h5"/></svg></button>
-      <button type="button" id="btn-more" data-action="menu" aria-label="How to play and Restart" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
+      <button type="button" id="btn-more" data-action="menu" aria-label="How to play, This game and Restart" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01"/></svg></button>
     </div>
   </header>
 
   <section id="cockpit" aria-label="Scores">
     <div class="tile pillar" id="pillar-markets" data-value="">
-      <span class="g-label"><span class="d-only">Gilt Markets</span><span class="m-only">Gilts</span></span>
+      <span class="g-label"><svg class="ticon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M17 7a4 4 0 0 0-8 1v6c0 2-1 4-3 5h11M6 12h8"/></svg><span class="d-only">Gilt Markets</span><span class="m-only">Gilts</span></span>
       <div class="g-row"><span class="g-num" id="pnum-markets"></span><span id="pdelta-markets"></span></div>
       <div class="bar"><i class="b-fill" id="pfill-markets"></i><i class="b-ghost" id="pghost-markets"></i></div>
       <span class="g-metric" id="pmetric-markets"></span>
       <span id="market-sensitivity" data-multiplier=""></span>
     </div>
     <div class="tile pillar" id="pillar-economy" data-value="">
-      <span class="g-label">Economy</span>
+      <span class="g-label"><svg class="ticon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M4 20v-6M10 20V9M16 20v-9M22 20V4"/></svg>Economy</span>
       <div class="g-row"><span class="g-num" id="pnum-economy"></span><span id="pdelta-economy"></span></div>
       <div class="bar"><i class="b-fill" id="pfill-economy"></i><i class="b-ghost" id="pghost-economy"></i></div>
       <span class="g-metric" id="pmetric-economy"></span>
     </div>
     <div class="tile pillar" id="pillar-voters" data-value="">
-      <span class="g-label">Voters</span>
+      <span class="g-label"><svg class="ticon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" focusable="false"><path d="M9 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM3 20c0-3.5 2.5-6 6-6s6 2.5 6 6M16 5a3 3 0 0 1 0 6M18 14c2 1 3 3 3 6"/></svg>Voters</span>
       <div class="g-row"><span class="g-num" id="pnum-voters"></span><span id="pdelta-voters"></span></div>
       <div class="bar"><i class="b-fill" id="pfill-voters"></i><i class="b-ghost" id="pghost-voters"></i><u class="tick" id="ptick-voters" aria-hidden="true"></u></div>
       <span class="g-metric" id="pmetric-voters"></span>
@@ -735,6 +774,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
   <div id="sheet-macro" class="sheet">
   <div class="sheet-head m-only"><i class="grab" aria-hidden="true"></i><h2>Macro Telemetry</h2><button type="button" class="sheet-done" id="macro-done" data-action="sheet-close">Done</button></div>
   <div class="sheet-body">
+  <section class="m-only" id="trends-phone" aria-label="Trends"><h3>Trends</h3><div id="trend-phone"></div><p class="trend-label">Dashed: if you keep these picks and nothing else happens, over the next 2 years. Future shocks not included.</p></section>
   <p class="m-only sheet-note" style="margin:0 0 8px;font-size:13px;color:#5B6670">Tags show how each starting figure was sourced: [V] verified, [E] estimate. Figures now are game values.</p>
   <section id="macro" aria-label="Economy data">
     <span class="macro" id="macro-gilt10y"></span>
@@ -786,6 +826,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
       <div id="sheet-chronicle" class="sheet">
       <div class="sheet-head m-only"><i class="grab" aria-hidden="true"></i><h2>Chronicle</h2><button type="button" class="sheet-done" id="chron-done" data-action="sheet-close">Done</button></div>
       <div class="sheet-body">
+      <section class="panel" id="trends-side" aria-label="Trends"><h2>Trends</h2><div id="trend-desk"></div><p class="trend-label">Dashed: if you keep these picks and nothing else happens, over the next 2 years. Future shocks not included.</p></section>
       <section class="panel" id="lag-panel"><h2>Coming later</h2><ul id="lag-queue"></ul></section>
       <section class="panel" id="chron-panel"><h2>Chronicle</h2><ol id="chronicle"></ol></section>
       </div>
@@ -850,7 +891,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 }
 </script>
 <script type="application/json" id="v4-data">{
- "version": "6.5",
+ "version": "6.6",
  "coef": {
   "markets": {
    "start": 59,
@@ -7147,7 +7188,7 @@ button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid
 
 <script id="engine">
 /* RED BOX v5 engine. No DOM access: the page and results/balance_sim.js both run this block. */
-var VERSION = '6.5';
+var VERSION = '6.6';
 var LEDGER_DATA = {"scale":{"tax_take":0.4,"gdp_bn_per_pct":31.7,"interest_bn_per_pt":16.0,"pass_start":0.25,"pass_turns":8,"state_pension_bn":154.4},"rules":{"no_gap_lag":["pension_invest:left"],"ramp_only":["state_pension:right"]},"bills":{"income_tax:left":{"s":8.25,"r":0.0,"line":"rec_income_tax","tier":"S"},"income_tax:centre":{"s":4.6,"r":4.6,"line":"rec_income_tax","tier":"D","cap":9.0},"income_tax:right":{"s":-5.3,"r":0.0,"line":"rec_income_tax","tier":"S"},"employer_ni:left":{"s":9.0,"r":0.0,"line":"rec_ni","tier":"D"},"employer_ni:centre":{"s":0.0,"r":0.0,"line":"rec_ni","tier":"I"},"employer_ni:right":{"s":-2.5,"r":0.0,"line":"rec_ni","tier":"E"},"fuel_duty:left":{"s":2.2,"r":0.0,"line":"rec_other_tax","tier":"D"},"fuel_duty:centre":{"s":-0.8,"r":0.0,"line":"rec_other_tax","tier":"D"},"fuel_duty:right":{"s":-2.2,"r":0.0,"line":"rec_other_tax","tier":"D"},"vat:left":{"s":-2.4,"r":0.0,"line":"rec_vat","tier":"D"},"vat:centre":{"s":1.5,"r":0.0,"line":"rec_vat","tier":"E"},"vat:right":{"s":18.4,"r":0.0,"line":"rec_vat","tier":"S"},"top_rate:left":{"s":0.65,"r":0.0,"line":"rec_income_tax","tier":"D"},"top_rate:centre":{"s":0.0,"r":0.0,"line":"rec_income_tax","tier":"I"},"top_rate:right":{"s":-1.7,"r":0.0,"line":"rec_income_tax","tier":"D"},"pension_relief:left":{"s":4.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"pension_relief:centre":{"s":2.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"pension_relief:right":{"s":-3.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"capital_gains:left":{"s":1.0,"r":0.0,"line":"rec_other_tax","tier":"D"},"capital_gains:centre":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"capital_gains:right":{"s":-1.0,"r":0.0,"line":"rec_other_tax","tier":"D"},"corp_tax:left":{"s":11.7,"r":0.0,"line":"rec_corp_tax","tier":"S"},"corp_tax:centre":{"s":0.0,"r":0.0,"line":"rec_corp_tax","tier":"I"},"corp_tax:right":{"s":-15.6,"r":0.0,"line":"rec_corp_tax","tier":"S"},"inheritance:left":{"s":1.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"inheritance:centre":{"s":0.3,"r":0.3,"line":"rec_other_tax","tier":"D","cap":0.6},"inheritance:right":{"s":-8.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"north_sea:left":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"north_sea:centre":{"s":1.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"north_sea:right":{"s":-3.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"council_tax:left":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"council_tax:centre":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"council_tax:right":{"s":-2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"duties:left":{"s":1.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"duties:centre":{"s":0.4,"r":0.0,"line":"rec_other_tax","tier":"D"},"duties:right":{"s":-1.2,"r":0.0,"line":"rec_other_tax","tier":"D"},"winter_fuel:left":{"s":-0.5,"r":0.0,"line":"spd_welfare_other","tier":"D"},"winter_fuel:centre":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"Z"},"winter_fuel:right":{"s":1.6,"r":0.0,"line":"spd_welfare_other","tier":"E"},"state_pension:left":{"s":0.0,"r":0.0,"line":"spd_state_pension","tier":"Z"},"state_pension:centre":{"s":0.0,"r":0.3,"line":"spd_state_pension","tier":"E"},"state_pension:right":{"s":0.0,"r":1.1,"line":"spd_state_pension","tier":"D"},"disability:left":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"Z"},"disability:centre":{"s":-1.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"disability:right":{"s":3.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"child_benefits:left":{"s":-1.1,"r":0.0,"line":"spd_welfare_other","tier":"D"},"child_benefits:centre":{"s":-1.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"child_benefits:right":{"s":1.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"nhs:left":{"s":-12.0,"r":0.0,"line":"spd_health","tier":"E"},"nhs:centre":{"s":0.0,"r":0.0,"line":"spd_health","tier":"Z"},"nhs:right":{"s":6.0,"r":0.0,"line":"spd_health","tier":"E"},"public_pay:left":{"s":-6.0,"r":0.0,"line":"spd_public_pay","tier":"E"},"public_pay:centre":{"s":-2.0,"r":0.0,"line":"spd_public_pay","tier":"E"},"public_pay:right":{"s":5.0,"r":0.0,"line":"spd_public_pay","tier":"E"},"energy_bills:left":{"s":-20.0,"r":0.0,"line":"spd_energy_support","tier":"E"},"energy_bills:centre":{"s":-3.0,"r":0.0,"line":"spd_energy_support","tier":"E"},"energy_bills:right":{"s":-3.0,"r":0.0,"line":"spd_energy_support","tier":"E"},"defence:left":{"s":-10.0,"r":0.0,"line":"spd_defence","tier":"D"},"defence:centre":{"s":-4.0,"r":0.0,"line":"spd_defence","tier":"D"},"defence:right":{"s":0.0,"r":0.0,"line":"spd_defence","tier":"Z"},"childcare:left":{"s":-3.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"childcare:centre":{"s":-3.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"childcare:right":{"s":-1.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"job_support:left":{"s":-2.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"job_support:centre":{"s":-2.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"job_support:right":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"student_loans:left":{"s":-4.0,"r":0.0,"line":"spd_student_loans","tier":"E"},"student_loans:centre":{"s":-2.0,"r":0.0,"line":"spd_student_loans","tier":"E"},"student_loans:right":{"s":1.0,"r":0.0,"line":"spd_student_loans","tier":"E"},"councils:left":{"s":-4.0,"r":0.0,"line":"spd_local_gov","tier":"E"},"councils:centre":{"s":-1.5,"r":0.0,"line":"spd_local_gov","tier":"E"},"councils:right":{"s":1.0,"r":0.0,"line":"spd_local_gov","tier":"E"},"fiscal_rules:left":{"s":-6.0,"r":0.0,"line":"spd_other","tier":"E"},"fiscal_rules:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"fiscal_rules:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"scrutiny:left":{"s":-9.0,"r":0.0,"line":"spd_other","tier":"E"},"scrutiny:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"scrutiny:right":{"s":-14.0,"r":0.0,"line":"spd_other","tier":"E"},"bond_sales:left":{"s":3.0,"r":0.0,"line":"spd_other","tier":"E"},"bond_sales:centre":{"s":1.0,"r":0.0,"line":"spd_other","tier":"E"},"bond_sales:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"planning:left":{"s":-6.0,"r":0.0,"line":"spd_capital","tier":"E"},"planning:centre":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"I"},"planning:right":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"I"},"home_buyers:left":{"s":2.0,"r":0.0,"line":"spd_capital","tier":"E"},"home_buyers:centre":{"s":-1.0,"r":0.0,"line":"spd_capital","tier":"E"},"home_buyers:right":{"s":-4.0,"r":0.0,"line":"spd_capital","tier":"E"},"workplace_saving:left":{"s":-0.3,"r":0.0,"line":"spd_other","tier":"E"},"workplace_saving:centre":{"s":-1.0,"r":0.0,"line":"spd_other","tier":"E"},"workplace_saving:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"Z"},"pot_access:left":{"s":0.0,"r":0.0,"line":"rec_income_tax","tier":"Z"},"pot_access:centre":{"s":-0.5,"r":0.0,"line":"rec_income_tax","tier":"E"},"pot_access:right":{"s":3.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"pension_invest:left":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"pension_invest:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"pension_invest:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"shared_funds:left":{"s":-2.0,"r":0.0,"line":"spd_other","tier":"E"},"shared_funds:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"Z"},"shared_funds:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"pension_age:left":{"s":-0.5,"r":0.0,"line":"spd_state_pension","tier":"E"},"pension_age:centre":{"s":0.0,"r":0.0,"line":"spd_state_pension","tier":"I"},"pension_age:right":{"s":0.0,"r":0.6,"line":"spd_state_pension","tier":"E"},"green_invest:left":{"s":-9.0,"r":0.0,"line":"spd_capital","tier":"E"},"green_invest:centre":{"s":-3.0,"r":0.0,"line":"spd_capital","tier":"E"},"green_invest:right":{"s":4.0,"r":0.0,"line":"spd_capital","tier":"E"},"trade:left":{"s":-5.0,"r":0.0,"line":"spd_other","tier":"E"},"trade:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"trade:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"water:left":{"s":-8.0,"r":0.0,"line":"spd_capital","tier":"E"},"water:centre":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"Z"},"water:right":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"I"},"personal_allowance:left":{"s":2.5,"r":0.0,"line":"rec_income_tax","tier":"D"},"personal_allowance:centre":{"s":-3.7,"r":0.0,"line":"rec_income_tax","tier":"E"},"personal_allowance:right":{"s":-6.4,"r":0.0,"line":"rec_income_tax","tier":"D"},"investment_allowances:left":{"s":4.6,"r":0.0,"line":"rec_corp_tax","tier":"D"},"investment_allowances:centre":{"s":-1.9,"r":0.0,"line":"rec_corp_tax","tier":"D"},"investment_allowances:right":{"s":-10.0,"r":0.0,"line":"rec_corp_tax","tier":"D"},"bank_tax:left":{"s":4.2,"r":0.0,"line":"rec_corp_tax","tier":"D"},"bank_tax:centre":{"s":0.0,"r":0.0,"line":"rec_corp_tax","tier":"I"},"bank_tax:right":{"s":-1.0,"r":0.0,"line":"rec_corp_tax","tier":"D"},"flight_tax:left":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"flight_tax:centre":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"D"},"flight_tax:right":{"s":-2.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"stamp_duty:left":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"stamp_duty:centre":{"s":-3.6,"r":0.0,"line":"rec_other_tax","tier":"D"},"stamp_duty:right":{"s":-9.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"school_fees:left":{"s":2.0,"r":0.0,"line":"rec_vat","tier":"D"},"school_fees:centre":{"s":0.0,"r":0.0,"line":"rec_vat","tier":"I"},"school_fees:right":{"s":-1.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"non_dom:left":{"s":9.0,"r":0.0,"line":"rec_income_tax","tier":"D"},"non_dom:centre":{"s":4.0,"r":0.0,"line":"rec_income_tax","tier":"E"},"non_dom:right":{"s":0.0,"r":0.0,"line":"rec_income_tax","tier":"I"},"business_rates:left":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"business_rates:centre":{"s":-1.7,"r":0.0,"line":"rec_other_tax","tier":"D"},"business_rates:right":{"s":-8.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"self_employed:left":{"s":0.7,"r":0.0,"line":"rec_ni","tier":"D"},"self_employed:centre":{"s":0.8,"r":0.0,"line":"rec_ni","tier":"D"},"self_employed:right":{"s":-1.0,"r":0.0,"line":"rec_ni","tier":"E"},"carbon_price:left":{"s":2.3,"r":0.0,"line":"rec_other_tax","tier":"D"},"carbon_price:centre":{"s":1.3,"r":0.0,"line":"rec_other_tax","tier":"E"},"carbon_price:right":{"s":-2.3,"r":0.0,"line":"rec_other_tax","tier":"E"},"tax_gap:left":{"s":2.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"tax_gap:centre":{"s":2.0,"r":0.0,"line":"rec_other_tax","tier":"D"},"tax_gap:right":{"s":-0.5,"r":0.0,"line":"rec_other_tax","tier":"E"},"pensioner_income:left":{"s":-4.0,"r":0.0,"line":"spd_state_pension","tier":"E"},"pensioner_income:centre":{"s":-5.0,"r":0.0,"line":"spd_welfare_other","tier":"D"},"pensioner_income:right":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"child_endowment:left":{"s":-0.7,"r":0.0,"line":"spd_education_childcare","tier":"D"},"child_endowment:centre":{"s":-0.7,"r":0.0,"line":"spd_welfare_other","tier":"D"},"child_endowment:right":{"s":-0.2,"r":0.0,"line":"spd_welfare_other","tier":"E"},"in_work_support:left":{"s":-5.9,"r":0.0,"line":"spd_welfare_other","tier":"E"},"in_work_support:centre":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"in_work_support:right":{"s":-2.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"benefit_uprating:left":{"s":-5.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"benefit_uprating:centre":{"s":5.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"benefit_uprating:right":{"s":9.3,"r":0.0,"line":"spd_welfare_other","tier":"D"},"child_benefit_test:left":{"s":-4.0,"r":0.0,"line":"spd_welfare_other","tier":"E"},"child_benefit_test:centre":{"s":2.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"child_benefit_test:right":{"s":4.4,"r":0.0,"line":"spd_welfare_other","tier":"D"},"tuition_fees:left":{"s":-9.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"tuition_fees:centre":{"s":0.0,"r":0.0,"line":"spd_education_childcare","tier":"I"},"tuition_fees:right":{"s":3.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"benefit_cap:left":{"s":-0.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"benefit_cap:centre":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"benefit_cap:right":{"s":0.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"uc_rate:left":{"s":-6.0,"r":0.0,"line":"spd_welfare_other","tier":"D"},"uc_rate:centre":{"s":-1.7,"r":0.0,"line":"spd_welfare_other","tier":"D"},"uc_rate:right":{"s":0.0,"r":0.0,"line":"spd_welfare_other","tier":"I"},"housing_support:left":{"s":-1.6,"r":0.0,"line":"spd_welfare_other","tier":"D"},"housing_support:centre":{"s":-0.3,"r":0.0,"line":"spd_welfare_other","tier":"E"},"housing_support:right":{"s":1.5,"r":0.0,"line":"spd_welfare_other","tier":"E"},"minimum_wage:left":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"minimum_wage:centre":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"minimum_wage:right":{"s":0.0,"r":0.0,"line":"spd_other","tier":"I"},"skills_levy:left":{"s":4.2,"r":0.0,"line":"rec_other_tax","tier":"D"},"skills_levy:centre":{"s":-2.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"skills_levy:right":{"s":-1.0,"r":0.0,"line":"spd_education_childcare","tier":"E"},"asset_sales:left":{"s":0.0,"r":0.0,"line":"rec_other_tax","tier":"I"},"asset_sales:centre":{"s":6.4,"r":0.0,"line":"rec_other_tax","tier":"D"},"asset_sales:right":{"s":8.0,"r":0.0,"line":"rec_other_tax","tier":"E"},"digital_infra:left":{"s":0.3,"r":0.0,"line":"rec_other_tax","tier":"D"},"digital_infra:centre":{"s":-0.5,"r":0.0,"line":"spd_capital","tier":"E"},"digital_infra:right":{"s":0.0,"r":0.0,"line":"spd_capital","tier":"I"},"research_support:left":{"s":-1.25,"r":0.0,"line":"rec_corp_tax","tier":"E"},"research_support:centre":{"s":1.25,"r":0.0,"line":"rec_corp_tax","tier":"D"},"research_support:right":{"s":-1.5,"r":0.0,"line":"rec_corp_tax","tier":"E"}},"replies":{"uk-2007-northern-rock-credit-crunch:Guarantee every deposit now":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2007-northern-rock-credit-crunch:Take the bank public":{"s":-5.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2007-northern-rock-credit-crunch:Wait for a private buyer":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2008-gfc-bank-bailouts:Recapitalise banks with public money":{"s":-37.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2008-gfc-bank-bailouts:Cut VAT for a year":{"s":-12.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2008-gfc-bank-bailouts:Protect the public balance sheet":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2010-coalition-emergency-budget:Raise VAT and cut budgets":{"s":10.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2010-coalition-emergency-budget:Give the forecaster new powers":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2010-coalition-emergency-budget:Cut slowly, protect services":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2010-pensions-triple-lock-auto-enrolment:Guarantee pensions with triple lock":{"s":0.0,"r":0.0,"line":"spd_state_pension","tier":"D"},"uk-2010-pensions-triple-lock-auto-enrolment:Nudge workers to save more":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2010-pensions-triple-lock-auto-enrolment:Link pensions to prices only":{"s":0.0,"r":1.1,"line":"spd_state_pension","tier":"D"},"uk-2012-omnishambles-help-to-buy-recovery:Back exporters with credit guarantees":{"s":-2.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2012-omnishambles-help-to-buy-recovery:Back homebuyers with loan support":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2012-omnishambles-help-to-buy-recovery:Ease cuts, spend on building":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2014-pension-freedoms-scottish-referendum:Offer new powers and funding":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2014-pension-freedoms-scottish-referendum:Rule out a currency union":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2014-pension-freedoms-scottish-referendum:Warn of costs, stand firm":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2016-eu-referendum-sterling-shock:Delay targets and support demand":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2016-eu-referendum-sterling-shock:Cut business taxes to compete":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2016-eu-referendum-sterling-shock:Protect workers with wage top-ups":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2017-snap-election-hung-parliament:End austerity and fund NHS":{"s":-7.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2017-snap-election-hung-parliament:Offer a targeted pay rise":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2017-snap-election-hung-parliament:Stick to the plan":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2019-landslide-levelling-up:Fund levelling up missions":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2019-landslide-levelling-up:Launch low-tax freeport zones":{"s":-2.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2019-landslide-levelling-up:Promise later, hold spending":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"uk-2020-covid-furlough-debt-surge:Furlough wages at 80%":{"s":-54.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2020-covid-furlough-debt-surge:Guarantee business loans":{"s":-33.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2020-covid-furlough-debt-surge:Limit help, guard finances":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"uk-2021-inflation-energy-shock-boe-tightening:Cap bills for everyone":{"s":-25.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2021-inflation-energy-shock-boe-tightening:Rebate the poorest homes":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2021-inflation-energy-shock-boe-tightening:Leave it to the Bank":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2022-mini-budget-gilt-ldi-crisis:Cut taxes without a forecast":{"s":-20.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2022-mini-budget-gilt-ldi-crisis:Rule them out in public":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2022-mini-budget-gilt-ldi-crisis:Offer one small funded cut":{"s":-2.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2022-sunak-hunt-credibility-reset:Help struggling borrowers":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2022-sunak-hunt-credibility-reset:Freeze thresholds, steady the ship":{"s":4.6,"r":0.0,"line":"exo_shock","tier":"D"},"uk-2022-sunak-hunt-credibility-reset:No bailout, fight inflation first":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2023-ni-cuts-mansion-house-labour-landslide:Cut employee NI by 2p":{"s":-10.6,"r":0.0,"line":"exo_shock","tier":"D"},"uk-2023-ni-cuts-mansion-house-labour-landslide:Offer a pension investment compact":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2023-ni-cuts-mansion-house-labour-landslide:Spend on services instead":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2024-reeves-budget-employer-ni:Raise employer National Insurance":{"s":9.0,"r":0.0,"line":"exo_shock","tier":"D"},"uk-2024-reeves-budget-employer-ni:Means-test winter fuel":{"s":3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2024-reeves-budget-employer-ni:Borrow under a new rule":{"s":-2.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2025-gilt-pressure-welfare-squeeze:Trim welfare to restore headroom":{"s":6.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2025-gilt-pressure-welfare-squeeze:Extend the threshold freeze":{"s":4.6,"r":0.0,"line":"exo_shock","tier":"D"},"uk-2025-gilt-pressure-welfare-squeeze:Hold steady, change nothing":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2025-pension-schemes-act-cdc-mansion-house-accord:Agree a voluntary provider pact":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2025-pension-schemes-act-cdc-mansion-house-accord:Require bigger default contributions":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"uk-2025-pension-schemes-act-cdc-mansion-house-accord:Consult first, decide later":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"uk-2026-energy-shock-leadership-change-squeeze:Subsidise winter energy bills":{"s":-4.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2026-energy-shock-leadership-change-squeeze:Levy more on energy windfalls":{"s":3.0,"r":0.0,"line":"exo_shock","tier":"E"},"uk-2026-energy-shock-leadership-change-squeeze:Protect headroom, no handouts":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-eu-trade:Align with Single Market and Customs Union":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"const-eu-trade:Keep course, sign a veterinary deal":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-eu-trade:Push regulatory divergence for growth":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-scot-indyref:Grant a Section 30 vote":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-scot-indyref:Offer a devo-max fiscal deal":{"s":-6.0,"r":0.0,"line":"exo_shock","tier":"E"},"const-scot-indyref:Refuse a referendum":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"const-pr-reform:Back a proportional representation bill":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"const-pr-reform:Set up a Citizens' Assembly":{"s":-0.2,"r":0.0,"line":"exo_shock","tier":"E"},"const-pr-reform:Defend First Past the Post":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"Z"},"const-union-settlement:Above-inflation deal and union rights":{"s":-8.0,"r":0.0,"line":"exo_shock","tier":"E"},"const-union-settlement:Back an independent pay review":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"const-union-settlement:Pass tough anti-strike curbs":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"r65-lockdown-cash-crunch:Pay grants to closed businesses":{"s":-11.7,"r":0.0,"line":"exo_shock","tier":"D"},"r65-lockdown-cash-crunch:Defer tax bills and collect later":{"s":-8.8,"r":0.0,"line":"exo_shock","tier":"D"},"r65-lockdown-cash-crunch:Offer firms no special help":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"r65-business-energy-spike:Business bill relief, windfall funded":{"s":-10.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-business-energy-spike:Discount business energy for six months":{"s":-18.0,"r":0.0,"line":"exo_shock","tier":"D"},"r65-business-energy-spike:Leave firms to renegotiate bills":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"r65-living-cost-squeeze:Send one-off cash to struggling households":{"s":-15.5,"r":0.0,"line":"exo_shock","tier":"D"},"r65-living-cost-squeeze:Top up a local hardship fund":{"s":-1.0,"r":0.0,"line":"exo_shock","tier":"D"},"r65-living-cost-squeeze:Answer the squeeze with tax cuts":{"s":-8.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-energy-supplier-fails:Take the failed supplier public":{"s":-7.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-energy-supplier-fails:Fund a special administration":{"s":-4.6,"r":0.0,"line":"exo_shock","tier":"D"},"r65-energy-supplier-fails:Move customers to rival suppliers":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"},"r65-wage-support-cliff:Extend furlough where firms are shut":{"s":-8.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-wage-support-cliff:Offer targeted part-time wage support":{"s":-3.0,"r":0.0,"line":"exo_shock","tier":"E"},"r65-wage-support-cliff:Let wage support end on schedule":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"}},"crisis":{"U-turn on the Budget":{"s":6.0,"r":0.0,"line":"exo_shock","tier":"E"},"Emergency spending cuts":{"s":9.0,"r":0.0,"line":"exo_shock","tier":"E"},"Ask the Bank for a backstop":{"s":0.0,"r":0.0,"line":"exo_shock","tier":"I"}}};
 var RBEngine = (function () {
 'use strict';
@@ -7694,6 +7735,81 @@ function create(SPEC, D, ledgerData) {
   }
   function headline(text) { S.lastHeadline = text; S.headlines.push(text); chronicle('Headline: ' + text); }
 
+  /* v6.6: read-only history log and 2-year projection. Nothing here writes a game value or draws from S.rng. */
+  function measures() {
+    var p = pillarsOf(S.w);
+    return { gilt10y: round2(S.w.m.gilt10y), economy: p.economy, voters: p.voters, markets: p.markets };
+  }
+  function snapshot(end) {
+    var last = S.history[S.history.length - 1] || null;
+    var now = measures();
+    var budget = last && S.lastReveal && S.lastReveal.turn === last.turn ? S.lastReveal : null;
+    S.history.push({
+      turn: S.turn, label: turnLabel(S.turn), gilt10y: now.gilt10y, economy: now.economy, voters: now.voters, markets: now.markets,
+      headroom: round2(S.w.m.headroom), debt: round2(S.w.m.debt), end: !!end,
+      shock: last && S.shock ? S.shock.short_title : null,
+      reply: last && S.reply ? S.reply.label : null,
+      picks: budget ? budget.chosen.map(function (c) { return c.title; }) : [],
+      change: last ? { gilt10y: round2(now.gilt10y - last.gilt10y), economy: now.economy - last.economy, voters: now.voters - last.voters } : null
+    });
+  }
+  function deepCopy(v) {
+    if (Array.isArray(v)) { return v.map(deepCopy); }
+    if (v && typeof v === 'object') { var r = {}; Object.keys(v).forEach(function (k) { r[k] = deepCopy(v[k]); }); return r; }
+    return v;
+  }
+  function history() { return S ? deepCopy(S.history) : []; }
+  /* The course so far, 4 turns ahead: current picks on the analysts' neutral settings, their delayed effects and
+     tailwinds, then the between-turn forecast with no new shock and no mood noise. Queued effects land on each Budget
+     Day, as in play. It runs on a full copy of the state, which is put back afterwards. */
+  function projection(picks, slot) {
+    if (!S || S.gameOver || S.phase === 'scorecard') { return []; }
+    var list = [];
+    if (S.phase === 'shock' && slot !== undefined && slot !== null) {
+      var reply = responseAt(slot);
+      if (reply) { list.push({ o: reply, step: C.steps.shock, reply: true, title: reply.label, billId: S.shock.id }); }
+    }
+    if (S.phase === 'budget') {
+      CATS.forEach(function (c) {
+        var o = picks && picks[c] ? optionFor(S.bills[c], picks[c]) : null;
+        if (o) { list.push({ o: o, step: C.steps.budget, reply: false, title: BILL[S.bills[c]].title, billId: S.bills[c] }); }
+      });
+    }
+    /* after a Budget Day these phases have already closed this half year's ledger */
+    var closed = ['gilt-crisis', 'election', 'snap', 'manifesto', 'snap-result'].indexOf(S.phase) >= 0;
+    var live = S;
+    var sim = {};
+    Object.keys(live).forEach(function (k) { sim[k] = k === 'history' || k === 'chron' ? [] : deepCopy(live[k]); });
+    sim.rng = function () { return 0.5; };
+    var out = [];
+    S = sim;
+    try {
+      list.forEach(function (x) {
+        enact(S.w, x.o, x.step, { m: C.analyst.multiplier, noKick: true });
+        /* a change of standing policy drops that policy's queued effects, as setPolicy does */
+        var set = x.o.setting;
+        if (set && S.policy[set.key] && set.value !== null && set.value !== undefined && S.policy[set.key].value !== set.value) {
+          S.lag = S.lag.filter(function (q) { return q.policy !== set.key; });
+        }
+      });
+      if (list.length) { S.w.moodMatch = cappedMood(S.w); }
+      /* a reply queues before Budget Day; Budget picks queue after that day's effects have fired */
+      list.forEach(function (x) { if (x.reply) { queueLag(x.o, x.title, x.billId); } });
+      for (var k = 0; k < 4; k += 1) {
+        fireLagged();
+        if (k === 0) { list.forEach(function (x) { if (!x.reply) { queueLag(x.o, x.title, x.billId); } }); }
+        if (k > 0 || !closed) { ledgerClose(); }
+        S.turn += 1;
+        drift();
+        growthFeedback();
+        driftMood({ mood_shift: 0, mood_reason: '' });
+        var now = measures();
+        out.push({ turn: S.turn, gilt10y: now.gilt10y, economy: now.economy, voters: now.voters });
+      }
+    } finally { S = live; }
+    return out;
+  }
+
   function newGame(seed) {
     var s = isNum(seed) ? Number(seed) : Date.now();
     var m = copy(B0);
@@ -7705,7 +7821,7 @@ function create(SPEC, D, ledgerData) {
       govShown: POL.gov_stance, lastRate: B0.bankRate, tele: newTele(), elections: CAL.election_turns.slice(), lastStance: null, themeLean: {}, constPlan: constitutionalPlan(s), preShock: null, lastNetLean: null, lastReveal: null, enactedLean: {}, stability: { kind: 'none', value: 0 },
       policy: startPolicy(), repeats: {}, reply: null, shown: {},
       picks: {}, bills: {}, decks: {}, enacted: {}, billHistory: [],
-      shock: null, shockDeck: [], shockHistory: [], shockImpact: null, response: null, fired: [], lag: [],
+      shock: null, shockDeck: [], shockHistory: [], shockImpact: null, response: null, fired: [], lag: [], history: [],
       lifelines: 0, meltStreak: 0, gameOver: false, gameOverReason: null, chron: [], headlines: [], lastHeadline: null,
       lastDrift: { delta: 0, dir: 'steady', reason: 'no honeymoon' }, result: null, snapResult: null, completed: false
     };
@@ -7718,6 +7834,7 @@ function create(SPEC, D, ledgerData) {
     ledgerSync();
     drawBills();
     chronicle('New Chancellor takes the Red Box');
+    snapshot(false);
   }
 
   function drawBills() {
@@ -7882,6 +7999,7 @@ function create(SPEC, D, ledgerData) {
     drawBills();
     S.fired = [];
     growthFeedback();
+    snapshot(false);
     revealShock();
   }
 
@@ -7930,6 +8048,24 @@ function create(SPEC, D, ledgerData) {
     queueLag(r, r.label, S.shock.id);
     S.phase = 'shock-result';
     return true;
+  }
+
+  /* The "Treasury:" figures for one option or reply, as the Budget Reveal words them. */
+  function treasuryOf(o) {
+    var q = o.current ? null : o.q;
+    return { renews: !!o.renews, oneOff: !!(o.drivers && o.drivers.one_off), years: o.boost ? LAPSE / 2 : 0,
+      bn: round1(effective(o).fiscal_bn || 0), ramp: q ? round2(q.r * (o.repeated ? REPEAT_TAPER : 1)) : 0, tag: q ? (TAGS[q.tier] || 'E') : 'A' };
+  }
+  /* v6.6: what the info panel shows. Reads only; no lean and no origin. */
+  function optionInfo(o) {
+    var lag = null;
+    if (o.lag && !o.tailwind) {
+      lag = { turns: o.lag.turns, drivers: copy(o.lag.drivers) };
+      /* the same rule queueLag applies: no second or doubled delayed cost */
+      if (ledgerOn && (o.renews || o.lagUnbooked)) { delete lag.drivers.fiscal_bn; }
+    }
+    var tail = o.tailwind ? { turns: o.tailwind.lag, drivers: { growth_pp: o.tailwind.growth_pp, conf: o.tailwind.markets } } : null;
+    return { drivers: copy(effective(o)), treasury: treasuryOf(o), lag: lag, tailwind: tail };
   }
 
   function optionFor(billId, lean) {
@@ -8175,11 +8311,9 @@ function create(SPEC, D, ledgerData) {
       constitutional: T.constitutional.filter(function (c) { return c.turn === S.turn; })
         .map(function (c) { return { title: c.title, response: c.response }; })[0] || null,
       chosen: picked.map(function (p) {
-        var q = p.o.current ? null : p.o.q;
         return { category: p.cat, billId: p.bill.id, title: p.o.title, lean: p.o.lean, lean_value: p.o.lean_value, label: leanLabel(p.o.lean_value),
           origin: originTag(p.o),
-          treasury: { renews: !!p.o.renews, oneOff: !!(p.o.drivers && p.o.drivers.one_off), years: p.o.boost ? LAPSE / 2 : 0,
-            bn: round1(effective(p.o).fiscal_bn || 0), ramp: q ? round2(q.r * (p.o.repeated ? REPEAT_TAPER : 1)) : 0, tag: q ? (TAGS[q.tier] || 'E') : 'A' } };
+          treasury: treasuryOf(p.o) };
       })
     };
     S.phase = 'reveal';
@@ -8286,11 +8420,13 @@ function create(SPEC, D, ledgerData) {
     chronicle('Out of office: ' + cause.toLowerCase());
     closeRun(false);
     S.phase = 'gameover';
+    snapshot(true);
   }
   function finishRun() {
     chronicle('Survived to ' + turnLabel(ST.total_turns));
     closeRun(true);
     S.phase = 'scorecard';
+    snapshot(true);
   }
 
   function advance() {
@@ -8557,7 +8693,8 @@ function create(SPEC, D, ledgerData) {
       gameOver: S.gameOver,
       gameOverReason: S.gameOverReason,
       score: S.result ? copy(S.result) : null,
-      lastHeadline: S.lastHeadline
+      lastHeadline: S.lastHeadline,
+      history: history()
     };
   }
   function gini(m) { return round2(clamp(MT.gini_coeff.value - (m.livingStandards - 50) * 0.0008, 0.3, 0.4)); }
@@ -8632,6 +8769,8 @@ function create(SPEC, D, ledgerData) {
       return ok;
     },
     gradeFor: gradeFor,
+    history: history,
+    projection: projection,
     summary: summary,
     ledger: function () { return S ? S.ledger : null; },
     /* test hook: with the ledger off, choices feed the base path as before (used by the null-run probe). */
@@ -8645,6 +8784,7 @@ function create(SPEC, D, ledgerData) {
     winChance: winChance,
     bill: function (id) { return BILL[id] || null; },
     billView: billView,
+    optionInfo: optionInfo,
     policyStem: stemFor,
     cats: CATS
   };
@@ -8699,6 +8839,7 @@ var overlay = null;
 var modalKey = '';
 var modalSeq = 0;
 var hover = null;
+var info = null;
 var toastTimer = null;
 var hallMemory = [];
 var entry = null;
@@ -8837,6 +8978,81 @@ function tags(o) {
   return out;
 }
 
+/* ---------- v6.6: the i button and its panel ---------- */
+/* Sits beside the option, never inside it. It carries the card and slot only, so no lean shows in the page. */
+function infoButton(cat, slot, title) {
+  return '<button type="button" class="info-btn" id="info-' + (cat || 'shock') + '-' + slot + '" data-action="info" data-cat="' + cat + '" data-pos="' + slot +
+    '" aria-haspopup="dialog" aria-label="More about ' + esc(title.replace(/^Keep: /, 'the current policy, ')) + '"><i aria-hidden="true">i</i></button>';
+}
+var EFFECT_NAMES = { conf: 'Gilt market confidence', growth_pp: 'Growth', cpi_pp: 'CPI', living: 'Living standards', goodwill: 'Voter goodwill',
+  fiscal_bn: 'Headroom', headroom_bn: 'Headroom', gilt_bp: 'Gilt yield' };
+function effectWords(d) {
+  var words = Object.keys(d).filter(function (k) { return EFFECT_NAMES[k] && d[k]; }).map(function (k) { return EFFECT_NAMES[k] + (d[k] > 0 ? ' up' : ' down'); });
+  return words.length ? words.join(', ') : 'No direct change';
+}
+function landing(item) {
+  var at = S().turn + item.turns;
+  return 'in ' + item.turns + (item.turns === 1 ? ' turn' : ' turns') + (at > ST.total_turns ? ' (after your last turn)' : ' (' + G.turnLabel(at) + ')');
+}
+/* The option or reply an i button points at, or null once that card or shock has gone. */
+function infoTarget() {
+  var s = S();
+  if (!info) { return null; }
+  if (!info.cat) {
+    var r = s.phase === 'shock' ? G.responseAt(info.pos) : null;
+    return r ? { o: r, title: r.label, view: G.analystResponse(info.pos), stem: s.shock.standing ? G.policyStem(s.shock.standing.key) : '' } : null;
+  }
+  if (s.phase !== 'budget') { return null; }
+  var lean = RBEngine.orderFor(s.seed, s.turn, info.cat)[info.pos];
+  var bill = G.billView(s.bills[info.cat]);
+  var o = bill.options[LEANS.indexOf(lean)];
+  return { o: o, title: o.title, view: G.analystView(info.cat, lean), stem: bill.stem };
+}
+function infoHtml(t) {
+  var o = t.o;
+  var x = G.optionInfo(o);
+  var risk = o.headline_risk ? G.riskRange(o) : null;
+  return '<div class="info-body"><h2>' + esc(t.title) + '</h2>' +
+    (o.current ? '<p><span class="policy-tag">Current policy</span></p>' : '') +
+    (t.stem ? '<p>' + esc(t.stem) + '</p>' : '') +
+    analystHtml(t.view, true, !!o.tailwind) +
+    '<h3>Treasury effect</h3><p>' + treasuryChip(x.treasury) + ' Source label [' + x.treasury.tag + ']</p>' +
+    '<h3>Effects</h3><p>' + effectWords(x.drivers) + '</p>' +
+    (x.lag ? '<p><b>Delayed, lands ' + landing(x.lag) + ':</b> ' + effectWords(x.lag.drivers) + '</p>' : '') +
+    (x.tailwind ? '<p><b>Tailwind, pays off ' + landing(x.tailwind) + ':</b> ' + effectWords(x.tailwind.drivers) + '</p>' : '') +
+    (risk ? '<p><span class="headline-risk">Headline risk</span> ' + esc(o.headline_risk.headline) + ': Voters -' + risk.low + ' to -' + risk.high + '</p>' : '') +
+    (o.obr_bypass ? '<p>Skips OBR</p>' : '') + '</div>';
+}
+/* The headline toast never covers an i panel: hidden under the phone sheet, and under a desktop popover it would
+   overlap. Its own timer keeps running, so it shows again if the panel closes in time. */
+function shieldToast(sheet) {
+  var t = byId('toast');
+  if (!t || !t.classList) { return; }
+  var hide = overlay === 'info' && isMobile();
+  if (overlay === 'info' && !hide && sheet && sheet.offsetWidth && t.getBoundingClientRect) {
+    var r = t.getBoundingClientRect();
+    var left = parseFloat(sheet.style.left);
+    var top = parseFloat(sheet.style.top);
+    hide = left < r.right && left + sheet.offsetWidth > r.left && top < r.bottom && top + sheet.offsetHeight + 16 > r.top; /* 16: the panel rises into place */
+  }
+  t.classList.toggle('under-info', hide);
+}
+/* Desktop: a popover next to the i. Phone: the usual bottom sheet. */
+function placeInfo(sheet) {
+  if (!sheet.style) { return; }
+  sheet.style.position = '';
+  sheet.style.left = '';
+  sheet.style.top = '';
+  if (overlay !== 'info' || isMobile() || !info.at || !sheet.offsetHeight) { return; }
+  var at = info.at;
+  var w = sheet.offsetWidth;
+  var h = sheet.offsetHeight;
+  var below = at.bottom + 6;
+  sheet.style.position = 'fixed';
+  sheet.style.left = Math.max(8, Math.min(at.right - w, window.innerWidth - w - 8)) + 'px';
+  sheet.style.top = Math.max(8, below + h > window.innerHeight - 8 ? at.top - h - 6 : below) + 'px';
+}
+
 /* ---------- preview: analysts' estimates only ---------- */
 function preview() {
   var s = S();
@@ -8847,6 +9063,107 @@ function preview() {
     picks[c] = (hover && hover.type === 'option' && hover.cat === c) ? hover.lean : s.picks[c];
   });
   return G.analystProjection(picks);
+}
+
+/* ---------- v6.6: Trends charts and the current-game record ---------- */
+var CHARTS = [
+  { key: 'gilt10y', name: '10y gilt yield', unit: '%' },
+  { key: 'economy', name: 'Economy score', unit: '0 to 100' },
+  { key: 'voters', name: 'Voters score', unit: '0 to 100' }
+];
+function measure(key, v) { return key === 'gilt10y' ? v.toFixed(2) + '%' : String(v); }
+/* The same picks the "Analysts expect" bar is showing, including a hover or focus preview. */
+function trendProjection() {
+  var s = S();
+  var picks = {};
+  G.cats.forEach(function (c) {
+    picks[c] = (hover && hover.type === 'option' && hover.cat === c) ? hover.lean : s.picks[c];
+  });
+  return G.projection(picks, hover && hover.type === 'shock' ? hover.index : null);
+}
+/* Chart boxes in viewBox units. The desktop one is drawn near its on-screen size, so it is taller and keeps a gap
+   between the axis labels (ending at ax) and the plot (starting at x0). */
+var PHONE_BOX = { w: 240, h: 66, ax: 30, x0: 34, x1: 230, top: 16, base: 60, nowMin: 52, nowMax: 216 };
+var DESK_BOX = { w: 280, h: 96, ax: 34, x0: 48, x1: 272, top: 21, base: 86, nowMin: 68, nowMax: 254 };
+function trendSvg(chart, hist, now, proj, box) {
+  var s = S();
+  var key = chart.key;
+  var turns = hist.filter(function (h) { return !h.end; });
+  var last = turns[turns.length - 1];
+  var moved = s.gameOver || s.phase === 'scorecard' || !last || last[key] !== now[key];
+  var nowX = s.turn + (moved ? 0.4 : 0);
+  var right = Math.max(5, proj.length ? proj[proj.length - 1].turn : nowX);
+  var all = turns.concat(proj, [now]).map(function (h) { return h[key]; });
+  var zero = key !== 'gilt10y';
+  var lo = zero ? 0 : Math.max(0, Math.floor((Math.min.apply(null, all) - 0.25) * 2) / 2);
+  var hi = zero ? 100 : Math.ceil((Math.max.apply(null, all) + 0.25) * 2) / 2;
+  function x(t) { return Math.round((box.x0 + (t - 1) / (right - 1) * (box.x1 - box.x0)) * 10) / 10; }
+  function y(v) { return Math.round((box.base - (v - lo) / (hi - lo) * (box.base - box.top)) * 10) / 10; }
+  function pt(t, v) { return x(t) + ',' + y(v); }
+  var solid = turns.map(function (h) { return pt(h.turn, h[key]); });
+  if (moved) { solid.push(pt(nowX, now[key])); }
+  var elections = G.electionTurns().concat(s.tele.elections.filter(function (e) { return !e.snap; }).map(function (e) { return e.turn; }))
+    .filter(function (t, i, a) { return a.indexOf(t) === i && t <= right; });
+  var out = proj.length ? proj[proj.length - 1][key] : null;
+  var label = chart.name + ': now ' + measure(key, now[key]) + (out === null ? '' : ', projected ' + measure(key, out) + ' in 2 years');
+  var svg = '<svg viewBox="0 0 ' + box.w + ' ' + box.h + '" role="img" aria-label="' + esc(label) + '">';
+  svg += [lo, hi].map(function (v) {
+    return '<line class="tc-grid" x1="' + box.x0 + '" x2="' + box.x1 + '" y1="' + y(v) + '" y2="' + y(v) + '"/><text x="' + box.ax + '" y="' + (y(v) + 4) + '" text-anchor="end">' + v + '</text>';
+  }).join('');
+  svg += elections.map(function (t) { return '<line class="tc-elect" x1="' + x(t) + '" x2="' + x(t) + '" y1="' + box.top + '" y2="' + box.base + '"/>'; }).join('');
+  if (solid.length > 1) { svg += '<polyline class="tc-line" points="' + solid.join(' ') + '"/>'; }
+  if (proj.length) {
+    svg += '<polyline class="tc-proj" points="' + [pt(nowX, now[key])].concat(proj.map(function (p) { return pt(p.turn, p[key]); })).join(' ') + '"/>';
+  }
+  svg += turns.map(function (h) {
+    return '<circle class="tc-dot" cx="' + x(h.turn) + '" cy="' + y(h[key]) + '" r="2.5"><title>' + esc(h.label + ': ' + measure(key, h[key])) + '</title></circle>';
+  }).join('');
+  svg += '<circle class="tc-dot" cx="' + x(nowX) + '" cy="' + y(now[key]) + '" r="4"><title>' + esc('Now: ' + measure(key, now[key])) + '</title></circle>';
+  svg += '<text class="tc-now" x="' + Math.min(box.nowMax, Math.max(box.nowMin, x(nowX))) + '" y="' + Math.max(11, y(now[key]) - 8) + '" text-anchor="middle">' + measure(key, now[key]) + '</text>';
+  return '<figure class="trend" data-chart="' + key + '"><figcaption>' + chart.name + ' (' + chart.unit + ')</figcaption>' + svg + '</svg>' +
+    (lo > 0 ? '<span class="trend-note">Axis does not start at zero</span>' : '') + '</figure>';
+}
+function renderTrends() {
+  var s = S();
+  var p = G.pillars();
+  var now = { gilt10y: Math.round(s.w.m.gilt10y * 100) / 100, economy: p.economy, voters: p.voters };
+  var hist = G.history();
+  var proj = trendProjection();
+  function draw(box) { return CHARTS.map(function (c) { return trendSvg(c, hist, now, proj, box); }).join(''); }
+  setHTML('trend-desk', draw(DESK_BOX));
+  setHTML('trend-phone', draw(PHONE_BOX));
+}
+function changeText(key, v) {
+  var text = key === 'gilt10y' ? v.toFixed(2) : String(v);
+  return v > 0 ? '+' + text : (v < 0 ? text : 'no change');
+}
+function recordTurn(title, shock, reply, picks, values, change) {
+  return '<section class="rec-turn"><h3>' + esc(title) + '</h3>' +
+    '<p>' + (shock ? 'Shock: ' + esc(shock) + '. Reply: ' + (reply ? esc(reply) : 'not yet chosen') : 'No shock yet') + '</p>' +
+    (picks.length ? '<ul class="brief">' + picks.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul>' : '<p>Budget not yet presented</p>') +
+    '<p class="rec-measures">' + CHARTS.map(function (c) {
+      return (c.key === 'gilt10y' ? '10y gilt' : c.name.replace(' score', '')) + ' ' + measure(c.key, values[c.key]) + ' (' + changeText(c.key, change[c.key]) + ')';
+    }).join(' · ') + '</p></section>';
+}
+/* This game only, oldest turn first. Each log entry holds what happened in the turn before it. */
+function recordHtml() {
+  var s = S();
+  var hist = G.history();
+  var rows = [];
+  for (var i = 1; i < hist.length; i += 1) {
+    var h = hist[i];
+    rows.push(recordTurn(hist[i - 1].label, h.shock, h.reply, h.picks, h, h.change));
+  }
+  var last = hist[hist.length - 1];
+  if (last && !last.end) {
+    var p = G.pillars();
+    var now = { gilt10y: Math.round(s.w.m.gilt10y * 100) / 100, economy: p.economy, voters: p.voters };
+    var shown = s.lastReveal && s.lastReveal.turn === s.turn ? s.lastReveal.chosen.map(function (c) { return c.title; }) : [];
+    var open = s.phase !== 'intro' && s.shock;
+    rows.push(recordTurn(last.label + ' (in progress)', open ? s.shock.short_title : null, open && s.reply ? s.reply.label : null, shown, now,
+      { gilt10y: Math.round((now.gilt10y - last.gilt10y) * 100) / 100, economy: now.economy - last.economy, voters: now.voters - last.voters }));
+  }
+  return '<h2>This game</h2>' + rows.join('');
 }
 
 /* ---------- rendering ---------- */
@@ -8974,6 +9291,8 @@ function renderShock() {
   if (!card) { return; }
   var s = S();
   var live = s.phase === 'shock';
+  /* answered and the Budget still being built: the shock stays a clear banner */
+  var answered = !!(s.shock && s.reply && (s.phase === 'shock-result' || s.phase === 'budget'));
   var html = '<div class="shock-head"><span class="kicker">Red Box</span><h2>Your first shock is waiting</h2></div>';
   if (s.shock) {
     var sh = s.shock;
@@ -8984,9 +9303,14 @@ function renderShock() {
         (sh.standing ? '<div class="policy-stem">' + esc(G.policyStem(sh.standing.key)) + '</div>' : '') +
         '<div class="responses">' + G.responseOrder().map(function (at, slot) {
           var r = G.responseAt(slot);
-          return '<button type="button" class="shock-response" data-action="respond" data-index="' + slot + '">' +
-            '<strong><kbd>' + (slot + 1) + '</kbd>' + esc(r.label) + '</strong>' + analystHtml(G.analystResponse(slot), true, !!r.tailwind) + tags(r) + '</button>';
+          return '<div class="opt-wrap"><button type="button" class="shock-response" data-action="respond" data-index="' + slot + '">' +
+            '<strong><kbd>' + (slot + 1) + '</kbd>' + esc(r.label) + '</strong>' + analystHtml(G.analystResponse(slot), true, !!r.tailwind) + tags(r) + '</button>' +
+            infoButton('', slot, r.label) + '</div>';
         }).join('') + '</div>';
+    } else if (answered) {
+      html = '<div class="shock-head" title="' + esc(shockHistoryText(sh)) + '"><span class="kicker">Shock · ' + esc(sh.year_tag) + '</span><h2>' + esc(sh.short_title) + '</h2></div>' +
+        '<div class="banner"><span class="banner-line">' + esc(sh.headline) + '</span><span class="banner-tags">' + (sh.constitutional ? BADGE : '') +
+        '<span class="reply-tag">' + esc(s.reply.label) + '</span></span></div>';
     } else {
       var picked = s.reply;
       html = '<div class="shock-head" title="' + esc(shockHistoryText(sh)) + '"><span class="kicker">Shock · ' + esc(sh.year_tag) + '</span>' + (sh.constitutional ? BADGE : '') + '<b>' + esc(sh.short_title) + '</b>' +
@@ -8995,6 +9319,7 @@ function renderShock() {
   }
   setHTML('shock-card', html);
   card.classList.toggle('live', live);
+  card.classList.toggle('answered', answered);
   if (card.style) { card.style.display = s.phase === 'reveal' ? 'none' : ''; }
 }
 
@@ -9049,8 +9374,9 @@ function renderCards() {
     if (open && bill) {
       html = (bill.stem ? '<div class="policy-stem">' + esc(bill.stem) + '</div>' : '') + RBEngine.orderFor(s.seed, s.turn, c.id).map(function (lean, slot) {
         var o = bill.options[LEANS.indexOf(lean)];
-        return '<button type="button" class="bill-option" data-action="option" data-category="' + c.id + '" data-slot="' + slot + '" data-lean="' + lean + '" aria-pressed="false">' +
-          '<strong>' + esc(o.title) + '</strong>' + analystHtml(G.analystView(c.id, lean), false, !!o.tailwind) + tags(o) + '</button>';
+        return '<div class="opt-wrap"><button type="button" class="bill-option" data-action="option" data-category="' + c.id + '" data-slot="' + slot + '" data-lean="' + lean + '" aria-pressed="false">' +
+          '<strong>' + esc(o.title) + '</strong>' + analystHtml(G.analystView(c.id, lean), false, !!o.tailwind) + tags(o) + '</button>' +
+          infoButton(c.id, slot, o.title) + '</div>';
       }).join('');
     } else if (shown && bill && s.picks[c.id]) {
       var done = s.shown[c.id];
@@ -9263,7 +9589,7 @@ function resultHtml() {
 }
 function endActions() {
   return '<div class="actions sum-actions"><button type="button" class="secondary" id="btn-hall" data-action="hall">' + (hallView ? 'Back to summary' : 'Hall of Chancellors') +
-    '</button><button type="button" class="primary" id="btn-play-again" data-primary data-action="restart">Play Again</button></div>';
+    '</button><button type="button" class="secondary" data-action="record">This game</button><button type="button" class="primary" id="btn-play-again" data-primary data-action="restart">Play Again</button></div>';
 }
 function manifestoHtml() {
   var s = S();
@@ -9277,6 +9603,12 @@ function manifestoHtml() {
 }
 function modalSpec() {
   if (overlay === 'help') { return modal('help', helpHtml(), 'close', 'Got it'); }
+  if (overlay === 'record') { return modal('record', recordHtml(), 'close', 'Close'); }
+  if (overlay === 'info') {
+    var target = infoTarget();
+    if (target) { return modal('info', infoHtml(target), 'close', 'Close'); }
+    overlay = null;
+  }
   if (overlay === 'restart') {
     return modal('restart', '<h2>Restart?</h2><p>This game will be lost.</p>', 'restart', 'Restart', '<button type="button" class="secondary" data-action="close">Keep playing</button>');
   }
@@ -9331,6 +9663,7 @@ function renderModal() {
     sheet.innerHTML = '';
     modalKey = '';
     if (app) { app.inert = false; }
+    shieldToast(sheet);
     return;
   }
   var key = (overlay || s.phase) + ':' + s.turn + ':' + modalSeq;
@@ -9342,6 +9675,8 @@ function renderModal() {
   sheet.innerHTML = spec.html;
   box.classList.remove('hidden');
   if (app) { app.inert = true; }
+  placeInfo(sheet);
+  shieldToast(sheet);
   sheet.scrollTop = 0;
   try { sheet.focus({ preventScroll: true }); } catch (err) { /* focus is optional */ }
 }
@@ -9352,6 +9687,7 @@ function renderPreview() {
   renderAlignment();
   renderMacro();
   renderBar(p);
+  renderTrends();
 }
 function render() {
   var s = S();
@@ -9454,6 +9790,7 @@ function advance() {
 
 var ACTIONS = {
   'help': function () { overlay = 'help'; openSheet = null; hover = null; refresh(); },
+  'record': function () { overlay = 'record'; openSheet = null; hover = null; refresh(); },
   'ask-restart': function () { overlay = 'restart'; openSheet = null; hover = null; refresh(); },
   'open-macro': function () { setSheet('macro'); },
   'open-chronicle': function () { setSheet('chronicle'); },
@@ -9463,7 +9800,24 @@ var ACTIONS = {
     if (openSheet) { setSheet(null); } else if (S().phase === 'reveal') { advance(); }
   },
   'seg': function (el) { cancelAdvance(); showCat(el.getAttribute('data-category')); },
-  'close': function () { overlay = null; refresh(); },
+  'info': function (el) {
+    var s = S();
+    if (overlay || !s || (s.phase !== 'shock' && s.phase !== 'budget')) { return; }
+    var cat = el.getAttribute('data-cat');
+    var pos = Number(el.getAttribute('data-pos'));
+    cancelAdvance();
+    info = { cat: cat, pos: pos, id: 'info-' + (cat || 'shock') + '-' + pos, at: el.getBoundingClientRect ? el.getBoundingClientRect() : null };
+    overlay = 'info';
+    openSheet = null;
+    hover = null;
+    refresh();
+  },
+  'close': function () {
+    var back = overlay === 'info' && info ? info.id : null;
+    overlay = null;
+    refresh();
+    if (back) { focusOn(back); }
+  },
   'restart': function () { newGame(); },
   'present': function () { presentBudget(); },
   'option': function (el) {
@@ -9491,6 +9845,8 @@ function modalOpen() {
 document.addEventListener('click', function (e) {
   var t = e.target;
   if (!t || !t.closest) { return; }
+  /* a tap on the backdrop, outside the panel, closes the info panel */
+  if (overlay === 'info' && t.id === 'modal') { ACTIONS.close(); return; }
   var el = t.closest('[data-action]');
   if (!el) { return; }
   /* RB5-030: the second click of a double click must not clear the pick. */
@@ -9586,6 +9942,7 @@ window.RB = {
   previewOption: function (cat, lean) { return G.previewOption(cat, lean); },
   previewBill: function (id, lean) { return G.previewBill(id, lean); },
   analystView: function (cat, lean) { return G.analystView(cat, lean); },
+  history: function () { return G.history(); },
   setLastNetLean: debug(function (n) { return G.setLastNetLean(n); }),
   setMacro: debug(function (o) { return G.setMacro(o); }),
   setAlignment: debug(function (o) { return G.setAlignment(o); }),
